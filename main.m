@@ -113,17 +113,19 @@ static BOOL wq_show_item_counts(void)
 static NSString *const kWQShowFolderSizesPref = @"WQShowFolderSizes";
 static const NSTimeInterval kWQFolderSizeMaxAge = 600;
 static NSString *const kWQFolderSizesFooter = @"Show Folder Sizes: shows how much space each folder takes, measured in the background with the folders on screen first. Every file below each folder is read for this, so large folders and App Data take a while. Sizes are kept for ten minutes; pull down to measure again.";
-static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Change Files: WQ Files adds actions to the Shortcuts app. Listing a folder and getting a file always work. When on, shortcuts and automations can also copy, move, rename, save and delete files, clean an app's caches and back up an app, without asking each time. Deleting and cleaning also need Allow Deleting.";
+static NSString *const kWQShortcutsFooter = @"Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere.";
 
-// The switch row, the same in both Settings designs.
-static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfiguration *c)
+// The two switch rows (reading, changing), the same in both Settings designs.
+static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfiguration *c, BOOL reading)
 {
-    c.text = WQLocalized(@"Allow Shortcuts to Change Files");
-    c.image = [UIImage systemImageNamed:@"square.2.layers.3d"];
+    c.text = WQLocalized(reading ? @"Allow Shortcuts to Read Files" : @"Allow Shortcuts to Change Files");
+    c.image = [UIImage systemImageNamed:reading ? @"square.stack.3d.up" : @"square.2.layers.3d"];
     UISwitch *toggle = [UISwitch new];
-    toggle.on = wq_shortcuts_may_change();
+    toggle.on = reading ? wq_shortcuts_may_read() : wq_shortcuts_may_change();
     [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
-        wq_set_shortcuts_may_change(((UISwitch *)action.sender).isOn);
+        BOOL on = ((UISwitch *)action.sender).isOn;
+        if (reading) wq_set_shortcuts_may_read(on);
+        else wq_set_shortcuts_may_change(on);
     }] forControlEvents:UIControlEventValueChanged];
     cell.contentConfiguration = c;
     cell.accessoryType = UITableViewCellAccessoryNone;
@@ -6935,7 +6937,7 @@ static NSString *const kWQTroubleshootingFooter =
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    return section == 0 ? 10 : section == 1 ? 6 : 1;   // row 6: Show Folder Sizes, row 7: Theme, row 8: App Store Icons, row 9: Shortcuts; section 1 row 2: Inspectors, row 4: Release Notes
+    return section == 0 ? 11 : section == 1 ? 6 : 1;   // row 6: Show Folder Sizes, row 7: Theme, row 8: App Store Icons, rows 9 and 10: Shortcuts read and change; section 1 row 2: Inspectors, row 4: Release Notes
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
@@ -6978,8 +6980,8 @@ static NSString *const kWQTroubleshootingFooter =
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
     }
-    if (indexPath.section == 0 && indexPath.row == 9) {
-        wq_configure_shortcuts_row(cell, c);
+    if (indexPath.section == 0 && (indexPath.row == 9 || indexPath.row == 10)) {
+        wq_configure_shortcuts_row(cell, c, indexPath.row == 9);
         return cell;
     }
     if (indexPath.section == 0 && indexPath.row == 8) {
@@ -7516,7 +7518,7 @@ static NSString *const kWQTroubleshootingFooter =
 {
     // System Groups is the extra last row, on iOS 27 only.
     if (section == 3) return 1;
-    if (section == 2) return 11;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, row 10: Shortcuts
+    if (section == 2) return 12;   // row 7: Sharing Password, row 8: Show Folder Sizes, row 9: App Store Icons, rows 10 and 11: Shortcuts read and change
     return section == 0 ? (NSInteger)_locations.count + (wq_system_areas_reachable() ? 1 : 0) : 11;   // row 10: Release Notes
 }
 
@@ -7575,8 +7577,8 @@ static NSString *const kWQTroubleshootingFooter =
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         return cell;
     }
-    if (indexPath.section == 2 && indexPath.row == 10) {
-        wq_configure_shortcuts_row(cell, c);
+    if (indexPath.section == 2 && (indexPath.row == 10 || indexPath.row == 11)) {
+        wq_configure_shortcuts_row(cell, c, indexPath.row == 10);
         return cell;
     }
     if (indexPath.section == 2 && indexPath.row == 9) {

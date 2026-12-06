@@ -1151,8 +1151,10 @@
 "\n\nThis data holds no %@ folder. Restoring it leaves the app's %@ as it is." = "\n\n此数据不含 %@ 文件夹。恢复它时，App 的 %@ 保持不变。";
 "The connection is not encrypted: others on the same network can read the password and the files. Share only on a network you trust." = "连接未加密：同一网络中的其他人可以读取密码和文件。请只在你信任的网络中共享。";
 "Allow Shortcuts to Change Files" = "允许快捷指令更改文件";
+"Allow Shortcuts to Read Files" = "允许快捷指令读取文件";
+"Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files." = "快捷指令不能读取文件。请在 WQ Files 的设置中打开“允许快捷指令读取文件”。";
 "Shortcuts may not change files. Turn on Allow Shortcuts to Change Files in the settings of WQ Files." = "快捷指令不能更改文件。请在 WQ Files 的设置中打开“允许快捷指令更改文件”。";
-"Allow Shortcuts to Change Files: WQ Files adds actions to the Shortcuts app. Listing a folder and getting a file always work. When on, shortcuts and automations can also copy, move, rename, save and delete files, clean an app's caches and back up an app, without asking each time. Deleting and cleaning also need Allow Deleting." = "允许快捷指令更改文件：WQ Files 会向“快捷指令”App 添加操作。列出文件夹和获取文件始终可用。打开后，快捷指令和自动化还可以复制、移动、重命名、保存和删除文件，清理某个 App 的缓存以及备份某个 App，且不会每次询问。删除和清理还需要打开“允许删除”。";
+"Allow Shortcuts to Read Files and to Change Files: WQ Files adds actions to the Shortcuts app. They run without opening WQ Files and without asking. Read Files lets shortcuts and automations list folders and backups and get files from any app's data. Change Files lets them copy, move, rename, save and delete files, clean an app's caches, and back up and restore apps; deleting and cleaning also need Allow Deleting. Turn them on only if you run shortcuts you trust: a shortcut that can read files can also send them anywhere." = "允许快捷指令读取和更改文件：WQ Files 会向“快捷指令”App 添加操作。这些操作运行时不会打开 WQ Files，也不会询问。读取可让快捷指令和自动化列出文件夹和备份，并从任何 App 的数据中获取文件。更改可让它们复制、移动、重命名、保存和删除文件，清理 App 的缓存，以及备份和恢复 App；删除和清理还需要打开“允许删除”。只有在你只运行可信的快捷指令时才打开：能读取文件的快捷指令也能把文件发送到任何地方。";
 "Choose a ZIP or Apps Manager .adbk file, or a folder that holds Documents or Library." = "选择 ZIP 或 Apps Manager 的 .adbk 文件，或包含 Documents 或 Library 的文件夹。";
 "No app with this identifier was found. Use Copy Bundle ID in Apps or Cache Cleaner to get it." = "未找到使用此标识符的 App。请在“App”或“缓存清理”中使用“复制 Bundle ID”获取。";
 "This folder can't be moved or renamed: it holds an app's or the system's data." = "无法移动或重命名此文件夹：其中包含某个 App 或系统的数据。";

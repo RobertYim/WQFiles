@@ -34,7 +34,7 @@ private func wqRun(_ work: @escaping () -> WQShortcutResult) async throws -> WQS
 
 struct WQListFolderIntent: AppIntent {
     static let title: LocalizedStringResource = "List Folder"
-    static let description = IntentDescription("Gives the paths of everything in a folder, in any app's container.",
+    static let description = IntentDescription("Gives the paths of everything in a folder, in any app's container. Needs Allow Shortcuts to Read Files in WQ Files' settings.",
                                                categoryName: "Files")
     static let openAppWhenRun = false
 
@@ -52,7 +52,7 @@ struct WQListFolderIntent: AppIntent {
 
 struct WQGetFileIntent: AppIntent {
     static let title: LocalizedStringResource = "Get File"
-    static let description = IntentDescription("Gives a file from any app's container to the next action.",
+    static let description = IntentDescription("Gives a file from any app's container to the next action. Needs Allow Shortcuts to Read Files in WQ Files' settings.",
                                                categoryName: "Files")
     static let openAppWhenRun = false
 
@@ -276,7 +276,7 @@ struct WQBackUpAppGroupIntent: AppIntent {
 struct WQListBackupsIntent: AppIntent {
     static let title: LocalizedStringResource = "List App Backups"
     static let description = IntentDescription(
-        "Gives the folders of the backups WQ Files holds for an app or an App Group, newest first. Nothing is changed.",
+        "Gives the folders of the backups WQ Files holds for an app or an App Group, newest first. Nothing is changed. Needs Allow Shortcuts to Read Files in WQ Files' settings.",
         categoryName: "Apps")
     static let openAppWhenRun = false
 

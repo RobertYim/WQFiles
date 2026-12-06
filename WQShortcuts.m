@@ -15,6 +15,7 @@
 @end
 
 static NSString *const kWQShortcutsChangePref = @"WQShortcutsMayChangeFiles";
+static NSString *const kWQShortcutsReadPref = @"WQShortcutsMayReadFiles";
 // Inside the "WQShare-" family, so the launch sweep covers these too.
 static NSString *const kWQShortcutExportPrefix = @"WQShare-Shortcut-";
 
@@ -26,6 +27,18 @@ BOOL wq_shortcuts_may_change(void)
 void wq_set_shortcuts_may_change(BOOL allowed)
 {
     [NSUserDefaults.standardUserDefaults setBool:allowed forKey:kWQShortcutsChangePref];
+}
+
+// Off by default (#85): reading runs without opening WQ Files or asking, so an
+// imported shortcut could otherwise read any app's data and send it on.
+BOOL wq_shortcuts_may_read(void)
+{
+    return [NSUserDefaults.standardUserDefaults boolForKey:kWQShortcutsReadPref];
+}
+
+void wq_set_shortcuts_may_read(BOOL allowed)
+{
+    [NSUserDefaults.standardUserDefaults setBool:allowed forKey:kWQShortcutsReadPref];
 }
 
 WQShortcutResult *wq_shortcut_failure(NSString *message)
@@ -100,7 +113,11 @@ WQShortcutResult *wq_shortcut_perform(NSString *what, WQShortcutGate gate, WQSho
     __block WQShortcutResult *result = nil;
     CFAbsoluteTime queued = CFAbsoluteTimeGetCurrent();
     dispatch_sync(wq_io(), ^{ @autoreleasepool {
-        if (gate != WQShortcutGateRead) {
+        if (gate == WQShortcutGateRead) {
+            if (!wq_shortcuts_may_read())
+                result = wq_shortcut_failure(WQLocalized(@"Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files."));
+            if (result) return;
+        } else {
             result = wq_shortcut_refusal(gate == WQShortcutGateDelete);
             if (!result && CFAbsoluteTimeGetCurrent() - queued > kWQShortcutMaxWait)
                 result = wq_shortcut_failure(WQLocalized(@"WQ Files was busy for too long, so the action was not run. Try again."));

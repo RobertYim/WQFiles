@@ -22,6 +22,9 @@ In WQ Files, open **Settings** and turn on:
 
 Without both, the action stops with a message that names the missing setting.
 
+**Allow Shortcuts to Read Files** isn't needed for this shortcut: it only
+cleans, it never reads files.
+
 > [!WARNING]
 > With **Allow Shortcuts to Change Files** on, any shortcut can use WQ Files'
 > actions without asking each time. Only run shortcuts you made or trust.
