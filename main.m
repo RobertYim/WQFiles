@@ -156,10 +156,12 @@ static BOOL wq_folder_size_cached(NSString *path, unsigned long long *bytes, BOO
         return YES;
     }
 }
-static void wq_folder_size_store(NSString *path, unsigned long long bytes, BOOL limited)
+static void wq_folder_size_store(NSString *path, unsigned long long bytes, BOOL limited,
+                                 WQScanCancellation *cancellation)
 {
     NSMutableDictionary *cache = wq_folder_size_cache();
     @synchronized (cache) {
+        if (cancellation.isCancelled) return;
         if (cache.count > 5000) [cache removeAllObjects];
         cache[path] = @[@(bytes), @(limited), @(NSDate.date.timeIntervalSinceReferenceDate)];
     }
@@ -2592,11 +2594,8 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
     if (wq_refuse_if_deleting_off(self)) return;
     NSArray<NSString *> *paths = [_selectedBackups.allObjects sortedArrayUsingSelector:@selector(compare:)];
     if (paths.count == 0) return;
-    NSString *message = paths.count == 1
-        ? WQLocalizedFormat(@"This permanently removes %lu complete backup and everything inside it. It cannot be undone.",
-                            (unsigned long)paths.count)
-        : WQLocalizedFormat(@"This permanently removes %lu complete backups and everything inside them. It cannot be undone.",
-                            (unsigned long)paths.count);
+    NSString *message = WQLocalizedFormat(@"Selected: %lu. This permanently removes the selection and all its contents. It cannot be undone.",
+                                          (unsigned long)paths.count);
     UIAlertController *alert = wq_alert_controller(@"Delete backups?", message, UIAlertControllerStyleAlert);
     [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, nil)];
     [alert addAction:wq_alert_action(@"Delete", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
@@ -3086,9 +3085,9 @@ static NSString *wq_sqlite_set_key(NSString *path)
 {
     // Any other reload follows a change here (delete, move, save, extract) or
     // pull to refresh: sizes below this folder are measured again.
+    [_sizeCancellation cancel];
     if (!_reloadKeepsSizes) wq_folder_size_forget(_path);
     _reloadKeepsSizes = NO;
-    [_sizeCancellation cancel];
     [_scanCancellation cancel];
     WQScanCancellation *cancellation = [WQScanCancellation new];
     _scanCancellation = cancellation;
@@ -3377,29 +3376,41 @@ static NSString *wq_sqlite_set_key(NSString *path)
     __weak typeof(self) weakSelf = self;
     void (^refresh)(BOOL) = ^(BOOL last) {
         WQDirViewController *strongSelf = weakSelf;
-        if (!strongSelf || generation != strongSelf->_scanGeneration || strongSelf->_error) return;
+        if (cancellation.isCancelled || !strongSelf || generation != strongSelf->_scanGeneration || strongSelf->_error) return;
         if (last && wq_sort_key() == WQSortSize) { [strongSelf resortAfterChange]; return; }
         NSArray *rows = strongSelf.tableView.indexPathsForVisibleRows;
         if (rows.count) [strongSelf.tableView reconfigureRowsAtIndexPaths:rows];
     };
     dispatch_async(queue, ^{
-        NSMutableArray<WQItem *> *left = [todo mutableCopy];
+        NSMutableDictionary<NSString *, NSNumber *> *positions =
+            [NSMutableDictionary dictionaryWithCapacity:todo.count];
+        [todo enumerateObjectsUsingBlock:^(WQItem *item, NSUInteger index, BOOL *__unused stop) {
+            positions[item.path] = @(index);
+        }];
+        NSMutableIndexSet *measured = [NSMutableIndexSet indexSet];
+        NSUInteger next = 0;
         CFAbsoluteTime lastRefresh = CFAbsoluteTimeGetCurrent();
-        while (left.count) {
+        while (measured.count < todo.count) {
             // Paused in the background like the other scans.
             if (!wq_scan_wait(cancellation)) return;
-            NSSet<NSString *> *onScreen = visible.paths;
-            NSUInteger pick = onScreen.count ? [left indexOfObjectPassingTest:^BOOL(WQItem *item, NSUInteger __unused i, BOOL *__unused stop) {
-                return [onScreen containsObject:item.path];
-            }] : NSNotFound;
-            WQItem *item = left[pick == NSNotFound ? 0 : pick];
-            [left removeObjectAtIndex:pick == NSNotFound ? 0 : pick];
+            NSUInteger pick = NSNotFound;
+            for (NSString *path in visible.paths) {
+                NSNumber *position = positions[path];
+                if (position) pick = MIN(pick, position.unsignedIntegerValue);
+            }
+            if (pick == NSNotFound) {
+                while ([measured containsIndex:next]) next++;
+                pick = next;
+            }
+            WQItem *item = todo[pick];
+            [positions removeObjectForKey:item.path];
+            [measured addIndex:pick];
             unsigned long long bytes = 0;
             WQMeasureResult result = wq_measure_tree(item.path, cancellation, &bytes);
             if (result == WQMeasureResultCancelled || cancellation.isCancelled) return;
             if (result == WQMeasureResultMissing) continue;
             BOOL limited = result != WQMeasureResultKnown;
-            wq_folder_size_store(item.path, bytes, limited);
+            wq_folder_size_store(item.path, bytes, limited, cancellation);
             // 0 bytes: empty, or only empty files and folders. A listing tells
             // which, so an empty folder says "Empty" rather than "Zero KB".
             NSInteger children = -1;
@@ -3408,6 +3419,7 @@ static NSString *wq_sqlite_set_key(NSString *path)
                 if (names) children = (NSInteger)names.count;
             }
             dispatch_async(dispatch_get_main_queue(), ^{
+                if (cancellation.isCancelled) return;
                 item.folderSize = (long long)bytes;
                 item.folderSizeLimited = limited;
                 if (children >= 0) item.childCount = children;

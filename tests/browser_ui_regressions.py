@@ -7,6 +7,7 @@ main = (ROOT / "main.m").read_text()
 sharing = (ROOT / "WQSharing.m").read_text()
 ui = (ROOT / "WQUI.m").read_text()
 header = (ROOT / "WQSharing.h").read_text()
+web = (ROOT / "WQWebServer.m").read_text()
 
 
 def require(text: str, needle: str, label: str) -> None:
@@ -42,6 +43,16 @@ require(main, "wq_delete_backup", "explicit backup management deletion")
 require(main, "wq_backup_unit_deletable", "backup units are selectable")
 require(main, "@\"Select Backups\"", "backup multi-selection mode")
 require(main, "deleteSelectedBackups", "multi-backup deletion action")
+require(main, "Selected: %lu. This permanently removes the selection",
+        "plural-neutral backup deletion warning")
+directory_reload = main.split("- (void)userRefresh\n", 1)[1].split("NSUInteger generation", 1)[0]
+if directory_reload.index("[_sizeCancellation cancel]") >= directory_reload.index("wq_folder_size_forget(_path)"):
+    raise AssertionError("folder size refresh must cancel before invalidating its cache")
+size_store = main.split("static void wq_folder_size_store", 1)[1].split("static void wq_folder_size_forget", 1)[0]
+require(size_store, "@synchronized (cache) {\n        if (cancellation.isCancelled) return;",
+        "cancelled folder measurements cannot repopulate the cache")
+require(web, "NSString *language = WQLanguageInUse();", "browser uses the app's selected language")
+require(web, 'lang=\\"%@\\" dir=\\"%@\\"', "browser uses the selected language's text direction")
 require(main, "@\"Delete Backup…\"", "single backup deletion action")
 require(main, "wq_move_expecting(path, dest, wq_identity_at(identities, i)", "Move Here revalidates the picked identity")
 require(main, "wq_delete_tree_expecting(path, wq_identity_at(identities, i)", "folder delete revalidates the selected identity")
