@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Creează o copie a grupului de aplicații";
 "Back up ${bundleID}" = "Creează o copie a datelor aplicației: ${bundleID}";
 "Back up the App Group ${groupID}" = "Creează o copie a grupului de aplicații: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Creează o copie a dosarului grupului de aplicații și returnează dosarul copiei. Unele aplicații păstrează majoritatea datelor într-un grup. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Creează o copie a dosarelor Documents și Library ale aplicației și returnează dosarul copiei. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Creează o copie a dosarului grupului de aplicații și returnează dosarul copiei. Unele aplicații păstrează majoritatea datelor într-un grup. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Creează o copie a dosarelor Documents și Library ale aplicației și returnează dosarul copiei. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
 "Backup" = "Copie de rezervă";
 "Clean App Caches" = "Curăță memoria cache a aplicației";
 "Clean the caches of ${bundleID}" = "Curăță memoria cache a aplicației: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Curăță Library/Caches și tmp pentru o aplicație și returnează numărul de octeți eliberați. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” și „Permite ștergerea” în configurările WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Copiază un fișier sau un dosar, inclusiv între aplicații. Dacă numele există, elementul existent rămâne și copia primește un număr. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Copiază un fișier sau un dosar, inclusiv între aplicații. Dacă numele există, elementul existent rămâne și copia primește un număr. Necesită activarea „Permite aplicației Scurtături să citească fișiere + Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
 "Copy ${path} to ${folder}" = "Copiază: ${path} → ${folder}";
 "Copy File or Folder" = "Copiază fișierul sau dosarul";
 "Delete ${path}" = "Șterge: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Creează un dosar în alt dosar. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
 "Move ${path} to ${folder}" = "Mută: ${path} → ${folder}";
 "Move File or Folder" = "Mută fișierul sau dosarul";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mută un fișier sau un dosar. Mutarea este refuzată dacă numele există deja în dosarul de destinație. Necesită activarea „Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mută un fișier sau un dosar. Mutarea este refuzată dacă numele există deja în dosarul de destinație. Necesită activarea „Permite aplicației Scurtături să citească fișiere + Permite aplicației Scurtături să modifice fișiere” în configurările WQ Files.";
 "New Name" = "Nume nou";
 "New folder ${name} in ${folder}" = "Dosar nou: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Redenumește: ${path} → ${name}";

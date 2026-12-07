@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Maak back-up van appgroep";
 "Back up ${bundleID}" = "Maak back-up van appgegevens: ${bundleID}";
 "Back up the App Group ${groupID}" = "Maak back-up van appgroep: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Maakt een back-up van de appgroepmap en geeft de back-upmap. Sommige apps bewaren het merendeel van hun gegevens in een groep. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Maakt een back-up van Documents en Library van een app en geeft de back-upmap. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Maakt een back-up van de appgroepmap en geeft de back-upmap. Sommige apps bewaren het merendeel van hun gegevens in een groep. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Maakt een back-up van Documents en Library van een app en geeft de back-upmap. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
 "Backup" = "Back-up";
 "Clean App Caches" = "Wis appcaches";
 "Clean the caches of ${bundleID}" = "Wis appcaches: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Wist Library/Caches en tmp van één app en geeft het aantal vrijgemaakte bytes. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ en ‘Verwijderen toestaan’ in de instellingen van WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopieert een bestand of map, ook tussen apps. De bestaande naam blijft behouden en de kopie krijgt zo nodig een nummer. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopieert een bestand of map, ook tussen apps. De bestaande naam blijft behouden en de kopie krijgt zo nodig een nummer. Vereist ‘Opdrachten toestaan bestanden te lezen + Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
 "Copy ${path} to ${folder}" = "Kopiëren: ${path} → ${folder}";
 "Copy File or Folder" = "Kopieer bestand of map";
 "Delete ${path}" = "Verwijderen: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Maakt een map in een andere map. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
 "Move ${path} to ${folder}" = "Verplaatsen: ${path} → ${folder}";
 "Move File or Folder" = "Verplaats bestand of map";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Verplaatst een bestand of map. Als de naam op de bestemming al bestaat, wordt het onderdeel niet verplaatst. Vereist ‘Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Verplaatst een bestand of map. Als de naam op de bestemming al bestaat, wordt het onderdeel niet verplaatst. Vereist ‘Opdrachten toestaan bestanden te lezen + Opdrachten toestaan bestanden te wijzigen’ in de instellingen van WQ Files.";
 "New Name" = "Nieuwe naam";
 "New folder ${name} in ${folder}" = "Nieuwe map: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Naam wijzigen: ${path} → ${name}";

@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Varunda rakenduserühm";
 "Back up ${bundleID}" = "Varunda rakenduse andmed: ${bundleID}";
 "Back up the App Group ${groupID}" = "Varunda rakenduserühm: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduserühma kausta ja tagastab varukoopia kausta. Mõni rakendus hoiab enamikku andmeid rühmas. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduse kaustad Documents ja Library ning tagastab varukoopia kausta. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduserühma kausta ja tagastab varukoopia kausta. Mõni rakendus hoiab enamikku andmeid rühmas. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varundab rakenduse kaustad Documents ja Library ning tagastab varukoopia kausta. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
 "Backup" = "Varukoopia";
 "Clean App Caches" = "Tühjenda rakenduse vahemälud";
 "Clean the caches of ${bundleID}" = "Tühjenda rakenduse vahemälud: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tühjendab ühe rakenduse kaustad Library/Caches ja tmp ning tagastab vabastatud baitide arvu. Vajab WQ Filesi seadetes valikuid „Luba otseteedel faile muuta” ja „Luba kustutamine”.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopeerib faili või kausta ka rakenduste vahel. Nime kattumisel jäetakse olemasolev üksus alles ja koopiale lisatakse number. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopeerib faili või kausta ka rakenduste vahel. Nime kattumisel jäetakse olemasolev üksus alles ja koopiale lisatakse number. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile lugeda + Luba otseteedel faile muuta”.";
 "Copy ${path} to ${folder}" = "Kopeeri: ${path} → ${folder}";
 "Copy File or Folder" = "Kopeeri fail või kaust";
 "Delete ${path}" = "Kustuta: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Loob kausta teise kausta sisse. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
 "Move ${path} to ${folder}" = "Teisalda: ${path} → ${folder}";
 "Move File or Folder" = "Teisalda fail või kaust";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Teisaldab faili või kausta. Kui nimi on sihtkaustas juba kasutusel, jääb teisaldamine tegemata. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile muuta”.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Teisaldab faili või kausta. Kui nimi on sihtkaustas juba kasutusel, jääb teisaldamine tegemata. Vajab WQ Filesi seadetes valikut „Luba otseteedel faile lugeda + Luba otseteedel faile muuta”.";
 "New Name" = "Uus nimi";
 "New folder ${name} in ${folder}" = "Uus kaust: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Nimeta ümber: ${path} → ${name}";

@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Sikkerhetskopier appgruppe";
 "Back up ${bundleID}" = "Sikkerhetskopier appdata: ${bundleID}";
 "Back up the App Group ${groupID}" = "Sikkerhetskopier appgruppe: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sikkerhetskopierer appgruppens mappe og returnerer sikkerhetskopimappen. Noen apper lagrer det meste av dataene sine i en gruppe. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sikkerhetskopierer Documents og Library for en app og returnerer sikkerhetskopimappen. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sikkerhetskopierer appgruppens mappe og returnerer sikkerhetskopimappen. Noen apper lagrer det meste av dataene sine i en gruppe. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sikkerhetskopierer Documents og Library for en app og returnerer sikkerhetskopimappen. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
 "Backup" = "Sikkerhetskopi";
 "Clean App Caches" = "Tøm appbuffere";
 "Clean the caches of ${bundleID}" = "Tøm appbuffere: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tømmer Library/Caches og tmp for én app og returnerer antall frigjorte byte. Krever «Tillat Snarveier å endre filer» og «Tillat sletting» i innstillingene til WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopierer en fil eller mappe, også mellom apper. Ved navnekonflikt beholdes det eksisterende elementet, og kopien får et nummer. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopierer en fil eller mappe, også mellom apper. Ved navnekonflikt beholdes det eksisterende elementet, og kopien får et nummer. Krever «Tillat Snarveier å lese filer + Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
 "Copy ${path} to ${folder}" = "Kopier: ${path} → ${folder}";
 "Copy File or Folder" = "Kopier fil eller mappe";
 "Delete ${path}" = "Slett: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Oppretter en mappe i en annen mappe. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
 "Move ${path} to ${folder}" = "Flytt: ${path} → ${folder}";
 "Move File or Folder" = "Flytt fil eller mappe";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Flytter en fil eller mappe. Hvis navnet allerede er i bruk i målmappen, avvises flyttingen. Krever «Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Flytter en fil eller mappe. Hvis navnet allerede er i bruk i målmappen, avvises flyttingen. Krever «Tillat Snarveier å lese filer + Tillat Snarveier å endre filer» i innstillingene til WQ Files.";
 "New Name" = "Nytt navn";
 "New folder ${name} in ${folder}" = "Ny mappe: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Gi nytt navn: ${path} → ${name}";

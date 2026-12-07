@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Sao lưu nhóm ứng dụng";
 "Back up ${bundleID}" = "Sao lưu dữ liệu ứng dụng: ${bundleID}";
 "Back up the App Group ${groupID}" = "Sao lưu nhóm ứng dụng: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sao lưu thư mục nhóm ứng dụng và trả về thư mục bản sao lưu. Một số ứng dụng lưu phần lớn dữ liệu trong nhóm. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sao lưu Documents và Library của ứng dụng và trả về thư mục bản sao lưu. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sao lưu thư mục nhóm ứng dụng và trả về thư mục bản sao lưu. Một số ứng dụng lưu phần lớn dữ liệu trong nhóm. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sao lưu Documents và Library của ứng dụng và trả về thư mục bản sao lưu. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
 "Backup" = "Bản sao lưu";
 "Clean App Caches" = "Dọn bộ nhớ đệm của ứng dụng";
 "Clean the caches of ${bundleID}" = "Dọn bộ nhớ đệm của ứng dụng: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Dọn Library/Caches và tmp của một ứng dụng và trả về số byte được giải phóng. Cần bật “Cho phép Phím tắt thay đổi tệp” và “Cho phép Xóa” trong cài đặt WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sao chép tệp hoặc thư mục, kể cả giữa các ứng dụng. Khi trùng tên, mục cũ được giữ lại và bản sao được thêm số. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Sao chép tệp hoặc thư mục, kể cả giữa các ứng dụng. Khi trùng tên, mục cũ được giữ lại và bản sao được thêm số. Cần bật “Cho phép Phím tắt đọc tệp + Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
 "Copy ${path} to ${folder}" = "Sao chép: ${path} → ${folder}";
 "Copy File or Folder" = "Sao chép tệp hoặc thư mục";
 "Delete ${path}" = "Xóa: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Tạo một thư mục bên trong thư mục khác. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
 "Move ${path} to ${folder}" = "Di chuyển: ${path} → ${folder}";
 "Move File or Folder" = "Di chuyển tệp hoặc thư mục";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Di chuyển tệp hoặc thư mục. Tác vụ từ chối nếu tên đã được dùng trong thư mục đích. Cần bật “Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Di chuyển tệp hoặc thư mục. Tác vụ từ chối nếu tên đã được dùng trong thư mục đích. Cần bật “Cho phép Phím tắt đọc tệp + Cho phép Phím tắt thay đổi tệp” trong cài đặt WQ Files.";
 "New Name" = "Tên mới";
 "New folder ${name} in ${folder}" = "Thư mục mới: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Đổi tên: ${path} → ${name}";

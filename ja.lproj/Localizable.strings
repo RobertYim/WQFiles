@@ -1229,13 +1229,13 @@
 "Back Up App Group" = "Appグループをバックアップ";
 "Back up ${bundleID}" = "アプリデータをバックアップ：${bundleID}";
 "Back up the App Group ${groupID}" = "Appグループをバックアップ：${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Appグループのフォルダをバックアップし、バックアップフォルダを返します。一部のアプリはデータの大半をグループに保存しています。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "アプリの Documents と Library をバックアップし、バックアップフォルダを返します。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Appグループのフォルダをバックアップし、バックアップフォルダを返します。一部のアプリはデータの大半をグループに保存しています。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "アプリの Documents と Library をバックアップし、バックアップフォルダを返します。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
 "Backup" = "バックアップ";
 "Clean App Caches" = "アプリのキャッシュを消去";
 "Clean the caches of ${bundleID}" = "アプリのキャッシュを消去：${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "1つのアプリの Library/Caches と tmp を消去し、解放したバイト数を返します。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」と「削除を許可」をオンにする必要があります。";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "アプリ間を含め、ファイルまたはフォルダをコピーします。同名の項目がある場合はそのまま残し、コピーに番号を付けます。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "アプリ間を含め、ファイルまたはフォルダをコピーします。同名の項目がある場合はそのまま残し、コピーに番号を付けます。 WQ Filesの設定で「ショートカットによるファイルの読み取りを許可 + ショートカットによるファイルの変更を許可」をオンにする必要があります。";
 "Copy ${path} to ${folder}" = "コピー：${path} → ${folder}";
 "Copy File or Folder" = "ファイルまたはフォルダをコピー";
 "Delete ${path}" = "削除：${path}";
@@ -1257,7 +1257,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "フォルダ内に新しいフォルダを作成します。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
 "Move ${path} to ${folder}" = "移動：${path} → ${folder}";
 "Move File or Folder" = "ファイルまたはフォルダを移動";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ファイルまたはフォルダを移動します。移動先に同名の項目がある場合は移動できません。 WQ Filesの設定で「ショートカットによるファイルの変更を許可」をオンにする必要があります。";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "ファイルまたはフォルダを移動します。移動先に同名の項目がある場合は移動できません。 WQ Filesの設定で「ショートカットによるファイルの読み取りを許可 + ショートカットによるファイルの変更を許可」をオンにする必要があります。";
 "New Name" = "新しい名前";
 "New folder ${name} in ${folder}" = "新規フォルダ：${name} → ${folder}";
 "Rename ${path} to ${name}" = "名前を変更：${path} → ${name}";

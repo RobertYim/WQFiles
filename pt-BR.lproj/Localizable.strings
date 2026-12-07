@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Fazer backup do grupo de apps";
 "Back up ${bundleID}" = "Fazer backup dos dados do app: ${bundleID}";
 "Back up the App Group ${groupID}" = "Fazer backup do grupo de apps: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Faz backup da pasta do grupo de apps e retorna a pasta do backup. Alguns apps mantêm a maior parte dos dados em um grupo. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Faz backup de Documents e Library de um app e retorna a pasta do backup. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Faz backup da pasta do grupo de apps e retorna a pasta do backup. Alguns apps mantêm a maior parte dos dados em um grupo. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Faz backup de Documents e Library de um app e retorna a pasta do backup. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
 "Backup" = "Backup";
 "Clean App Caches" = "Limpar caches do app";
 "Clean the caches of ${bundleID}" = "Limpar caches do app: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Limpa Library/Caches e tmp de um app e retorna o número de bytes liberados. Requer «Permitir que Atalhos alterem arquivos» e «Permitir apagar» nos ajustes do WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Copia um arquivo ou uma pasta, mesmo entre apps. Se o nome já existir, mantém o item existente e adiciona um número à cópia. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Copia um arquivo ou uma pasta, mesmo entre apps. Se o nome já existir, mantém o item existente e adiciona um número à cópia. Requer «Permitir que Atalhos leiam arquivos + Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
 "Copy ${path} to ${folder}" = "Copiar: ${path} → ${folder}";
 "Copy File or Folder" = "Copiar arquivo ou pasta";
 "Delete ${path}" = "Apagar: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Cria uma pasta dentro de outra. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
 "Move ${path} to ${folder}" = "Mover: ${path} → ${folder}";
 "Move File or Folder" = "Mover arquivo ou pasta";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Move um arquivo ou uma pasta. Se o nome já existir na pasta de destino, a movimentação será recusada. Requer «Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Move um arquivo ou uma pasta. Se o nome já existir na pasta de destino, a movimentação será recusada. Requer «Permitir que Atalhos leiam arquivos + Permitir que Atalhos alterem arquivos» nos ajustes do WQ Files.";
 "New Name" = "Novo nome";
 "New folder ${name} in ${folder}" = "Nova pasta: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Renomear: ${path} → ${name}";

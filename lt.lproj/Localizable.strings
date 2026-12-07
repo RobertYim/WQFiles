@@ -1229,13 +1229,13 @@
 "Back Up App Group" = "Kurti programų grupės atsarginę kopiją";
 "Back up ${bundleID}" = "Kurti programos duomenų atsarginę kopiją: ${bundleID}";
 "Back up the App Group ${groupID}" = "Kurti programų grupės atsarginę kopiją: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sukuria programų grupės aplanko atsarginę kopiją ir grąžina jos aplanką. Kai kurios programos daugumą duomenų laiko grupėje. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sukuria programos Documents ir Library atsarginę kopiją ir grąžina jos aplanką. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sukuria programų grupės aplanko atsarginę kopiją ir grąžina jos aplanką. Kai kurios programos daugumą duomenų laiko grupėje. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sukuria programos Documents ir Library atsarginę kopiją ir grąžina jos aplanką. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
 "Backup" = "Atsarginė kopija";
 "Clean App Caches" = "Išvalyti programos podėlį";
 "Clean the caches of ${bundleID}" = "Išvalyti programos podėlį: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Išvalo vienos programos Library/Caches ir tmp ir grąžina atlaisvintų baitų skaičių. Reikia įjungti „Leisti Shortcuts keisti failus“ ir „Leisti trinti“ WQ Files nustatymuose.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopijuoja failą ar aplanką, taip pat tarp programų. Jei pavadinimas užimtas, esamas elementas paliekamas, o kopija sunumeruojama. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopijuoja failą ar aplanką, taip pat tarp programų. Jei pavadinimas užimtas, esamas elementas paliekamas, o kopija sunumeruojama. Reikia įjungti „Leisti Shortcuts skaityti failus + Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
 "Copy ${path} to ${folder}" = "Kopijuoti: ${path} → ${folder}";
 "Copy File or Folder" = "Kopijuoti failą arba aplanką";
 "Delete ${path}" = "Ištrinti: ${path}";
@@ -1257,7 +1257,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sukuria aplanką kitame aplanke. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
 "Move ${path} to ${folder}" = "Perkelti: ${path} → ${folder}";
 "Move File or Folder" = "Perkelti failą arba aplanką";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Perkelia failą arba aplanką. Jei paskirties aplanke pavadinimas jau užimtas, perkėlimas atmetamas. Reikia įjungti „Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Perkelia failą arba aplanką. Jei paskirties aplanke pavadinimas jau užimtas, perkėlimas atmetamas. Reikia įjungti „Leisti Shortcuts skaityti failus + Leisti Shortcuts keisti failus“ WQ Files nustatymuose.";
 "New Name" = "Naujas pavadinimas";
 "New folder ${name} in ${folder}" = "Naujas aplankas: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Pervadinti: ${path} → ${name}";

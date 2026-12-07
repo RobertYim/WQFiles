@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Varmuuskopioi appiryhmä";
 "Back up ${bundleID}" = "Varmuuskopioi apin tiedot: ${bundleID}";
 "Back up the App Group ${groupID}" = "Varmuuskopioi appiryhmä: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovellusryhmän kansion ja palauttaa varmuuskopiokansion. Jotkin sovellukset säilyttävät suurimman osan tiedoistaan ryhmässä. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovelluksen Documents- ja Library-kansiot ja palauttaa varmuuskopiokansion. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovellusryhmän kansion ja palauttaa varmuuskopiokansion. Jotkin sovellukset säilyttävät suurimman osan tiedoistaan ryhmässä. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Varmuuskopioi sovelluksen Documents- ja Library-kansiot ja palauttaa varmuuskopiokansion. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
 "Backup" = "Varmuuskopio";
 "Clean App Caches" = "Tyhjennä apin välimuistit";
 "Clean the caches of ${bundleID}" = "Tyhjennä apin välimuistit: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tyhjentää yhden sovelluksen kansiot Library/Caches ja tmp sekä palauttaa vapautuneiden tavujen määrän. Vaatii asetukset ”Salli Oikoteiden muuttaa tiedostoja” ja ”Salli poistaminen” WQ Filesissa.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopioi tiedoston tai kansion myös sovellusten välillä. Jos nimi on käytössä, nykyinen kohde säilyy ja kopion nimeen lisätään numero. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopioi tiedoston tai kansion myös sovellusten välillä. Jos nimi on käytössä, nykyinen kohde säilyy ja kopion nimeen lisätään numero. Vaatii asetuksen ”Salli Oikoteiden lukea tiedostoja + Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
 "Copy ${path} to ${folder}" = "Kopioi: ${path} → ${folder}";
 "Copy File or Folder" = "Kopioi tiedosto tai kansio";
 "Delete ${path}" = "Poista: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Luo kansion toisen kansion sisään. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
 "Move ${path} to ${folder}" = "Siirrä: ${path} → ${folder}";
 "Move File or Folder" = "Siirrä tiedosto tai kansio";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Siirtää tiedoston tai kansion. Jos nimi on jo käytössä kohdekansiossa, siirto estetään. Vaatii asetuksen ”Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Siirtää tiedoston tai kansion. Jos nimi on jo käytössä kohdekansiossa, siirto estetään. Vaatii asetuksen ”Salli Oikoteiden lukea tiedostoja + Salli Oikoteiden muuttaa tiedostoja” WQ Filesissa.";
 "New Name" = "Uusi nimi";
 "New folder ${name} in ${folder}" = "Uusi kansio: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Nimeä uudelleen: ${path} → ${name}";

@@ -1229,13 +1229,13 @@
 "Back Up App Group" = "Esegui il backup del gruppo di app";
 "Back up ${bundleID}" = "Esegui il backup dei dati dell’app: ${bundleID}";
 "Back up the App Group ${groupID}" = "Esegui il backup del gruppo di app: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Esegue il backup della cartella del gruppo di app e restituisce la cartella del backup. Alcune app conservano la maggior parte dei dati in un gruppo. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Esegue il backup di Documents e Library di un’app e restituisce la cartella del backup. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Esegue il backup della cartella del gruppo di app e restituisce la cartella del backup. Alcune app conservano la maggior parte dei dati in un gruppo. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Esegue il backup di Documents e Library di un’app e restituisce la cartella del backup. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
 "Backup" = "Backup";
 "Clean App Caches" = "Svuota la cache dell’app";
 "Clean the caches of ${bundleID}" = "Svuota la cache dell’app: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Svuota Library/Caches e tmp di un’app e restituisce il numero di byte liberati. Richiede «Consenti a Comandi Rapidi di modificare i file» e «Consenti eliminazione» nelle impostazioni di WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un file o una cartella, anche tra app. Se il nome è già in uso, l’elemento esistente viene conservato e la copia riceve un numero. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un file o una cartella, anche tra app. Se il nome è già in uso, l’elemento esistente viene conservato e la copia riceve un numero. Richiede «Consenti a Comandi Rapidi di leggere i file + Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
 "Copy ${path} to ${folder}" = "Copia: ${path} → ${folder}";
 "Copy File or Folder" = "Copia file o cartella";
 "Delete ${path}" = "Elimina: ${path}";
@@ -1257,7 +1257,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una cartella dentro un’altra. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
 "Move ${path} to ${folder}" = "Sposta: ${path} → ${folder}";
 "Move File or Folder" = "Sposta file o cartella";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Sposta un file o una cartella. Se il nome è già in uso nella cartella di destinazione, lo spostamento viene rifiutato. Richiede «Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Sposta un file o una cartella. Se il nome è già in uso nella cartella di destinazione, lo spostamento viene rifiutato. Richiede «Consenti a Comandi Rapidi di leggere i file + Consenti a Comandi Rapidi di modificare i file» nelle impostazioni di WQ Files.";
 "New Name" = "Nuovo nome";
 "New folder ${name} in ${folder}" = "Nuova cartella: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Rinomina: ${path} → ${name}";

@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "ऐप समूह का बैकअप लें";
 "Back up ${bundleID}" = "ऐप डेटा का बैकअप लें: ${bundleID}";
 "Back up the App Group ${groupID}" = "ऐप समूह का बैकअप लें: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप समूह के फ़ोल्डर का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। कुछ ऐप अपना अधिकतर डेटा समूह में रखते हैं। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप के Documents और Library का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप समूह के फ़ोल्डर का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। कुछ ऐप अपना अधिकतर डेटा समूह में रखते हैं। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ऐप के Documents और Library का बैकअप लेकर बैकअप फ़ोल्डर लौटाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
 "Backup" = "बैकअप";
 "Clean App Caches" = "ऐप का कैश साफ़ करें";
 "Clean the caches of ${bundleID}" = "ऐप का कैश साफ़ करें: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "एक ऐप के Library/Caches और tmp साफ़ करके खाली हुए बाइट की संख्या लौटाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” और “हटाने की अनुमति दें” चालू होने चाहिए।";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "फ़ाइल या फ़ोल्डर कॉपी करता है, ऐप के बीच भी। अगर नाम पहले से मौजूद है तो पुराना आइटम रखा जाता है और कॉपी में संख्या जोड़ दी जाती है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "फ़ाइल या फ़ोल्डर कॉपी करता है, ऐप के बीच भी। अगर नाम पहले से मौजूद है तो पुराना आइटम रखा जाता है और कॉपी में संख्या जोड़ दी जाती है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें पढ़ने दें + Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
 "Copy ${path} to ${folder}" = "कॉपी करें: ${path} → ${folder}";
 "Copy File or Folder" = "फ़ाइल या फ़ोल्डर कॉपी करें";
 "Delete ${path}" = "हटाएँ: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "किसी फ़ोल्डर के अंदर नया फ़ोल्डर बनाता है। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
 "Move ${path} to ${folder}" = "स्थानांतरित करें: ${path} → ${folder}";
 "Move File or Folder" = "फ़ाइल या फ़ोल्डर ले जाएँ";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "फ़ाइल या फ़ोल्डर ले जाता है। अगर गंतव्य में नाम पहले से मौजूद है तो स्थानांतरण नहीं होता। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "फ़ाइल या फ़ोल्डर ले जाता है। अगर गंतव्य में नाम पहले से मौजूद है तो स्थानांतरण नहीं होता। WQ Files की सेटिंग में “Shortcuts को फ़ाइलें पढ़ने दें + Shortcuts को फ़ाइलें बदलने दें” चालू होना चाहिए।";
 "New Name" = "नया नाम";
 "New folder ${name} in ${folder}" = "नया फ़ोल्डर: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "नाम बदलें: ${path} → ${name}";

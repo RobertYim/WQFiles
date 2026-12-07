@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Napravi rezervnu kopiju grupe aplikacija";
 "Back up ${bundleID}" = "Napravi rezervnu kopiju podataka aplikacije: ${bundleID}";
 "Back up the App Group ${groupID}" = "Napravi rezervnu kopiju grupe aplikacija: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Pravi rezervnu kopiju fascikle grupe aplikacija i vraća fasciklu kopije. Neke aplikacije većinu podataka čuvaju u grupi. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Pravi rezervnu kopiju Documents i Library aplikacije i vraća fasciklu kopije. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Pravi rezervnu kopiju fascikle grupe aplikacija i vraća fasciklu kopije. Neke aplikacije većinu podataka čuvaju u grupi. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Pravi rezervnu kopiju Documents i Library aplikacije i vraća fasciklu kopije. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
 "Backup" = "Rezervna kopija";
 "Clean App Caches" = "Očisti keš aplikacije";
 "Clean the caches of ${bundleID}" = "Očisti keš aplikacije: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Čisti Library/Caches i tmp jedne aplikacije i vraća broj oslobođenih bajtova. Zahteva „Dozvoli Prečicama da menjaju datoteke” i „Dozvoli brisanje” u podešavanjima WQ Files-a.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopira datoteku ili fasciklu, i između aplikacija. Ako ime već postoji, zadržava postojeću stavku i numeriše kopiju. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopira datoteku ili fasciklu, i između aplikacija. Ako ime već postoji, zadržava postojeću stavku i numeriše kopiju. Zahteva „Dozvoli Prečicama da čitaju datoteke + Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
 "Copy ${path} to ${folder}" = "Kopiraj: ${path} → ${folder}";
 "Copy File or Folder" = "Kopiraj datoteku ili fasciklu";
 "Delete ${path}" = "Obriši: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Pravi fasciklu unutar druge fascikle. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
 "Move ${path} to ${folder}" = "Premesti: ${path} → ${folder}";
 "Move File or Folder" = "Premesti datoteku ili fasciklu";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Premešta datoteku ili fasciklu. Ako je ime već zauzeto u odredišnoj fascikli, premeštanje se odbija. Zahteva „Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Premešta datoteku ili fasciklu. Ako je ime već zauzeto u odredišnoj fascikli, premeštanje se odbija. Zahteva „Dozvoli Prečicama da čitaju datoteke + Dozvoli Prečicama da menjaju datoteke” u podešavanjima WQ Files-a.";
 "New Name" = "Novo ime";
 "New folder ${name} in ${folder}" = "Nova fascikla: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Preimenuj: ${path} → ${name}";

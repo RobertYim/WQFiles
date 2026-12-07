@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Δημιουργία αντιγράφου ομάδας εφαρμογών";
 "Back up ${bundleID}" = "Δημιουργία αντιγράφου δεδομένων εφαρμογής: ${bundleID}";
 "Back up the App Group ${groupID}" = "Δημιουργία αντιγράφου ομάδας εφαρμογών: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο του φακέλου ομάδας εφαρμογών και επιστρέφει τον φάκελο του αντιγράφου. Ορισμένες εφαρμογές διατηρούν τα περισσότερα δεδομένα τους σε ομάδα. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο των Documents και Library μιας εφαρμογής και επιστρέφει τον φάκελο του αντιγράφου. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο του φακέλου ομάδας εφαρμογών και επιστρέφει τον φάκελο του αντιγράφου. Ορισμένες εφαρμογές διατηρούν τα περισσότερα δεδομένα τους σε ομάδα. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί αντίγραφο των Documents και Library μιας εφαρμογής και επιστρέφει τον φάκελο του αντιγράφου. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
 "Backup" = "Αντίγραφο ασφαλείας";
 "Clean App Caches" = "Εκκαθάριση προσωρινής μνήμης εφαρμογής";
 "Clean the caches of ${bundleID}" = "Εκκαθάριση προσωρινής μνήμης εφαρμογής: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Εκκαθαρίζει τους φακέλους Library/Caches και tmp μίας εφαρμογής και επιστρέφει τα byte που ελευθερώθηκαν. Απαιτεί τις ρυθμίσεις «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» και «Να επιτρέπεται η διαγραφή» στο WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Αντιγράφει αρχείο ή φάκελο, ακόμα και μεταξύ εφαρμογών. Αν το όνομα χρησιμοποιείται ήδη, διατηρεί το υπάρχον στοιχείο και αριθμεί το αντίγραφο. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Αντιγράφει αρχείο ή φάκελο, ακόμα και μεταξύ εφαρμογών. Αν το όνομα χρησιμοποιείται ήδη, διατηρεί το υπάρχον στοιχείο και αριθμεί το αντίγραφο. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η ανάγνωση αρχείων + Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
 "Copy ${path} to ${folder}" = "Αντιγραφή: ${path} → ${folder}";
 "Copy File or Folder" = "Αντιγραφή αρχείου ή φακέλου";
 "Delete ${path}" = "Διαγραφή: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Δημιουργεί έναν φάκελο μέσα σε άλλον. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
 "Move ${path} to ${folder}" = "Μετακίνηση: ${path} → ${folder}";
 "Move File or Folder" = "Μετακίνηση αρχείου ή φακέλου";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Μετακινεί αρχείο ή φάκελο. Αν το όνομα υπάρχει ήδη στον φάκελο προορισμού, η μετακίνηση απορρίπτεται. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Μετακινεί αρχείο ή φάκελο. Αν το όνομα υπάρχει ήδη στον φάκελο προορισμού, η μετακίνηση απορρίπτεται. Απαιτεί τη ρύθμιση «Να επιτρέπεται στις Συντομεύσεις η ανάγνωση αρχείων + Να επιτρέπεται στις Συντομεύσεις η αλλαγή αρχείων» στο WQ Files.";
 "New Name" = "Νέο όνομα";
 "New folder ${name} in ${folder}" = "Νέος φάκελος: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Μετονομασία: ${path} → ${name}";

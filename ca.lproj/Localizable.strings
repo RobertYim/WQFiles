@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Fes una còpia del grup d’apps";
 "Back up ${bundleID}" = "Fes una còpia de les dades de l’app: ${bundleID}";
 "Back up the App Group ${groupID}" = "Fes una còpia del grup d’apps: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de la carpeta del grup d’apps i retorna la carpeta de la còpia. Algunes apps desen gairebé totes les dades en un grup. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de Documents i Library d’una app i retorna la carpeta de la còpia. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de la carpeta del grup d’apps i retorna la carpeta de la còpia. Algunes apps desen gairebé totes les dades en un grup. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Fa una còpia de Documents i Library d’una app i retorna la carpeta de la còpia. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
 "Backup" = "Còpia de seguretat";
 "Clean App Caches" = "Neteja les memòries cau d’una app";
 "Clean the caches of ${bundleID}" = "Neteja les memòries cau d’una app: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Neteja Library/Caches i tmp d’una app i retorna el nombre de bytes alliberats. Cal activar «Permet que Dreceres canviï fitxers» i «Permet suprimir» a la configuració de WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un fitxer o una carpeta, també entre apps. Si el nom ja existeix, es conserva l’element existent i s’afegeix un número a la còpia. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un fitxer o una carpeta, també entre apps. Si el nom ja existeix, es conserva l’element existent i s’afegeix un número a la còpia. Cal activar «Permet que Dreceres llegeixi fitxers + Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
 "Copy ${path} to ${folder}" = "Copia: ${path} → ${folder}";
 "Copy File or Folder" = "Copia un fitxer o una carpeta";
 "Delete ${path}" = "Suprimeix: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una carpeta dins d’una altra. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
 "Move ${path} to ${folder}" = "Mou: ${path} → ${folder}";
 "Move File or Folder" = "Mou un fitxer o una carpeta";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mou un fitxer o una carpeta. Si el nom ja existeix a la destinació, es rebutja el moviment. Cal activar «Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mou un fitxer o una carpeta. Si el nom ja existeix a la destinació, es rebutja el moviment. Cal activar «Permet que Dreceres llegeixi fitxers + Permet que Dreceres canviï fitxers» a la configuració de WQ Files.";
 "New Name" = "Nom nou";
 "New folder ${name} in ${folder}" = "Carpeta nova: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Canvia el nom: ${path} → ${name}";

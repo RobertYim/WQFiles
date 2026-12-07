@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Создать копию группы приложений";
 "Back up ${bundleID}" = "Создать копию данных приложения: ${bundleID}";
 "Back up the App Group ${groupID}" = "Создать копию группы приложений: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Создаёт резервную копию папки группы приложений и возвращает её папку. Некоторые приложения хранят большую часть данных в группе. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Копирует Documents и Library приложения и возвращает папку резервной копии. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Создаёт резервную копию папки группы приложений и возвращает её папку. Некоторые приложения хранят большую часть данных в группе. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Копирует Documents и Library приложения и возвращает папку резервной копии. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
 "Backup" = "Резервная копия";
 "Clean App Caches" = "Очистить кэш приложения";
 "Clean the caches of ${bundleID}" = "Очистить кэш приложения: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Очищает Library/Caches и tmp одного приложения и возвращает число освобождённых байтов. Требуется включить «Разрешить Командам изменять файлы» и «Разрешить удаление» в настройках WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Копирует файл или папку, в том числе между приложениями. При совпадении имён исходный объект в папке назначения сохраняется, а копия получает номер. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Копирует файл или папку, в том числе между приложениями. При совпадении имён исходный объект в папке назначения сохраняется, а копия получает номер. Требуется включить «Разрешить Командам читать файлы + Разрешить Командам изменять файлы» в настройках WQ Files.";
 "Copy ${path} to ${folder}" = "Копировать: ${path} → ${folder}";
 "Copy File or Folder" = "Скопировать файл или папку";
 "Delete ${path}" = "Удалить: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Создаёт папку внутри другой папки. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
 "Move ${path} to ${folder}" = "Переместить: ${path} → ${folder}";
 "Move File or Folder" = "Переместить файл или папку";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Перемещает файл или папку. Если имя уже занято в папке назначения, перемещение отклоняется. Требуется включить «Разрешить Командам изменять файлы» в настройках WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Перемещает файл или папку. Если имя уже занято в папке назначения, перемещение отклоняется. Требуется включить «Разрешить Командам читать файлы + Разрешить Командам изменять файлы» в настройках WQ Files.";
 "New Name" = "Новое имя";
 "New folder ${name} in ${folder}" = "Новая папка: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Переименовать: ${path} → ${name}";

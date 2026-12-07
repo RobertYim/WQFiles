@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Zálohovať skupinu aplikácií";
 "Back up ${bundleID}" = "Zálohovať dáta aplikácie: ${bundleID}";
 "Back up the App Group ${groupID}" = "Zálohovať skupinu aplikácií: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje priečinok skupiny aplikácií a vráti priečinok zálohy. Niektoré aplikácie ukladajú väčšinu dát v skupine. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikácie a vráti priečinok zálohy. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje priečinok skupiny aplikácií a vráti priečinok zálohy. Niektoré aplikácie ukladajú väčšinu dát v skupine. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikácie a vráti priečinok zálohy. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
 "Backup" = "Záloha";
 "Clean App Caches" = "Vyčistiť vyrovnávaciu pamäť aplikácie";
 "Clean the caches of ${bundleID}" = "Vyčistiť vyrovnávaciu pamäť aplikácie: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Vyčistí Library/Caches a tmp jednej aplikácie a vráti počet uvoľnených bajtov. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“ aj „Povoliť odstraňovanie“.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Skopíruje súbor alebo priečinok aj medzi aplikáciami. Pri zhode názvov ponechá existujúcu položku a kópii pridá číslo. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Skopíruje súbor alebo priečinok aj medzi aplikáciami. Pri zhode názvov ponechá existujúcu položku a kópii pridá číslo. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám čítať súbory + Povoliť Skratkám meniť súbory“.";
 "Copy ${path} to ${folder}" = "Kopírovať: ${path} → ${folder}";
 "Copy File or Folder" = "Skopírovať súbor alebo priečinok";
 "Delete ${path}" = "Odstrániť: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Vytvorí priečinok v inom priečinku. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
 "Move ${path} to ${folder}" = "Presunúť: ${path} → ${folder}";
 "Move File or Folder" = "Presunúť súbor alebo priečinok";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Presunie súbor alebo priečinok. Ak je názov v cieľovom priečinku obsadený, presun odmietne. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám meniť súbory“.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Presunie súbor alebo priečinok. Ak je názov v cieľovom priečinku obsadený, presun odmietne. V nastaveniach WQ Files musí byť zapnuté „Povoliť Skratkám čítať súbory + Povoliť Skratkám meniť súbory“.";
 "New Name" = "Nový názov";
 "New folder ${name} in ${folder}" = "Nový priečinok: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Premenovať: ${path} → ${name}";

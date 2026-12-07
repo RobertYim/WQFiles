@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "செயலிக் குழுவைக் காப்புப் பிரதி எடு";
 "Back up ${bundleID}" = "செயலித் தரவைக் காப்புப் பிரதி எடு: ${bundleID}";
 "Back up the App Group ${groupID}" = "செயலிக் குழுவைக் காப்புப் பிரதி எடு: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "செயலிக் குழுவின் கோப்புறையைக் காப்புப் பிரதி எடுத்து, காப்புப் பிரதிக் கோப்புறையைத் தருகிறது. சில செயலிகள் பெரும்பாலான தரவைக் குழுவில் வைத்திருக்கும். WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "செயலியின் Documents மற்றும் Library ஐக் காப்புப் பிரதி எடுத்து, காப்புப் பிரதிக் கோப்புறையைத் தருகிறது. WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "செயலிக் குழுவின் கோப்புறையைக் காப்புப் பிரதி எடுத்து, காப்புப் பிரதிக் கோப்புறையைத் தருகிறது. சில செயலிகள் பெரும்பாலான தரவைக் குழுவில் வைத்திருக்கும். WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "செயலியின் Documents மற்றும் Library ஐக் காப்புப் பிரதி எடுத்து, காப்புப் பிரதிக் கோப்புறையைத் தருகிறது. WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
 "Backup" = "காப்புப் பிரதி";
 "Clean App Caches" = "செயலியின் தற்காலிகச் சேமிப்பை அழி";
 "Clean the caches of ${bundleID}" = "செயலியின் தற்காலிகச் சேமிப்பை அழி: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "ஒரு செயலியின் Library/Caches மற்றும் tmp ஐ சுத்தம் செய்து விடுவிக்கப்பட்ட பைட்களின் எண்ணிக்கையைத் தருகிறது. WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” மற்றும் “நீக்க அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "கோப்பு அல்லது கோப்புறையை நகலெடுக்கிறது. செயலிகளுக்கு இடையிலும் நகலெடுக்கலாம். பெயர் ஏற்கெனவே இருந்தால், பழைய உருப்படியை வைத்திருந்து நகலுக்கு எண் சேர்க்கும். WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "கோப்பு அல்லது கோப்புறையை நகலெடுக்கிறது. செயலிகளுக்கு இடையிலும் நகலெடுக்கலாம். பெயர் ஏற்கெனவே இருந்தால், பழைய உருப்படியை வைத்திருந்து நகலுக்கு எண் சேர்க்கும். WQ Files அமைப்புகளில் “கோப்புகளைப் படிக்க Shortcuts-ஐ அனுமதி + கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
 "Copy ${path} to ${folder}" = "நகலெடு: ${path} → ${folder}";
 "Copy File or Folder" = "கோப்பு அல்லது கோப்புறையை நகலெடு";
 "Delete ${path}" = "நீக்கு: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "மற்றொரு கோப்புறைக்குள் புதிய கோப்புறையை உருவாக்குகிறது. WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
 "Move ${path} to ${folder}" = "நகர்த்து: ${path} → ${folder}";
 "Move File or Folder" = "கோப்பு அல்லது கோப்புறையை நகர்த்து";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "கோப்பு அல்லது கோப்புறையை நகர்த்துகிறது. சேருமிடக் கோப்புறையில் அதே பெயர் இருந்தால், நகர்த்துதல் மறுக்கப்படும். WQ Files அமைப்புகளில் “கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "கோப்பு அல்லது கோப்புறையை நகர்த்துகிறது. சேருமிடக் கோப்புறையில் அதே பெயர் இருந்தால், நகர்த்துதல் மறுக்கப்படும். WQ Files அமைப்புகளில் “கோப்புகளைப் படிக்க Shortcuts-ஐ அனுமதி + கோப்புகளை மாற்ற Shortcuts-ஐ அனுமதி” இயக்கப்பட்டிருக்க வேண்டும்.";
 "New Name" = "புதிய பெயர்";
 "New folder ${name} in ${folder}" = "புதிய கோப்புறை: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "மறுபெயரிடு: ${path} → ${name}";

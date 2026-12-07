@@ -277,7 +277,7 @@ Log in an issue if you want the cause looked at.
 | Setting | Default | What it does |
 |---|---|---|
 | **Allow Deleting** | On | Off: nothing can be deleted, cleared or cleaned. Saving, moving and restoring still work. |
-| **Allow Shortcuts to Read Files** | Off | Lets shortcuts list folders and backups and get files from any app's data. See [Shortcuts](#shortcuts). |
+| **Allow Shortcuts to Read Files** | Off | Lets shortcuts list folders and backups and get files from any app's data. Copy and Move need it too. See [Shortcuts](#shortcuts). |
 | **Allow Shortcuts to Change Files** | Off | Lets shortcuts copy, move, rename, save and delete files, clean caches, and back up and restore apps. See [Shortcuts](#shortcuts). |
 | **Show Item Counts** | Off | Folders show how many items they hold. Every subfolder is listed for this, which slows down folders with many subfolders. |
 | **Show Folder Sizes** | Off | Folders, App Data included, show their size, measured in the background with the rows on screen first. Kept for ten minutes; pull down to measure again. Sorting by size uses them once every folder is measured. |
@@ -332,7 +332,10 @@ builds a shortcut that cleans the apps you choose, by tap or every night.
 - **List Folder**, **Get File** and **List App Backups** need **Settings →
   Allow Shortcuts to Read Files**. Every other action needs **Settings → Allow
   Shortcuts to Change Files**; Delete and Clean App Caches also need **Allow
-  Deleting**. Both switches are off until you turn them on.
+  Deleting**. **Copy** and **Move** need both switches, because they can take a
+  file out of an app's data. Both switches are off until you turn them on.
+- No changing action works inside WQ Files' own container, except its
+  Documents folder, where the backups are.
 - With a switch on, a shortcut or automation reads or changes files without
   opening WQ Files and without asking. A shortcut that can read files can also
   send them anywhere, such as an app's login data to a website, so turn the

@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Створити резервну копію групи програм";
 "Back up ${bundleID}" = "Створити резервну копію даних програми: ${bundleID}";
 "Back up the App Group ${groupID}" = "Створити резервну копію групи програм: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію папки групи програм і повертає папку резервної копії. Деякі програми зберігають більшість даних у групі. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію Documents і Library програми й повертає папку резервної копії. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію папки групи програм і повертає папку резервної копії. Деякі програми зберігають більшість даних у групі. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює копію Documents і Library програми й повертає папку резервної копії. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
 "Backup" = "Резервна копія";
 "Clean App Caches" = "Очистити кеш програми";
 "Clean the caches of ${bundleID}" = "Очистити кеш програми: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Очищає Library/Caches і tmp однієї програми й повертає кількість звільнених байтів. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» і «Дозволити видалення» у налаштуваннях WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Копіює файл або папку, зокрема між програмами. Якщо назву вже зайнято, наявний елемент зберігається, а копія отримує номер. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Копіює файл або папку, зокрема між програмами. Якщо назву вже зайнято, наявний елемент зберігається, а копія отримує номер. Потрібно ввімкнути «Дозволити Shortcuts читати файли + Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
 "Copy ${path} to ${folder}" = "Копіювати: ${path} → ${folder}";
 "Copy File or Folder" = "Скопіювати файл або папку";
 "Delete ${path}" = "Видалити: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Створює папку всередині іншої. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
 "Move ${path} to ${folder}" = "Перемістити: ${path} → ${folder}";
 "Move File or Folder" = "Перемістити файл або папку";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Переміщує файл або папку. Якщо назву вже зайнято в цільовій папці, переміщення відхиляється. Потрібно ввімкнути «Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Переміщує файл або папку. Якщо назву вже зайнято в цільовій папці, переміщення відхиляється. Потрібно ввімкнути «Дозволити Shortcuts читати файли + Дозволити Shortcuts змінювати файли» у налаштуваннях WQ Files.";
 "New Name" = "Нова назва";
 "New folder ${name} in ${folder}" = "Нова папка: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Перейменувати: ${path} → ${name}";

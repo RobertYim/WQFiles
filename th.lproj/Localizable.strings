@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "สำรองข้อมูลกลุ่มแอป";
 "Back up ${bundleID}" = "สำรองข้อมูลแอป: ${bundleID}";
 "Back up the App Group ${groupID}" = "สำรองข้อมูลกลุ่มแอป: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "สำรองโฟลเดอร์ของกลุ่มแอปและส่งคืนโฟลเดอร์ข้อมูลสำรอง บางแอปเก็บข้อมูลส่วนใหญ่ไว้ในกลุ่ม ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "สำรอง Documents และ Library ของแอปและส่งคืนโฟลเดอร์ข้อมูลสำรอง ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "สำรองโฟลเดอร์ของกลุ่มแอปและส่งคืนโฟลเดอร์ข้อมูลสำรอง บางแอปเก็บข้อมูลส่วนใหญ่ไว้ในกลุ่ม ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "สำรอง Documents และ Library ของแอปและส่งคืนโฟลเดอร์ข้อมูลสำรอง ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
 "Backup" = "ข้อมูลสำรอง";
 "Clean App Caches" = "ล้างแคชของแอป";
 "Clean the caches of ${bundleID}" = "ล้างแคชของแอป: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "ล้าง Library/Caches และ tmp ของแอปหนึ่งแอป และส่งคืนจำนวนไบต์ที่ได้คืน ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” และ “อนุญาตให้ลบ” ในการตั้งค่า WQ Files";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "คัดลอกไฟล์หรือโฟลเดอร์ รวมถึงการคัดลอกระหว่างแอป หากชื่อซ้ำ ระบบจะเก็บรายการเดิมไว้และเพิ่มตัวเลขให้สำเนา ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "คัดลอกไฟล์หรือโฟลเดอร์ รวมถึงการคัดลอกระหว่างแอป หากชื่อซ้ำ ระบบจะเก็บรายการเดิมไว้และเพิ่มตัวเลขให้สำเนา ต้องเปิด “อนุญาตให้คำสั่งลัดอ่านไฟล์ + อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
 "Copy ${path} to ${folder}" = "คัดลอก: ${path} → ${folder}";
 "Copy File or Folder" = "คัดลอกไฟล์หรือโฟลเดอร์";
 "Delete ${path}" = "ลบ: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "สร้างโฟลเดอร์ภายในอีกโฟลเดอร์หนึ่ง ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
 "Move ${path} to ${folder}" = "ย้าย: ${path} → ${folder}";
 "Move File or Folder" = "ย้ายไฟล์หรือโฟลเดอร์";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "ย้ายไฟล์หรือโฟลเดอร์ หากมีชื่อเดียวกันในโฟลเดอร์ปลายทาง ระบบจะปฏิเสธการย้าย ต้องเปิด “อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "ย้ายไฟล์หรือโฟลเดอร์ หากมีชื่อเดียวกันในโฟลเดอร์ปลายทาง ระบบจะปฏิเสธการย้าย ต้องเปิด “อนุญาตให้คำสั่งลัดอ่านไฟล์ + อนุญาตให้คำสั่งลัดเปลี่ยนแปลงไฟล์” ในการตั้งค่า WQ Files";
 "New Name" = "ชื่อใหม่";
 "New folder ${name} in ${folder}" = "โฟลเดอร์ใหม่: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "เปลี่ยนชื่อ: ${path} → ${name}";

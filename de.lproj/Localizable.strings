@@ -1235,7 +1235,7 @@
 "Clean App Caches" = "App-Caches leeren";
 "Clean the caches of ${bundleID}" = "Caches von ${bundleID} leeren";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Leert Library/Caches und tmp einer App und gibt die Anzahl der freigegebenen Bytes zurück. Erfordert „Kurzbefehlen das Ändern von Dateien erlauben“ und „Löschen erlauben“ in WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopiert eine Datei oder einen Ordner in einen anderen Ordner, auch zwischen Apps. Bei gleichem Namen bleibt das vorhandene Objekt erhalten und die Kopie erhält eine Nummer. Erfordert „Kurzbefehlen das Ändern von Dateien erlauben“ in den Einstellungen von WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopiert eine Datei oder einen Ordner in einen anderen Ordner, auch zwischen Apps. Bei gleichem Namen bleibt das vorhandene Objekt erhalten und die Kopie erhält eine Nummer. Erfordert „Kurzbefehlen das Lesen von Dateien erlauben + Kurzbefehlen das Ändern von Dateien erlauben“ in den Einstellungen von WQ Files.";
 "Copy ${path} to ${folder}" = "${path} nach ${folder} kopieren";
 "Copy File or Folder" = "Datei oder Ordner kopieren";
 "Delete ${path}" = "${path} löschen";
@@ -1257,7 +1257,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Erstellt einen Ordner in einem anderen Ordner. Erfordert „Kurzbefehlen das Ändern von Dateien erlauben“ in den Einstellungen von WQ Files.";
 "Move ${path} to ${folder}" = "${path} nach ${folder} verschieben";
 "Move File or Folder" = "Datei oder Ordner verschieben";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Verschiebt eine Datei oder einen Ordner in einen anderen Ordner. Wenn der Name im Zielordner bereits vorhanden ist, wird der Vorgang abgelehnt. Erfordert „Kurzbefehlen das Ändern von Dateien erlauben“ in den Einstellungen von WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Verschiebt eine Datei oder einen Ordner in einen anderen Ordner. Wenn der Name im Zielordner bereits vorhanden ist, wird der Vorgang abgelehnt. Erfordert „Kurzbefehlen das Lesen von Dateien erlauben + Kurzbefehlen das Ändern von Dateien erlauben“ in den Einstellungen von WQ Files.";
 "New Name" = "Neuer Name";
 "New folder ${name} in ${folder}" = "Ordner ${name} in ${folder} erstellen";
 "Rename ${path} to ${name}" = "${path} in ${name} umbenennen";

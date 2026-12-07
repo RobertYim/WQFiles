@@ -19,6 +19,11 @@ def read_table(path: Path) -> dict[str, str]:
         match = ENTRY.match(line)
         if not match:
             raise AssertionError(f"{path.name}:{line_number}: malformed .strings entry")
+        # iOS reads "\u2192" in a .strings file as the text "u2192" (only
+        # "\U" is an escape there), while json.loads below would decode it:
+        # such a key never matches at run time.
+        if re.search(r"\\u[0-9a-fA-F]{4}", line):
+            raise AssertionError(f"{path.parent.name}/{path.name}:{line_number}: \\uXXXX is not an escape in .strings; write the character")
         key = json.loads(match.group(1))
         value = json.loads(match.group(2))
         if key in entries:

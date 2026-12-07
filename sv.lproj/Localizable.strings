@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Säkerhetskopiera appgrupp";
 "Back up ${bundleID}" = "Säkerhetskopiera appdata: ${bundleID}";
 "Back up the App Group ${groupID}" = "Säkerhetskopiera appgrupp: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar appgruppens mapp och returnerar säkerhetskopians mapp. Vissa appar har merparten av sina data i en grupp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar Documents och Library för en app och returnerar säkerhetskopians mapp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar appgruppens mapp och returnerar säkerhetskopians mapp. Vissa appar har merparten av sina data i en grupp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Säkerhetskopierar Documents och Library för en app och returnerar säkerhetskopians mapp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
 "Backup" = "Säkerhetskopia";
 "Clean App Caches" = "Rensa appcacher";
 "Clean the caches of ${bundleID}" = "Rensa appcacher: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Tömmer Library/Caches och tmp för en app och returnerar antalet frigjorda byte. Kräver ”Tillåt Genvägar att ändra filer” och ”Tillåt radering” i inställningarna för WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Kopierar en fil eller mapp, även mellan appar. Ett befintligt objekt behålls och kopian får ett nummer vid namnkonflikt. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Kopierar en fil eller mapp, även mellan appar. Ett befintligt objekt behålls och kopian får ett nummer vid namnkonflikt. Kräver ”Tillåt Genvägar att läsa filer + Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
 "Copy ${path} to ${folder}" = "Kopiera: ${path} → ${folder}";
 "Copy File or Folder" = "Kopiera fil eller mapp";
 "Delete ${path}" = "Radera: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Skapar en mapp i en annan mapp. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
 "Move ${path} to ${folder}" = "Flytta: ${path} → ${folder}";
 "Move File or Folder" = "Flytta fil eller mapp";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Flyttar en fil eller mapp. Flytten avbryts om namnet redan används i målmappen. Kräver ”Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Flyttar en fil eller mapp. Flytten avbryts om namnet redan används i målmappen. Kräver ”Tillåt Genvägar att läsa filer + Tillåt Genvägar att ändra filer” i inställningarna för WQ Files.";
 "New Name" = "Nytt namn";
 "New folder ${name} in ${folder}" = "Ny mapp: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Byt namn: ${path} → ${name}";

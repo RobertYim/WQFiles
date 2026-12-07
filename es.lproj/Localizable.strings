@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Respaldar un grupo de apps";
 "Back up ${bundleID}" = "Respaldar los datos de una app: ${bundleID}";
 "Back up the App Group ${groupID}" = "Respaldar un grupo de apps: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una copia de la carpeta del grupo de apps y devuelve la carpeta de respaldo. Algunas apps guardan la mayor parte de sus datos en un grupo. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una copia de Documents y Library de una app y devuelve la carpeta de respaldo. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una copia de la carpeta del grupo de apps y devuelve la carpeta de respaldo. Algunas apps guardan la mayor parte de sus datos en un grupo. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una copia de Documents y Library de una app y devuelve la carpeta de respaldo. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
 "Backup" = "Copia de seguridad";
 "Clean App Caches" = "Limpiar la caché de una app";
 "Clean the caches of ${bundleID}" = "Limpiar la caché de una app: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Limpia Library/Caches y tmp de una app y devuelve el número de bytes liberados. Requiere activar «Permitir que Atajos cambie archivos» y «Permitir eliminar» en los ajustes de WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un archivo o carpeta, incluso entre apps. Si ya existe el nombre, conserva el elemento anterior y numera la copia. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Copia un archivo o carpeta, incluso entre apps. Si ya existe el nombre, conserva el elemento anterior y numera la copia. Requiere activar «Permitir que Atajos lea archivos + Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
 "Copy ${path} to ${folder}" = "Copiar: ${path} → ${folder}";
 "Copy File or Folder" = "Copiar archivo o carpeta";
 "Delete ${path}" = "Eliminar: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Crea una carpeta dentro de otra. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
 "Move ${path} to ${folder}" = "Mover: ${path} → ${folder}";
 "Move File or Folder" = "Mover archivo o carpeta";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mueve un archivo o carpeta. Si el nombre ya se usa en la carpeta de destino, se rechaza el movimiento. Requiere activar «Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mueve un archivo o carpeta. Si el nombre ya se usa en la carpeta de destino, se rechaza el movimiento. Requiere activar «Permitir que Atajos lea archivos + Permitir que Atajos cambie archivos» en los ajustes de WQ Files.";
 "New Name" = "Nuevo nombre";
 "New folder ${name} in ${folder}" = "Nueva carpeta: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Renombrar: ${path} → ${name}";

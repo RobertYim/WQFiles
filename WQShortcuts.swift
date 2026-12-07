@@ -112,7 +112,7 @@ struct WQSaveFileIntent: AppIntent {
 struct WQCopyIntent: AppIntent {
     static let title: LocalizedStringResource = "Copy File or Folder"
     static let description = IntentDescription(
-        "Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings.",
+        "Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings.",
         categoryName: "Files")
     static let openAppWhenRun = false
 
@@ -134,7 +134,7 @@ struct WQCopyIntent: AppIntent {
 struct WQMoveIntent: AppIntent {
     static let title: LocalizedStringResource = "Move File or Folder"
     static let description = IntentDescription(
-        "Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings.",
+        "Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings.",
         categoryName: "Files")
     static let openAppWhenRun = false
 

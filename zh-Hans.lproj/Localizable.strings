@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "备份应用组";
 "Back up ${bundleID}" = "备份应用数据：${bundleID}";
 "Back up the App Group ${groupID}" = "备份应用组：${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "备份应用组的文件夹，并返回备份文件夹。某些应用将大部分数据存储在应用组中。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "备份应用的 Documents 和 Library，并返回备份文件夹。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "备份应用组的文件夹，并返回备份文件夹。某些应用将大部分数据存储在应用组中。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "备份应用的 Documents 和 Library，并返回备份文件夹。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
 "Backup" = "备份";
 "Clean App Caches" = "清理应用缓存";
 "Clean the caches of ${bundleID}" = "清理应用缓存：${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "清理单个应用的 Library/Caches 和 tmp，并返回释放的字节数。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”和“允许删除”。";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "拷贝文件或文件夹，也可跨应用拷贝。有同名项目时会保留现有项目，并为副本添加编号。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "拷贝文件或文件夹，也可跨应用拷贝。有同名项目时会保留现有项目，并为副本添加编号。 需要在 WQ Files 的设置中开启“允许快捷指令读取文件 + 允许快捷指令更改文件”。";
 "Copy ${path} to ${folder}" = "复制：${path} → ${folder}";
 "Copy File or Folder" = "拷贝文件或文件夹";
 "Delete ${path}" = "删除：${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "在另一个文件夹中创建文件夹。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
 "Move ${path} to ${folder}" = "移动：${path} → ${folder}";
 "Move File or Folder" = "移动文件或文件夹";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "移动文件或文件夹。目标文件夹中已有同名项目时会拒绝移动。 需要在 WQ Files 的设置中开启“允许快捷指令更改文件”。";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "移动文件或文件夹。目标文件夹中已有同名项目时会拒绝移动。 需要在 WQ Files 的设置中开启“允许快捷指令读取文件 + 允许快捷指令更改文件”。";
 "New Name" = "新名称";
 "New folder ${name} in ${folder}" = "新建文件夹：${name} → ${folder}";
 "Rename ${path} to ${name}" = "重命名：${path} → ${name}";

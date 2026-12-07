@@ -4537,6 +4537,8 @@ static void wq_trace_navigation_bar(UINavigationController *nav, NSString *when)
 // Adds a Home button next to Back on screens two or more levels deep. Editors
 // guard Back, Home and the interactive edge swipe through WQUnsavedEditing.
 @interface WQNavigationController : UINavigationController <UINavigationControllerDelegate, UIGestureRecognizerDelegate>
+- (void)goHome;
+- (BOOL)wq_confirmLeavingEditorForHome;
 @end
 
 @implementation WQNavigationController
@@ -4625,6 +4627,16 @@ static void wq_pass_through_edge_effects(UIView *root)
     __weak typeof(self) weakSelf = self;
     [editor confirmLeaveThen:^{ [weakSelf popViewControllerAnimated:YES]; }];
     return NO;
+}
+
+// Tapping the tab that is already selected pops to its first screen: with an
+// editor holding unsaved changes on top, ask first, as Back and Home do.
+- (BOOL)wq_confirmLeavingEditorForHome
+{
+    UIViewController<WQUnsavedEditing> *top = (UIViewController<WQUnsavedEditing> *)self.topViewController;
+    if (![top conformsToProtocol:@protocol(WQUnsavedEditing)] || !top.wq_needsLeaveConfirmation) return NO;
+    [self goHome];
+    return YES;
 }
 
 - (void)goHome
@@ -7201,7 +7213,7 @@ static NSString *const kWQTroubleshootingFooter =
 
 #pragma mark - WQ Prism tabs
 
-@interface WQPrismTabController : UITabBarController
+@interface WQPrismTabController : UITabBarController <UITabBarControllerDelegate>
 @end
 
 @implementation WQPrismTabController
@@ -7230,10 +7242,19 @@ static NSString *const kWQTroubleshootingFooter =
 
     self.viewControllers = @[homeNav, appsNav, cleanNav, vaultNav];
     self.selectedIndex = 0;
+    self.delegate = self;
     self.tabBar.tintColor = wq_theme_accent();
     __weak typeof(self) weakSelf = self;
     [NSNotificationCenter.defaultCenter addObserverForName:WQThemeChangedNotification object:nil queue:NSOperationQueue.mainQueue
                                                 usingBlock:^(NSNotification *__unused n) { weakSelf.tabBar.tintColor = wq_theme_accent(); }];
+}
+
+- (BOOL)tabBarController:(UITabBarController *)tabBarController shouldSelectViewController:(UIViewController *)viewController
+{
+    if (viewController != tabBarController.selectedViewController) return YES;
+    if (![viewController isKindOfClass:WQNavigationController.class]) return YES;
+    // It asked: the pop waits for the answer.
+    return ![(WQNavigationController *)viewController wq_confirmLeavingEditorForHome];
 }
 
 - (void)viewDidAppear:(BOOL)animated

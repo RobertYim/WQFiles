@@ -7,6 +7,7 @@
 
 #import "WQShortcuts.h"
 #import "WQAccess.h"
+#import "WQAccessSafety.h"
 #import "WQLocalization.h"
 #import "WQUI.h"
 #import <sys/stat.h>
@@ -77,6 +78,24 @@ static NSString *wq_shortcut_path(NSString *text)
     for (NSString *part in [[path substringFromIndex:1] componentsSeparatedByString:@"/"])
         if (!part.length || [part isEqualToString:@"."] || [part isEqualToString:@".."]) return nil;
     return path;
+}
+
+// WQ Files' own container outside Documents: its temporary folder (which the
+// launch sweep empties without a backup, so moving a file there deleted it
+// while Allow Deleting was off), its preferences (where the Shortcuts
+// switches live) and its inspectors. No action changes anything there, or
+// takes anything from there. Documents stays open: the backups are in it.
+static BOOL wq_shortcut_is_private(NSString *path)
+{
+    NSString *home = WQCanonicalVarPath(NSHomeDirectory().stringByResolvingSymlinksInPath);
+    NSString *given = WQCanonicalVarPath(path);
+    if (!home.length || !given.length) return NO;
+    if ([given isEqualToString:home]) return YES;
+    if (![given hasPrefix:[home stringByAppendingString:@"/"]]) return NO;
+    NSString *documents = [home stringByAppendingPathComponent:@"Documents"];
+    BOOL allowed = [given isEqualToString:documents] || [given hasPrefix:[documents stringByAppendingString:@"/"]];
+    if (!allowed) wq_log(@"shortcut: %@ is inside WQ Files' own container; refused", given);
+    return !allowed;
 }
 
 static BOOL wq_shortcut_name_ok(NSString *name)
@@ -150,6 +169,16 @@ static void wq_shortcut_sweep_exports(void)
     }
 }
 
+// Copy and Move take data out of the place it was in, also into a folder the
+// Files app shows: with reading off, that was a way to read it anyway (#85).
+// So they need both switches. Checked again on the I/O queue, like the gates
+// in wq_shortcut_perform: a switch can be turned off while an action waits.
+static WQShortcutResult *wq_shortcut_read_refusal(void)
+{
+    if (wq_shortcuts_may_read()) return nil;
+    return wq_shortcut_failure(WQLocalized(@"Shortcuts may not read files. Turn on Allow Shortcuts to Read Files in the settings of WQ Files."));
+}
+
 static WQShortcutResult *wq_shortcut_bad_path(void)
 {
     return wq_shortcut_failure(WQLocalized(@"Invalid file path"));
@@ -198,11 +227,13 @@ WQShortcutResult *wq_shortcut_export(NSString *pathText)
 
 WQShortcutResult *wq_shortcut_copy(NSString *pathText, NSString *folderText)
 {
-    WQShortcutResult *refusal = wq_shortcut_refusal(NO);
+    WQShortcutResult *refusal = wq_shortcut_refusal(NO) ?: wq_shortcut_read_refusal();
     if (refusal) return refusal;
     NSString *path = wq_shortcut_path(pathText), *folder = wq_shortcut_path(folderText);
-    if (!path || !folder) return wq_shortcut_bad_path();
+    if (!path || !folder || wq_shortcut_is_private(path) || wq_shortcut_is_private(folder)) return wq_shortcut_bad_path();
     return wq_shortcut_perform([NSString stringWithFormat:@"copy %@ to %@", path, folder], WQShortcutGateChange, ^WQShortcutResult *{
+        WQShortcutResult *noReading = wq_shortcut_read_refusal();
+        if (noReading) return noReading;
         struct stat st;
         if (!wq_stat(path, &st)) return wq_shortcut_failure(WQLocalized(@"Not found."));
         // A same-named item there is kept; the copy gets "Name 2".
@@ -218,11 +249,13 @@ WQShortcutResult *wq_shortcut_copy(NSString *pathText, NSString *folderText)
 
 WQShortcutResult *wq_shortcut_move(NSString *pathText, NSString *folderText)
 {
-    WQShortcutResult *refusal = wq_shortcut_refusal(NO);
+    WQShortcutResult *refusal = wq_shortcut_refusal(NO) ?: wq_shortcut_read_refusal();
     if (refusal) return refusal;
     NSString *path = wq_shortcut_path(pathText), *folder = wq_shortcut_path(folderText);
-    if (!path || !folder) return wq_shortcut_bad_path();
+    if (!path || !folder || wq_shortcut_is_private(path) || wq_shortcut_is_private(folder)) return wq_shortcut_bad_path();
     return wq_shortcut_perform([NSString stringWithFormat:@"move %@ to %@", path, folder], WQShortcutGateChange, ^WQShortcutResult *{
+        WQShortcutResult *noReading = wq_shortcut_read_refusal();
+        if (noReading) return noReading;
         NSString *error = nil;
         // Never replaces an item of the same name there.
         if (!wq_move(path, folder, &error)) return wq_shortcut_failure(error);
@@ -235,7 +268,7 @@ WQShortcutResult *wq_shortcut_rename(NSString *pathText, NSString *newName)
     WQShortcutResult *refusal = wq_shortcut_refusal(NO);
     if (refusal) return refusal;
     NSString *path = wq_shortcut_path(pathText);
-    if (!path) return wq_shortcut_bad_path();
+    if (!path || wq_shortcut_is_private(path)) return wq_shortcut_bad_path();
     if (!wq_shortcut_name_ok(newName)) return wq_shortcut_bad_name();
     return wq_shortcut_perform([NSString stringWithFormat:@"rename %@ to %@", path, newName], WQShortcutGateChange, ^WQShortcutResult *{
         NSString *error = nil;
@@ -249,7 +282,7 @@ WQShortcutResult *wq_shortcut_new_folder(NSString *folderText, NSString *name)
     WQShortcutResult *refusal = wq_shortcut_refusal(NO);
     if (refusal) return refusal;
     NSString *folder = wq_shortcut_path(folderText);
-    if (!folder) return wq_shortcut_bad_path();
+    if (!folder || wq_shortcut_is_private(folder)) return wq_shortcut_bad_path();
     if (!wq_shortcut_name_ok(name)) return wq_shortcut_bad_name();
     return wq_shortcut_perform([NSString stringWithFormat:@"new folder %@ in %@", name, folder], WQShortcutGateChange, ^WQShortcutResult *{
         NSString *created = [folder stringByAppendingPathComponent:name];
@@ -263,7 +296,7 @@ WQShortcutResult *wq_shortcut_save(NSString *localFile, NSString *folderText, NS
     WQShortcutResult *refusal = wq_shortcut_refusal(NO);
     if (refusal) return refusal;
     NSString *folder = wq_shortcut_path(folderText);
-    if (!folder || !localFile.length) return wq_shortcut_bad_path();
+    if (!folder || !localFile.length || wq_shortcut_is_private(folder)) return wq_shortcut_bad_path();
     if (!wq_shortcut_name_ok(name)) return wq_shortcut_bad_name();
     return wq_shortcut_perform([NSString stringWithFormat:@"save %@ in %@%@", name, folder, replace ? @" (replacing)" : @""], WQShortcutGateChange, ^WQShortcutResult *{
         NSString *wanted = [folder stringByAppendingPathComponent:name];
@@ -286,7 +319,7 @@ WQShortcutResult *wq_shortcut_delete(NSString *pathText)
     WQShortcutResult *refusal = wq_shortcut_refusal(YES);
     if (refusal) return refusal;
     NSString *path = wq_shortcut_path(pathText);
-    if (!path) return wq_shortcut_bad_path();
+    if (!path || wq_shortcut_is_private(path)) return wq_shortcut_bad_path();
     return wq_shortcut_perform([@"delete " stringByAppendingString:path], WQShortcutGateDelete, ^WQShortcutResult *{
         struct stat st;
         if (!wq_stat(path, &st)) return wq_shortcut_failure(WQLocalized(@"Not found."));

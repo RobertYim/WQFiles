@@ -54,6 +54,29 @@ require(size_store, "@synchronized (cache) {\n        if (cancellation.isCancell
 require(web, "NSString *language = WQLanguageInUse();", "browser uses the app's selected language")
 require(web, 'lang=\\"%@\\" dir=\\"%@\\"', "browser uses the selected language's text direction")
 require(main, "@\"Delete Backup…\"", "single backup deletion action")
+shortcuts = (ROOT / "WQShortcuts.m").read_text()
+apps = (ROOT / "WQApps.m").read_text()
+# Every changing Shortcuts action refuses WQ Files' own container outside
+# Documents: a file moved into its tmp was deleted by the launch sweep.
+for action in ("copy", "move", "rename", "new_folder", "save", "delete"):
+    body = shortcuts.split(f"WQShortcutResult *wq_shortcut_{action}(", 1)[1].split("\nWQShortcutResult *", 1)[0]
+    if "wq_shortcut_is_private(" not in body:
+        raise AssertionError(f"Shortcuts {action} must refuse WQ Files' own container")
+# Copy and Move can take a file out of an app's data: they need the read
+# switch as well, before queueing and again on the I/O queue.
+for action in ("copy", "move"):
+    body = shortcuts.split(f"WQShortcutResult *wq_shortcut_{action}(", 1)[1].split("\nWQShortcutResult *", 1)[0]
+    if body.count("wq_shortcut_read_refusal()") != 2:
+        raise AssertionError(f"Shortcuts {action} must check Allow Shortcuts to Read Files twice")
+require(main, "shouldSelectViewController:(UIViewController *)viewController",
+        "re-tapping a tab asks before leaving an editor with unsaved changes")
+require(main, "self.delegate = self;\n    self.tabBar.tintColor", "the tab controller is its own delegate")
+require(apps, "installed = wq_install_part(src, dst, YES, &error);",
+        "a confirmed restore installs over a part that does not hold still")
+require(apps, "BOOL lenient = [safetyManifest[kBackupTakenWhileChanging] isEqual:@YES];",
+        "rollback from a copy taken while the app wrote does not require it to hold still")
+require(apps, "if (WQAppsSupportRestorePurgesMissingPart(manifest[@\"Reason\"])) {\n        for (NSString *part in WQAppsSupportBackupParts(bundleID)) {\n            if ([parts containsObject:part]) continue;",
+        "compare lists what a restore removes from a part the backup lacks")
 require(main, "wq_move_expecting(path, dest, wq_identity_at(identities, i)", "Move Here revalidates the picked identity")
 require(main, "wq_delete_tree_expecting(path, wq_identity_at(identities, i)", "folder delete revalidates the selected identity")
 require(main, "wq_rename_expecting(item.path, name, item.identity", "rename revalidates the listed identity")

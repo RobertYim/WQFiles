@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Sandarkan Kumpulan Aplikasi";
 "Back up ${bundleID}" = "Sandarkan Data Aplikasi: ${bundleID}";
 "Back up the App Group ${groupID}" = "Sandarkan Kumpulan Aplikasi: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyandarkan folder kumpulan aplikasi dan mengembalikan folder sandaran. Sesetengah aplikasi menyimpan kebanyakan datanya di dalam kumpulan. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyandarkan Documents dan Library bagi aplikasi dan mengembalikan folder sandaran. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyandarkan folder kumpulan aplikasi dan mengembalikan folder sandaran. Sesetengah aplikasi menyimpan kebanyakan datanya di dalam kumpulan. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyandarkan Documents dan Library bagi aplikasi dan mengembalikan folder sandaran. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
 "Backup" = "Sandaran";
 "Clean App Caches" = "Bersihkan Cache Aplikasi";
 "Clean the caches of ${bundleID}" = "Bersihkan Cache Aplikasi: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp bagi satu aplikasi dan mengembalikan bilangan bait yang dikosongkan. Memerlukan “Benarkan Pintasan Mengubah Fail” dan “Benarkan Pemadaman” dalam tetapan WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyalin fail atau folder, termasuk antara aplikasi. Jika nama telah digunakan, item sedia ada dikekalkan dan salinan diberi nombor. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Menyalin fail atau folder, termasuk antara aplikasi. Jika nama telah digunakan, item sedia ada dikekalkan dan salinan diberi nombor. Memerlukan “Benarkan Pintasan Membaca Fail + Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
 "Copy ${path} to ${folder}" = "Salin: ${path} → ${folder}";
 "Copy File or Folder" = "Salin Fail atau Folder";
 "Delete ${path}" = "Padam: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencipta folder di dalam folder lain. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
 "Move ${path} to ${folder}" = "Alih: ${path} → ${folder}";
 "Move File or Folder" = "Alihkan Fail atau Folder";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mengalihkan fail atau folder. Jika nama telah digunakan dalam folder destinasi, pengalihan ditolak. Memerlukan “Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Mengalihkan fail atau folder. Jika nama telah digunakan dalam folder destinasi, pengalihan ditolak. Memerlukan “Benarkan Pintasan Membaca Fail + Benarkan Pintasan Mengubah Fail” dalam tetapan WQ Files.";
 "New Name" = "Nama Baharu";
 "New folder ${name} in ${folder}" = "Folder Baharu: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Namakan Semula: ${path} → ${name}";

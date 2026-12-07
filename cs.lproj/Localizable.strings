@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Zálohovat skupinu aplikací";
 "Back up ${bundleID}" = "Zálohovat data aplikace: ${bundleID}";
 "Back up the App Group ${groupID}" = "Zálohovat skupinu aplikací: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje složku skupiny aplikací a vrátí složku zálohy. Některé aplikace ukládají většinu dat ve skupině. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikace a vrátí složku zálohy. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje složku skupiny aplikací a vrátí složku zálohy. Některé aplikace ukládají většinu dat ve skupině. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zálohuje Documents a Library aplikace a vrátí složku zálohy. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
 "Backup" = "Záloha";
 "Clean App Caches" = "Vyčistit mezipaměti aplikace";
 "Clean the caches of ${bundleID}" = "Vyčistit mezipaměti aplikace: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Vymaže Library/Caches a tmp jedné aplikace a vrátí počet uvolněných bajtů. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“ a „Povolit mazání“.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Zkopíruje soubor nebo složku i mezi aplikacemi. Při shodě názvů ponechá existující položku a kopii očísluje. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Zkopíruje soubor nebo složku i mezi aplikacemi. Při shodě názvů ponechá existující položku a kopii očísluje. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám číst soubory + Povolit Zkratkám měnit soubory“.";
 "Copy ${path} to ${folder}" = "Kopírovat: ${path} → ${folder}";
 "Copy File or Folder" = "Zkopírovat soubor nebo složku";
 "Delete ${path}" = "Smazat: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Vytvoří složku uvnitř jiné složky. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
 "Move ${path} to ${folder}" = "Přesunout: ${path} → ${folder}";
 "Move File or Folder" = "Přesunout soubor nebo složku";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Přesune soubor nebo složku. Pokud už je název v cílové složce použitý, přesun odmítne. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám měnit soubory“.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Přesune soubor nebo složku. Pokud už je název v cílové složce použitý, přesun odmítne. V nastavení WQ Files musí být zapnuto „Povolit Zkratkám číst soubory + Povolit Zkratkám měnit soubory“.";
 "New Name" = "Nový název";
 "New folder ${name} in ${folder}" = "Nová složka: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Přejmenovat: ${path} → ${name}";

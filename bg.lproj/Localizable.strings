@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Архивиране на група приложения";
 "Back up ${bundleID}" = "Архивиране на данните на приложение: ${bundleID}";
 "Back up the App Group ${groupID}" = "Архивиране на група приложения: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Архивира папката на групата приложения и връща папката на архива. Някои приложения пазят повечето си данни в група. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Архивира Documents и Library на приложение и връща папката на архива. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Архивира папката на групата приложения и връща папката на архива. Някои приложения пазят повечето си данни в група. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Архивира Documents и Library на приложение и връща папката на архива. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
 "Backup" = "Архив";
 "Clean App Caches" = "Изчистване на кеша на приложение";
 "Clean the caches of ${bundleID}" = "Изчистване на кеша на приложение: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Изчиства Library/Caches и tmp на едно приложение и връща броя освободени байтове. Изисква „Разрешаване на Shortcuts да променя файлове“ и „Разрешаване на изтриването“ в настройките на WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Копира файл или папка, включително между приложения. Ако името е заето, запазва съществуващия елемент и номерира копието. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Копира файл или папка, включително между приложения. Ако името е заето, запазва съществуващия елемент и номерира копието. Изисква „Разрешаване на Shortcuts да чете файлове + Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
 "Copy ${path} to ${folder}" = "Копиране: ${path} → ${folder}";
 "Copy File or Folder" = "Копиране на файл или папка";
 "Delete ${path}" = "Изтриване: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Създава папка в друга папка. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
 "Move ${path} to ${folder}" = "Преместване: ${path} → ${folder}";
 "Move File or Folder" = "Преместване на файл или папка";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Премества файл или папка. Ако името вече се използва в целевата папка, преместването се отказва. Изисква „Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Премества файл или папка. Ако името вече се използва в целевата папка, преместването се отказва. Изисква „Разрешаване на Shortcuts да чете файлове + Разрешаване на Shortcuts да променя файлове“ в настройките на WQ Files.";
 "New Name" = "Ново име";
 "New folder ${name} in ${folder}" = "Нова папка: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Преименуване: ${path} → ${name}";

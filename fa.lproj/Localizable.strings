@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "پشتیبان‌گیری از گروه برنامه";
 "Back up ${bundleID}" = "پشتیبان‌گیری از داده‌های برنامه: ${bundleID}";
 "Back up the App Group ${groupID}" = "پشتیبان‌گیری از گروه برنامه: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از پوشهٔ گروه برنامه پشتیبان می‌گیرد و پوشهٔ نسخه را برمی‌گرداند. برخی برنامه‌ها بیشتر داده‌هایشان را در گروه نگه می‌دارند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از Documents و Library برنامه پشتیبان می‌گیرد و پوشهٔ نسخهٔ پشتیبان را برمی‌گرداند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از پوشهٔ گروه برنامه پشتیبان می‌گیرد و پوشهٔ نسخه را برمی‌گرداند. برخی برنامه‌ها بیشتر داده‌هایشان را در گروه نگه می‌دارند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "از Documents و Library برنامه پشتیبان می‌گیرد و پوشهٔ نسخهٔ پشتیبان را برمی‌گرداند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
 "Backup" = "نسخهٔ پشتیبان";
 "Clean App Caches" = "پاک کردن حافظه‌های پنهان برنامه";
 "Clean the caches of ${bundleID}" = "پاک کردن حافظه‌های پنهان برنامه: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Library/Caches و tmp یک برنامه را پاک می‌کند و شمار بایت‌های آزادشده را برمی‌گرداند. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» و «اجازهٔ حذف» فعال باشند.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "فایل یا پوشه‌ای را کپی می‌کند، حتی بین برنامه‌ها. اگر نام تکراری باشد، مورد موجود حفظ و نسخهٔ کپی شماره‌گذاری می‌شود. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "فایل یا پوشه‌ای را کپی می‌کند، حتی بین برنامه‌ها. اگر نام تکراری باشد، مورد موجود حفظ و نسخهٔ کپی شماره‌گذاری می‌شود. در تنظیمات WQ Files باید «اجازهٔ خواندن فایل‌ها به Shortcuts + اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
 "Copy ${path} to ${folder}" = "کپی: ${path} ← ${folder}";
 "Copy File or Folder" = "کپی فایل یا پوشه";
 "Delete ${path}" = "حذف: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "پوشه‌ای درون پوشهٔ دیگری می‌سازد. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
 "Move ${path} to ${folder}" = "انتقال: ${path} ← ${folder}";
 "Move File or Folder" = "انتقال فایل یا پوشه";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "فایل یا پوشه‌ای را منتقل می‌کند. اگر نام در پوشهٔ مقصد استفاده شده باشد، انتقال انجام نمی‌شود. در تنظیمات WQ Files باید «اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "فایل یا پوشه‌ای را منتقل می‌کند. اگر نام در پوشهٔ مقصد استفاده شده باشد، انتقال انجام نمی‌شود. در تنظیمات WQ Files باید «اجازهٔ خواندن فایل‌ها به Shortcuts + اجازهٔ تغییر فایل‌ها به Shortcuts» فعال باشد.";
 "New Name" = "نام جدید";
 "New folder ${name} in ${folder}" = "پوشه جدید: ${name} ← ${folder}";
 "Rename ${path} to ${name}" = "تغییر نام: ${path} ← ${name}";

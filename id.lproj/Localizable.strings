@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Cadangkan Grup Aplikasi";
 "Back up ${bundleID}" = "Cadangkan Data Aplikasi: ${bundleID}";
 "Back up the App Group ${groupID}" = "Cadangkan Grup Aplikasi: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan folder Grup Aplikasi dan mengembalikan folder cadangan. Beberapa aplikasi menyimpan sebagian besar data dalam grup. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan Documents dan Library aplikasi dan mengembalikan folder cadangan. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan folder Grup Aplikasi dan mengembalikan folder cadangan. Beberapa aplikasi menyimpan sebagian besar data dalam grup. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Mencadangkan Documents dan Library aplikasi dan mengembalikan folder cadangan. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
 "Backup" = "Cadangan";
 "Clean App Caches" = "Bersihkan Cache Aplikasi";
 "Clean the caches of ${bundleID}" = "Bersihkan Cache Aplikasi: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Membersihkan Library/Caches dan tmp dari satu aplikasi dan mengembalikan jumlah byte yang dikosongkan. Memerlukan “Izinkan Pintasan Mengubah File” dan “Izinkan Penghapusan” di pengaturan WQ Files.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Menyalin file atau folder, termasuk antar aplikasi. Jika namanya sudah dipakai, item yang ada dipertahankan dan salinan diberi nomor. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Menyalin file atau folder, termasuk antar aplikasi. Jika namanya sudah dipakai, item yang ada dipertahankan dan salinan diberi nomor. Memerlukan “Izinkan Pintasan Membaca File + Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
 "Copy ${path} to ${folder}" = "Salin: ${path} → ${folder}";
 "Copy File or Folder" = "Salin File atau Folder";
 "Delete ${path}" = "Hapus: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Membuat folder di dalam folder lain. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
 "Move ${path} to ${folder}" = "Pindahkan: ${path} → ${folder}";
 "Move File or Folder" = "Pindahkan File atau Folder";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Memindahkan file atau folder. Jika nama sudah dipakai di folder tujuan, pemindahan ditolak. Memerlukan “Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Memindahkan file atau folder. Jika nama sudah dipakai di folder tujuan, pemindahan ditolak. Memerlukan “Izinkan Pintasan Membaca File + Izinkan Pintasan Mengubah File” di pengaturan WQ Files.";
 "New Name" = "Nama Baru";
 "New folder ${name} in ${folder}" = "Folder Baru: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Ubah Nama: ${path} → ${name}";

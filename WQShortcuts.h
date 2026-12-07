@@ -42,6 +42,9 @@ WQShortcutResult *wq_shortcut_export(NSString *path);
 
 // Changing: need the setting. Copy and Save give "Name 2" for a name that
 // is taken; Move, Rename and New Folder refuse it.
+// Copy and Move also need Allow Shortcuts to Read Files: they take data out
+// of where it was. No changing action touches WQ Files' own container
+// outside its Documents folder.
 WQShortcutResult *wq_shortcut_copy(NSString *path, NSString *toFolder);
 WQShortcutResult *wq_shortcut_move(NSString *path, NSString *toFolder);
 WQShortcutResult *wq_shortcut_rename(NSString *path, NSString *newName);

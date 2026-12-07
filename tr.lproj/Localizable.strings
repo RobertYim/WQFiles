@@ -1233,13 +1233,13 @@
 "Back Up App Group" = "Uygulama grubunu yedekle";
 "Back up ${bundleID}" = "Uygulama verilerini yedekle: ${bundleID}";
 "Back up the App Group ${groupID}" = "Uygulama grubunu yedekle: ${groupID}";
-"Backs up an App Group's folder like Apps \u2192 App Groups\u2026 \u2192 Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Uygulama grubu klasörünü yedekler ve yedek klasörünü döndürür. Bazı uygulamalar verilerinin çoğunu bir grupta tutar. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
-"Backs up an app's Documents and Library like Apps \u2192 Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Uygulamanın Documents ve Library klasörlerini yedekler ve yedek klasörünü döndürür. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
+"Backs up an App Group's folder like Apps → App Groups… → Back Up Data, and gives the backup's folder. Some apps keep most of their data in a group. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Uygulama grubu klasörünü yedekler ve yedek klasörünü döndürür. Bazı uygulamalar verilerinin çoğunu bir grupta tutar. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
+"Backs up an app's Documents and Library like Apps → Back Up, and gives the backup's folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Uygulamanın Documents ve Library klasörlerini yedekler ve yedek klasörünü döndürür. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
 "Backup" = "Yedek";
 "Clean App Caches" = "Uygulama önbelleğini temizle";
 "Clean the caches of ${bundleID}" = "Uygulama önbelleğini temizle: ${bundleID}";
 "Clears Library/Caches and tmp of one app, like the Cache Cleaner, and gives the number of bytes freed. Needs Allow Shortcuts to Change Files and Allow Deleting in WQ Files." = "Bir uygulamanın Library/Caches ve tmp klasörlerini temizler ve boşaltılan bayt sayısını döndürür. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” ve “Silmeye İzin Ver” seçeneklerinin açık olması gerekir.";
-"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Bir dosyayı veya klasörü uygulamalar arasında da kopyalar. Ad kullanımdaysa mevcut öğe korunur ve kopyaya numara eklenir. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
+"Copies a file or folder into another folder, also between apps. A name that is taken is kept and the copy gets a number. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Bir dosyayı veya klasörü uygulamalar arasında da kopyalar. Ad kullanımdaysa mevcut öğe korunur ve kopyaya numara eklenir. WQ Files ayarlarında “Kestirmelerin Dosyaları Okumasına İzin Ver + Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
 "Copy ${path} to ${folder}" = "Kopyala: ${path} → ${folder}";
 "Copy File or Folder" = "Dosya veya klasörü kopyala";
 "Delete ${path}" = "Sil: ${path}";
@@ -1261,7 +1261,7 @@
 "Makes a folder inside a folder. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Bir klasörün içinde yeni bir klasör oluşturur. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
 "Move ${path} to ${folder}" = "Taşı: ${path} → ${folder}";
 "Move File or Folder" = "Dosya veya klasörü taşı";
-"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Change Files in WQ Files' settings." = "Bir dosyayı veya klasörü taşır. Hedef klasörde ad zaten kullanılıyorsa taşıma reddedilir. WQ Files ayarlarında “Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
+"Moves a file or folder into another folder. Nothing is replaced: if the name is taken there, the move is refused. Needs Allow Shortcuts to Read Files + Allow Shortcuts to Change Files in WQ Files' settings." = "Bir dosyayı veya klasörü taşır. Hedef klasörde ad zaten kullanılıyorsa taşıma reddedilir. WQ Files ayarlarında “Kestirmelerin Dosyaları Okumasına İzin Ver + Kestirmelerin Dosyaları Değiştirmesine İzin Ver” seçeneğinin açık olması gerekir.";
 "New Name" = "Yeni ad";
 "New folder ${name} in ${folder}" = "Yeni Klasör: ${name} → ${folder}";
 "Rename ${path} to ${name}" = "Yeniden Adlandır: ${path} → ${name}";
