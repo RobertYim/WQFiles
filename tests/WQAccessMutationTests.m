@@ -333,6 +333,14 @@ int main(void)
             check(!wq_write_from_file(wal, replacement, &error) && has(wal, @"wal"), @"the -wal of a database in use is not replaced");
             check(!wq_create_file_from([db stringByAppendingString:@"-journal"], replacement, &error) &&
                   ![fm fileExistsAtPath:[db stringByAppendingString:@"-journal"]], @"no -journal is created next to a database in use");
+            error = nil;
+            check(!wq_rename(db, @"renamed.sqlite", &error) && has(db, @"db") && error.length,
+                  @"a database in use is not renamed away from its -wal");
+            NSString *elsewhere = [base stringByAppendingPathComponent:@"live-db-elsewhere"];
+            check([fm createDirectoryAtPath:elsewhere withIntermediateDirectories:NO attributes:nil error:nil], @"create move target");
+            error = nil;
+            check(!wq_move(wal, elsewhere, &error) && has(wal, @"wal") && [error containsString:@"analytics.sqlite"],
+                  @"the -wal of a database in use is not moved away");
             check(wq_delete(unrelated, &error) && ![fm fileExistsAtPath:unrelated], @"other sets in the same folder are unaffected");
             check(!wq_delete_tree(liveDir, nil, nil, NULL, NULL, &error) && has(db, @"db") && has(wal, @"wal") && has(shm, @"shm"),
                   @"a folder delete stops before any file of a database in use");

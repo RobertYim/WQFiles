@@ -84,6 +84,7 @@ compile_run WQScanInodeCheckpointTests WQLocalization.m tests/WQScanInodeCheckpo
 compile_run WQAppsCopyTests WQLocalization.m tests/WQAppsCopyTests.m WQCore.m
 compile_run WQAppsSupportTests WQLocalization.m tests/WQAppsSupportTests.m
 compile_run WQStoreIconsTests WQLocalization.m tests/WQStoreIconsTests.m
+compile_run WQTextSupportTests tests/WQTextSupportTests.m
 compile_run WQCacheSafetyTests tests/WQCacheSafetyTests.m
 compile_run WQPlistEditorSupportTests tests/WQPlistEditorSupportTests.m
 compile_run WQHexViewerHelpersTests tests/WQHexViewerHelpersTests.m

@@ -1136,7 +1136,7 @@
 "Select Automatically" = "Vybrat automaticky";
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Vždy vybrat: položka se vybere po každém skenování a také pomocí Vybrat vše, stejně jako mezipaměti. Vybrat ručně: pokaždé ji vyberete sami. Později to můžete změnit podržením položky v Čištění mezipaměti.\n\nPřidávejte pouze to, bez čeho se aplikace obejde: vše, co tam uchovává (koncepty, stažené soubory, přihlášení), po vyčištění zmizí.";
 "App Store Icons" = "Ikony App Storu";
-"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps and your region to Apple. Sideloaded apps keep the placeholder." = "Ikony App Storu: ikony jiných aplikací nelze přečíst pomocí worse_query. Je-li tato možnost zapnutá, WQ Files si o ně vyžádá data z App Storu společnosti Apple, čímž společnosti Apple odešle ID vašich aplikací a váš region. Aplikacím instalovaným mimo App Store zůstane zástupná ikona.";
+"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Ikony z App Storu: ikony jiných aplikací nelze pomocí worse_query přečíst. Když je volba zapnutá, WQ Files si je vyžádá z App Storu společnosti Apple, čímž se společnosti Apple odešlou ID vašich aplikací spolu s vaší oblastí a preferovanými jazyky. U aplikace nainstalované sideloadem na ni podržte prst a použijte „Vybrat ikonu“.";
 "Another app is using this file and has locked it. Quit that app and try again." = "Tento soubor používá a uzamkla jiná aplikace. Ukončete ji a zkuste to znovu.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Nezměněno: %@ patří do stejné databáze SQLite, kterou používá jiná aplikace. Její soubory lze měnit pouze společně. Ukončete tuto aplikaci a zkuste to znovu.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Nezměněno: %@ stejné databáze SQLite selhalo a její soubory lze měnit pouze společně.";
@@ -1286,3 +1286,12 @@
 "The full path of the folder." = "Úplná cesta ke složce.";
 "The group's identifier, for example group.com.example.app." = "Identifikátor skupiny, např. group.com.example.app.";
 "To Folder" = "Do složky";
+"Choose Icon" = "Vybrat ikonu";
+"Choose Icon…" = "Vybrat ikonu…";
+"Reset Icon" = "Obnovit ikonu";
+"Search the App Store" = "Hledat v App Storu";
+"Couldn't reach the App Store." = "Nelze se připojit k App Storu.";
+"No apps found." = "Nebyly nalezeny žádné aplikace.";
+"Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Vyberte aplikaci z App Storu, jejíž ikonu má tato aplikace zobrazovat. Hledaný text se odešle společnosti Apple.";
+"Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspektory nelze v této verzi iOS spustit: JavaScriptCore neumožňuje skript zastavit.";
+"%@ (line %@)" = "%@ (řádek %@)";

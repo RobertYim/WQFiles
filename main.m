@@ -13,6 +13,7 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <sys/sysctl.h>
 #import <sys/utsname.h>
+#import "WQTextSupport.h"
 #import "WQAccess.h"
 #import "WQShortcuts.h"
 #import "WQLaunchServices.h"
@@ -133,7 +134,7 @@ static void wq_configure_shortcuts_row(UITableViewCell *cell, UIListContentConfi
     cell.selectionStyle = UITableViewCellSelectionStyleNone;
 }
 
-static NSString *const kWQStoreIconsFooter = @"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps and your region to Apple. Sideloaded apps keep the placeholder.";
+static NSString *const kWQStoreIconsFooter = @"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon.";
 static BOOL wq_show_folder_sizes(void)
 {
     return [NSUserDefaults.standardUserDefaults boolForKey:kWQShowFolderSizesPref];
@@ -418,6 +419,8 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
             display = [WQFileDisplay new];
             display.truncated = data.length > kViewLimit;
             NSData *view = display.truncated ? [data subdataWithRange:NSMakeRange(0, kViewLimit)] : data;
+            // The cut can land inside a UTF-8 character: text keeps only whole ones.
+            NSData *textView = display.truncated ? WQUTF8Prefix(data, kViewLimit) : data;
             if (!display.truncated) {
                 NSPropertyListFormat format = 0;
                 id plist = [NSPropertyListSerialization propertyListWithData:view options:0 format:&format error:nil];
@@ -445,7 +448,7 @@ static UIImage *wq_downsampled_image(NSString *path, NSData *head, NSDictionary 
             if (!display.plistText && !display.image) {
                 display.image = [UIImage imageWithData:view];
                 if (!display.image) {
-                    NSString *text = [[NSString alloc] initWithData:view encoding:NSUTF8StringEncoding];
+                    NSString *text = [[NSString alloc] initWithData:textView encoding:NSUTF8StringEncoding];
                     if (text && ![text containsString:@"\0"]) display.text = text;
                     else display.hexText = wq_file_hex_dump(view, display.truncated);
                 }
@@ -4271,6 +4274,9 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         struct stat st;
         BOOL exists = wq_stat(dest, &st);
+        // The version the user is asked about: a file that changes after the
+        // question is refused rather than overwritten (as for several files).
+        NSDictionary *confirmed = exists ? wq_file_version(dest) : nil;
         dispatch_async(dispatch_get_main_queue(), ^{
             if (!exists) {
                 [self runIO:^BOOL(NSString **error) {
@@ -4284,7 +4290,8 @@ static NSString *wq_free_name_in(NSString *dir, NSString *name, NSMutableSet<NSS
             [alert addAction:wq_alert_action(@"Cancel", UIAlertActionStyleCancel, ^(UIAlertAction *__unused a) { cleanup(); })];
             [alert addAction:wq_alert_action(@"Replace", UIAlertActionStyleDestructive, ^(UIAlertAction *__unused a) {
                 [self runIO:^BOOL(NSString **error) {
-                    BOOL ok = wq_write_from_file(dest, source, error);
+                    BOOL ok = confirmed ? wq_write_from_file_if_unchanged(dest, source, confirmed, error)
+                                        : wq_write_from_file(dest, source, error);
                     cleanup();
                     return ok;
                 } failure:WQLocalizedNullable(@"Import failed")];
@@ -5999,6 +6006,7 @@ static BOOL wq_startup_checked;
 // switched) didn't run the check itself and must not show "passed".
 static BOOL gHealthFailed;
 static void wq_apply_design(void);
+static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 
 @interface WQPrismHomeViewController : UIViewController
 @end
@@ -7050,6 +7058,7 @@ static NSString *const kWQTroubleshootingFooter =
                 if (!on) [defaults removeObjectForKey:kWQLastFolderPref];
             } else if (indexPath.row == 4) [defaults setBool:!on forKey:kWQUpdateCheckOffPref];
             else if (indexPath.row == 5) {
+                if (!wq_design_switch_allowed(weakSelf, (UISwitch *)action.sender)) return;
                 // Settings is a sheet over the tabs: close it, then swap the screens.
                 wq_set_prism_enabled(on);
                 [weakSelf dismissViewControllerAnimated:YES completion:^{ wq_apply_design(); }];
@@ -7646,6 +7655,7 @@ static NSString *const kWQTroubleshootingFooter =
                   : row == 6 ? wq_prism_enabled()
                   : row == 8 ? wq_show_folder_sizes()
                   : wq_deleting_allowed();
+        __weak typeof(self) weakSelf = self;   // the switch lives in a cell this controller owns
         [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
             BOOL on = ((UISwitch *)action.sender).isOn;
             if (row == 1) [defaults setBool:on forKey:kWQShowItemCountsPref];
@@ -7653,7 +7663,10 @@ static NSString *const kWQTroubleshootingFooter =
             else if (row == 2) wq_set_keep_before_restore(on);
             else if (row == 4) { [defaults setBool:!on forKey:kWQReopenOffPref]; if (!on) [defaults removeObjectForKey:kWQLastFolderPref]; }
             else if (row == 5) [defaults setBool:!on forKey:kWQUpdateCheckOffPref];
-            else if (row == 6) { wq_set_prism_enabled(on); wq_apply_design(); }
+            else if (row == 6) {
+                if (!wq_design_switch_allowed(weakSelf, (UISwitch *)action.sender)) return;
+                wq_set_prism_enabled(on); wq_apply_design();
+            }
             else wq_set_deleting_allowed(on);
         }] forControlEvents:UIControlEventValueChanged];
         cell.contentConfiguration = c;
@@ -8075,6 +8088,38 @@ static BOOL wq_crashed_last_run_take(void);
 }
 
 @end
+
+static BOOL wq_controller_has_unsaved(UIViewController *vc)
+{
+    if (!vc) return NO;
+    if ([vc conformsToProtocol:@protocol(WQUnsavedEditing)] &&
+        [(UIViewController<WQUnsavedEditing> *)vc wq_needsLeaveConfirmation]) return YES;
+    for (UIViewController *child in vc.childViewControllers)   // every tab and every screen of a stack
+        if (wq_controller_has_unsaved(child)) return YES;
+    return vc.presentedViewController && vc.presentedViewController.presentingViewController == vc
+        && wq_controller_has_unsaved(vc.presentedViewController);
+}
+
+// An editor in any window (any tab, under any sheet) with unsaved changes or
+// a save under way: switching the design would throw it away.
+static BOOL wq_any_unsaved_editor(void)
+{
+    for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+        if (![scene.delegate isKindOfClass:WQSceneDelegate.class]) continue;
+        if (wq_controller_has_unsaved(((WQSceneDelegate *)scene.delegate).window.rootViewController)) return YES;
+    }
+    return NO;
+}
+
+// The New Design switch: refused (and turned back) while an editor has
+// unsaved changes, so they are saved or discarded there first.
+static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle)
+{
+    if (!wq_any_unsaved_editor()) return YES;
+    [toggle setOn:wq_prism_enabled() animated:YES];
+    wq_alert(host, WQLocalized(@"Unsaved changes"), nil);
+    return NO;
+}
 
 // New Design switched in Settings: every window gets the other start screen.
 static void wq_apply_design(void)

@@ -154,11 +154,45 @@ static BOOL wq_inspector_has_manifest(NSString *dir)
 // A folder name from the inspector's name: no path separators, no leading dot.
 static NSString *wq_inspector_folder_name(NSString *name)
 {
-    NSMutableString *clean = [[[name componentsSeparatedByCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"/:\\"]]
-                                componentsJoinedByString:@"-"] mutableCopy];
-    while ([clean hasPrefix:@"."]) [clean deleteCharactersInRange:NSMakeRange(0, 1)];
-    NSString *trimmed = [clean stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
-    return trimmed.length ? trimmed : @"Inspector";
+    NSString *clean = [[name componentsSeparatedByCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"/:\\"]]
+                       componentsJoinedByString:@"-"];
+    // Spaces and dots are trimmed together until neither leads, so " .Notes"
+    // can't become a hidden folder that the list skips.
+    NSCharacterSet *space = NSCharacterSet.whitespaceAndNewlineCharacterSet;
+    for (;;) {
+        NSString *next = [clean stringByTrimmingCharactersInSet:space];
+        while ([next hasPrefix:@"."]) next = [next substringFromIndex:1];
+        if ([next isEqualToString:clean]) break;
+        clean = next;
+    }
+    return clean.length ? clean : @"Inspector";
+}
+
+// The "name" in an installed folder's manifest, read even when the rest of
+// the inspector no longer loads, so a reinstall can still repair it.
+static NSString *wq_inspector_manifest_name(NSString *dir)
+{
+    NSData *data = [NSData dataWithContentsOfFile:[dir stringByAppendingPathComponent:@"manifest.json"]];
+    id manifest = data.length && data.length <= 64 * 1024 ? [NSJSONSerialization JSONObjectWithData:data options:0 error:nil] : nil;
+    id name = [manifest isKindOfClass:NSDictionary.class] ? manifest[@"name"] : nil;
+    return [name isKindOfClass:NSString.class] ? name : nil;
+}
+
+// The folder for an inspector: its own folder when one with the same name is
+// installed (an update), otherwise a free folder, so two inspectors whose
+// names map to the same folder ("A/B" and "A:B") both stay installed.
+static NSString *wq_inspector_destination(NSString *folder, NSString *name, BOOL *update)
+{
+    NSString *base = wq_inspector_folder_name(name);
+    *update = NO;
+    for (NSUInteger n = 1; n < 1000; n++) {
+        NSString *candidate = [folder stringByAppendingPathComponent:
+                               n == 1 ? base : [NSString stringWithFormat:@"%@ %lu", base, (unsigned long)n]];
+        struct stat st;
+        if (lstat(candidate.fileSystemRepresentation, &st) != 0) return candidate;
+        if (S_ISDIR(st.st_mode) && [wq_inspector_manifest_name(candidate) isEqualToString:name]) { *update = YES; return candidate; }
+    }
+    return nil;
 }
 
 #ifdef WQ_INSPECTOR_TESTING
@@ -180,6 +214,8 @@ WQInspector *wq_inspector_install_zip(NSString *zipPath, NSString *folder, BOOL 
     }
     WQInspector *installed = nil;
     NSString *problem = nil;
+    BOOL keepStage = NO;
+    NSString *old = nil;
     @try {
         NSString *extractError = nil;
         if (!wq_zip_extract(zipPath, content, wq_archive_posix_io(), 32ull * 1024 * 1024, nil, nil, NULL, NULL, &extractError)) {
@@ -205,17 +241,17 @@ WQInspector *wq_inspector_install_zip(NSString *zipPath, NSString *folder, BOOL 
         NSString *loadError = nil;
         WQInspector *candidate = wq_inspector_load(root, &loadError);
         if (!candidate) { problem = loadError; return nil; }
-        NSString *destination = [folder stringByAppendingPathComponent:wq_inspector_folder_name(candidate.name)];
-        NSString *old = [stage stringByAppendingPathComponent:@"old"];
-        struct stat st;
-        BOOL hadOld = lstat(destination.fileSystemRepresentation, &st) == 0;
+        BOOL hadOld = NO;
+        NSString *destination = wq_inspector_destination(folder, candidate.name, &hadOld);
+        if (!destination) { problem = WQLocalized(@"The Inspectors folder can't be written."); return nil; }
+        old = [stage stringByAppendingPathComponent:@"old"];
         if (hadOld && rename(destination.fileSystemRepresentation, old.fileSystemRepresentation) != 0) {
             problem = WQLocalizedFormat(@"The installed inspector can't be replaced: %s", strerror(errno));
             return nil;
         }
         if (rename(root.fileSystemRepresentation, destination.fileSystemRepresentation) != 0) {
             problem = WQLocalizedFormat(@"The inspector can't be installed: %s", strerror(errno));
-            if (hadOld) rename(old.fileSystemRepresentation, destination.fileSystemRepresentation);
+            if (hadOld && rename(old.fileSystemRepresentation, destination.fileSystemRepresentation) != 0) keepStage = YES;
             return nil;
         }
         installed = wq_inspector_load(destination, &problem);
@@ -226,14 +262,21 @@ WQInspector *wq_inspector_install_zip(NSString *zipPath, NSString *folder, BOOL 
             // The new folder doesn't load after all: it goes back into the
             // stage (removed below) and the inspector from before returns.
             NSString *failed = [stage stringByAppendingPathComponent:@"failed"];
-            if (rename(destination.fileSystemRepresentation, failed.fileSystemRepresentation) == 0 && hadOld)
-                rename(old.fileSystemRepresentation, destination.fileSystemRepresentation);
+            if (rename(destination.fileSystemRepresentation, failed.fileSystemRepresentation) != 0) {
+                if (hadOld) keepStage = YES;
+            } else if (hadOld && rename(old.fileSystemRepresentation, destination.fileSystemRepresentation) != 0) {
+                keepStage = YES;
+            }
             return nil;
         }
         if (replaced) *replaced = hadOld;
         return installed;
     } @finally {
-        [fm removeItemAtPath:stage error:nil];
+        // When the inspector from before couldn't be put back, its copy in the
+        // stage is all that's left of it, so the stage stays (hidden) rather
+        // than being deleted along with the failed install.
+        if (keepStage) NSLog(@"inspector install: previous version kept at %@", old ?: stage);
+        else [fm removeItemAtPath:stage error:nil];
         if (!installed && error) *error = problem ?: @"?";
     }
 }
@@ -410,7 +453,7 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
         // than run without the limit the user was promised.
         JSContextGroupRelease(group);
         NSLog(@"[wqfiles] inspector: JavaScriptCore has no execution time limit on this iOS; scripts are not run");
-        if (error) *error = @"Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script.";
+        if (error) *error = WQLocalized(@"Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script.");
         return nil;
     }
     setTimeLimit(group, timeLimit, wq_inspector_terminate, NULL);
@@ -428,7 +471,7 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
         JSValue *line = exception[@"line"];
         NSString *text = exception.toString;
         if (text.length)
-            exceptionText = line.isNumber ? [NSString stringWithFormat:@"%@ (line %@)", text, line.toString] : text;
+            exceptionText = line.isNumber ? WQLocalizedFormat(@"%@ (line %@)", text, line.toString) : text;
     };
     NSMutableArray<NSString *> *log = [NSMutableArray new];
     context[@"console"] = @{};

@@ -2208,6 +2208,10 @@ BOOL wq_rename_expecting(NSString *path, NSString *newName, NSDictionary<NSStrin
         NSString *refusal = wq_sqlite_family_refusal([path.stringByDeletingLastPathComponent stringByAppendingPathComponent:newName]);
         if (refusal) { if (errorText) *errorText = refusal; return NO; }
     }
+    // As for delete and write: renaming one file of a database another app
+    // has open leaves its committed -wal rows behind.
+    NSString *sourceRefusal = wq_sqlite_family_refusal(path);
+    if (sourceRefusal) { if (errorText) *errorText = sourceRefusal; return NO; }
     NSString *parentPath = path.stringByDeletingLastPathComponent;
     int parent = wq_open_directory_flags(parentPath, O_SEARCH);
     if (parent < 0) { if (errorText) *errorText = wq_errno(errno); return NO; }
@@ -2324,6 +2328,10 @@ BOOL wq_move_expecting(NSString *path, NSString *destDir, NSDictionary<NSString 
         NSString *refusal = wq_sqlite_family_refusal([target stringByAppendingPathComponent:name]);
         if (refusal) { if (errorText) *errorText = refusal; return NO; }
     }
+    // As for delete and write: moving one file of a database another app has
+    // open leaves its committed -wal rows behind.
+    NSString *sourceRefusal = wq_sqlite_family_refusal(source);
+    if (sourceRefusal) { if (errorText) *errorText = sourceRefusal; return NO; }
     int from = wq_open_directory_flags(sourceParent, O_SEARCH);
     if (from < 0) { if (errorText) *errorText = wq_errno(errno); return NO; }
     int to = wq_open_directory_flags(target, O_SEARCH);

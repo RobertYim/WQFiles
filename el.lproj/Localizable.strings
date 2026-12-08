@@ -1136,7 +1136,7 @@
 "Select Automatically" = "Αυτόματη επιλογή";
 "Always Select: it's selected after every scan and by Select All, like caches. Select by Hand: you pick it each time. You can change this later by touching and holding it in the Cache Cleaner.\n\nOnly add what the app can do without: anything it keeps there (drafts, downloads, logins) is gone once cleaned." = "Πάντα επιλογή: επιλέγεται μετά από κάθε σάρωση και με την Επιλογή όλων, όπως οι cache. Μη αυτόματη επιλογή: το επιλέγετε κάθε φορά. Μπορείτε να το αλλάξετε αργότερα πατώντας παρατεταμένα το στοιχείο στην Εκκαθάριση cache.\n\nΠροσθέστε μόνο ό,τι μπορεί να αποχωριστεί η εφαρμογή: οτιδήποτε διατηρεί εκεί (πρόχειρα, λήψεις, συνδέσεις) χάνεται μετά την εκκαθάριση.";
 "App Store Icons" = "Εικονίδια App Store";
-"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps and your region to Apple. Sideloaded apps keep the placeholder." = "Εικονίδια App Store: τα εικονίδια άλλων εφαρμογών δεν μπορούν να διαβαστούν με το worse_query. Όταν είναι ενεργό, το WQ Files τα ζητά από το App Store της Apple, στέλνοντας στην Apple τα αναγνωριστικά των εφαρμογών σας και την περιοχή σας. Οι εφαρμογές που εγκαταστάθηκαν με sideload διατηρούν το σύμβολο κράτησης θέσης.";
+"App Store Icons: other apps' icons can't be read with worse_query. When on, WQ Files asks Apple's App Store for them, which sends the ids of your apps to Apple, along with your region and preferred languages. For a sideloaded app, touch and hold it and use Choose Icon." = "Εικονίδια App Store: τα εικονίδια άλλων εφαρμογών δεν διαβάζονται με το worse_query. Όταν είναι ενεργό, το WQ Files τα ζητά από το App Store της Apple, στέλνοντας στην Apple τα αναγνωριστικά των εφαρμογών σας μαζί με την περιοχή και τις προτιμώμενες γλώσσες σας. Για μια εφαρμογή με sideload, αγγίξτε την παρατεταμένα και χρησιμοποιήστε «Επιλογή εικονιδίου».";
 "Another app is using this file and has locked it. Quit that app and try again." = "Μια άλλη εφαρμογή χρησιμοποιεί και έχει κλειδώσει αυτό το αρχείο. Κλείστε εκείνη την εφαρμογή και δοκιμάστε ξανά.";
 "Not changed: %@ belongs to the same SQLite database and another app is using it. Its files are only changed together. Quit that app and try again." = "Δεν άλλαξε: το %@ ανήκει στην ίδια βάση δεδομένων SQLite που χρησιμοποιεί μια άλλη εφαρμογή. Τα αρχεία της αλλάζουν μόνο μαζί. Κλείστε εκείνη την εφαρμογή και δοκιμάστε ξανά.";
 "Not changed: %@ of the same SQLite database failed, and its files are only changed together." = "Δεν άλλαξε: το %@ της ίδιας βάσης δεδομένων SQLite απέτυχε και τα αρχεία της αλλάζουν μόνο μαζί.";
@@ -1286,3 +1286,12 @@
 "The full path of the folder." = "Η πλήρης διαδρομή του φακέλου.";
 "The group's identifier, for example group.com.example.app." = "Το αναγνωριστικό της ομάδας, π.χ. group.com.example.app.";
 "To Folder" = "Σε φάκελο";
+"Choose Icon" = "Επιλογή εικονιδίου";
+"Choose Icon…" = "Επιλογή εικονιδίου…";
+"Reset Icon" = "Επαναφορά εικονιδίου";
+"Search the App Store" = "Αναζήτηση στο App Store";
+"Couldn't reach the App Store." = "Δεν ήταν δυνατή η σύνδεση με το App Store.";
+"No apps found." = "Δεν βρέθηκαν εφαρμογές.";
+"Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Επιλέξτε την εφαρμογή του App Store της οποίας το εικονίδιο θα δείχνει αυτή η εφαρμογή. Το κείμενο αναζήτησης αποστέλλεται στην Apple.";
+"Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Οι επιθεωρητές δεν μπορούν να εκτελεστούν σε αυτήν την έκδοση iOS: το JavaScriptCore δεν προσφέρει τρόπο διακοπής ενός σεναρίου.";
+"%@ (line %@)" = "%@ (γραμμή %@)";
