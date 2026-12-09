@@ -1315,6 +1315,20 @@ BOOL wq_write_from_file_if_unchanged(NSString *path, NSString *source, NSDiction
     return wq_write_from_file_checked(path, source, expected, NULL, errorText);
 }
 
+BOOL wq_replace_file_from(NSString *path, NSString *source, BOOL *replaceable, NSString **errorText)
+{
+    *replaceable = NO;
+    NSDictionary *version = wq_file_version(path);   // lstat: a link is not a regular file
+    if (!version) return NO;
+    *replaceable = YES;
+    // New bytes under an old -wal would be read with the old rows applied.
+    NSString *refusal = wq_sqlite_family_pending_refusal(path);
+    if (refusal) { if (errorText) *errorText = refusal; return NO; }
+    BOOL ok = wq_write_from_file_checked(path, source, version, NULL, errorText);
+    wq_log(@"replace upload: %@: %@", path, ok ? @"OK" : errorText && *errorText ? *errorText : @"failed");
+    return ok;
+}
+
 static BOOL wq_write_from_file_checked(NSString *path, NSString *source, NSDictionary *expected,
                                        NSString **backupUnit, NSString **errorText)
 {

@@ -253,8 +253,10 @@ A folder's ••• menu → **Share on Wi-Fi…** opens a web page for that fo
 any browser on the same Wi-Fi (address and QR code on screen).
 
 - Browse, open and download files, and download folders as ZIP. With **Allow
-  Uploads**, add files by button or drag and drop. Nothing is ever
-  overwritten or deleted.
+  Uploads**, add files by button or drag and drop. A taken name is saved as
+  "name 2"; turn on **Replace Existing Files** to replace the file instead
+  (the old one is kept in File Backups). Folders are never replaced, and
+  nothing is deleted.
 - Password protected: user `wq`, a new random password each time, or a fixed
   one in **Settings → Sharing Password** (kept in the keychain).
 - It stops when you close the screen or leave WQ Files. The page follows the

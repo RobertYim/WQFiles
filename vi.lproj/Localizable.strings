@@ -1298,3 +1298,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Không thay đổi: %@ chứa các thay đổi của cùng cơ sở dữ liệu SQLite chưa có trong %@. Di chuyển hoặc đổi tên chỉ một tệp của nó sẽ làm mất chúng.";
 "This folder changed while it was being read. Reload the page." = "Thư mục này đã thay đổi trong khi đang đọc. Hãy tải lại trang.";
 "%@ (%lu unreadable items left out)" = "%@ (đã bỏ qua %lu mục không đọc được)";
+"Replace Existing Files" = "Thay thế tệp hiện có";
+"Replace Existing Files is off. Reload the page." = "“Thay thế tệp hiện có” đang tắt. Hãy tải lại trang.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Thả tệp vào đây hoặc dùng “Tải tệp lên”. Tệp cùng tên sẽ được thay thế; tệp cũ được giữ trong “Bản sao lưu Tệp” trên thiết bị.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "Cho phép tải lên: trình duyệt có thể thêm tệp vào thư mục này và các thư mục con. “Thay thế tệp hiện có” đang bật: tệp tải lên sẽ thay thế tệp cùng tên, và tệp cũ được giữ trong “Bản sao lưu Tệp”. Thư mục không bao giờ bị thay thế, và không có gì bị xóa.";

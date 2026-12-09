@@ -1294,3 +1294,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nepakeista: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@. Perkėlus ar pervadinus tik vieną jos failą, jie būtų prarasti.";
 "This folder changed while it was being read. Reload the page." = "Šis aplankas pasikeitė jį skaitant. Įkelkite puslapį iš naujo.";
 "%@ (%lu unreadable items left out)" = "%@ (praleista neperskaitomų elementų: %lu)";
+"Replace Existing Files" = "Pakeisti esamus failus";
+"Replace Existing Files is off. Reload the page." = "„Pakeisti esamus failus“ išjungta. Įkelkite puslapį iš naujo.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Numeskite failus čia arba naudokite „Įkelti failus“. To paties pavadinimo failas pakeičiamas; senasis lieka „Failų atsarginės kopijos“ įrenginyje.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "Leisti įkėlimus: naršyklė gali pridėti failų į šį aplanką ir jo poaplankius. „Pakeisti esamus failus“ įjungta: įkeltas failas pakeičia to paties pavadinimo failą, o senasis lieka „Failų atsarginės kopijos“. Aplankai niekada nepakeičiami ir niekas neištrinama.";

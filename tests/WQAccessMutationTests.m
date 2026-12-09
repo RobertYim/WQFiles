@@ -420,6 +420,47 @@ int main(void)
                       lstat(storedBackup.fileSystemRepresentation, &modeStat) == 0 && (modeStat.st_mode & 0777) == storedMode,
                       @"chmod refuses backup storage");
             }
+
+            // Wi-Fi Sharing's Replace Existing Files.
+            NSString *replaceDir = [base stringByAppendingPathComponent:@"replace"];
+            check([fm createDirectoryAtPath:replaceDir withIntermediateDirectories:NO attributes:nil error:nil], @"create replace fixture");
+            NSString *upload = [base stringByAppendingPathComponent:@"upload-bytes"];
+            put(upload, @"uploaded");
+            NSString *target = [replaceDir stringByAppendingPathComponent:@"notes.txt"];
+            put(target, @"original");
+            struct stat beforeReplace, afterReplace;
+            check(lstat(target.fileSystemRepresentation, &beforeReplace) == 0, @"inspect replace target");
+            NSUInteger backupsBefore = backups().count;
+            BOOL replaceable = NO;
+            error = nil;
+            check(wq_replace_file_from(target, upload, &replaceable, &error) && replaceable && has(target, @"uploaded") &&
+                  lstat(target.fileSystemRepresentation, &afterReplace) == 0 && afterReplace.st_ino == beforeReplace.st_ino,
+                  @"replace overwrites the regular file in place");
+            BOOL keptOld = NO;
+            for (NSString *backup in backups()) keptOld = keptOld || has(backup, @"original");
+            check(backups().count == backupsBefore + 1 && keptOld, @"replace keeps the old contents in File Backups");
+            check(has(upload, @"uploaded"), @"replace leaves the upload's own bytes alone");
+
+            NSString *absent = [replaceDir stringByAppendingPathComponent:@"new.txt"];
+            check(!wq_replace_file_from(absent, upload, &replaceable, &error) && !replaceable &&
+                  ![fm fileExistsAtPath:absent], @"replace with nothing there leaves the name to the caller");
+            NSString *folder = [replaceDir stringByAppendingPathComponent:@"folder"];
+            check([fm createDirectoryAtPath:folder withIntermediateDirectories:NO attributes:nil error:nil], @"create replace folder");
+            put([folder stringByAppendingPathComponent:@"inside"], @"inside");
+            check(!wq_replace_file_from(folder, upload, &replaceable, &error) && !replaceable &&
+                  has([folder stringByAppendingPathComponent:@"inside"], @"inside"), @"replace never touches a folder");
+            NSString *outside = [base stringByAppendingPathComponent:@"outside-target"];
+            put(outside, @"outside");
+            NSString *replaceLink = [replaceDir stringByAppendingPathComponent:@"link.txt"];
+            check(symlink(outside.fileSystemRepresentation, replaceLink.fileSystemRepresentation) == 0, @"create replace link");
+            check(!wq_replace_file_from(replaceLink, upload, &replaceable, &error) && !replaceable && has(outside, @"outside"),
+                  @"replace never writes through a link");
+            NSString *database = [replaceDir stringByAppendingPathComponent:@"data.sqlite"];
+            put(database, @"db");
+            put([database stringByAppendingString:@"-wal"], @"pending rows");
+            error = nil;
+            check(!wq_replace_file_from(database, upload, &replaceable, &error) && replaceable && error.length &&
+                  has(database, @"db"), @"replace refuses a database with pending -wal changes");
         } @finally {
             wq_test_mutation_hook = nil;
             wq_test_stream_hook = nil;

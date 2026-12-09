@@ -1294,3 +1294,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "変更されていません: %@ には、まだ %@ に書き込まれていない同じ SQLite データベースの変更があります。ファイルの一つだけを移動または名前変更すると失われます。";
 "This folder changed while it was being read. Reload the page." = "読み込み中にこのフォルダが変更されました。ページを再読み込みしてください。";
 "%@ (%lu unreadable items left out)" = "%@（読み取れない項目 %lu 個を除外）";
+"Replace Existing Files" = "既存のファイルを置き換える";
+"Replace Existing Files is off. Reload the page." = "「既存のファイルを置き換える」はオフです。ページを再読み込みしてください。";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "ここにファイルをドロップするか「ファイルをアップロード」を使ってください。同じ名前のファイルは置き換えられ、古いファイルはデバイスの「ファイルのバックアップ」に保持されます。";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "アップロードを許可：ブラウザはこのフォルダとそのサブフォルダにファイルを追加できます。「既存のファイルを置き換える」がオンです：アップロードは同じ名前のファイルを置き換え、古いファイルは「ファイルのバックアップ」に保持されます。フォルダが置き換えられることはなく、何も削除されません。";

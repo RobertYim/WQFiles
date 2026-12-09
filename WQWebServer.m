@@ -587,6 +587,39 @@ static NSString *WQWebRealPath(NSString *path)
         else if (writeError) reply(500, @(strerror(writeError)));
         return;   // the browser went away
     }
+    void (^succeeded)(NSString *, BOOL) = ^(NSString *finalName, BOOL replaced) {
+        wq_log(@"wifi sharing: uploaded %@ (%lld bytes) to %@%@", finalName, length, dir, replaced ? @", replacing the old file" : @"");
+        NSString *line = [NSString stringWithFormat:@"PUT %@", [[@"/" stringByAppendingString:[dirComponents componentsJoinedByString:@"/"]] stringByAppendingPathComponent:finalName]];
+        void (^log)(NSString *) = self.requestHandler;
+        if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
+        NSData *json = [NSJSONSerialization dataWithJSONObject:@{@"name": finalName, @"replaced": @(replaced)} options:0 error:nil];
+        [self respond:fd status:201 type:@"application/json" body:json head:NO extra:nil];
+    };
+    // Replace Existing Files: the page asks for it (X-WQ-Replace, sent only by
+    // a page shown while the switch was on) and the switch must still be on.
+    // Only a regular file is replaced, in place and with a backup; a folder or
+    // a link with that name leaves the upload to get a new name below. The
+    // write runs outside the publish lock: one already started when Stop is
+    // tapped finishes (or rolls back) rather than holding up Stop.
+    if ([headers[@"x-wq-replace"] isEqualToString:@"1"]) {
+        [_publishLock lock];
+        BOOL permitted = !_stopped && self.allowUploads && self.replaceExisting;
+        [_publishLock unlock];
+        if (!permitted) {
+            unlink(temp.fileSystemRepresentation);
+            if (!_stopped) reply(403, WQLocalized(@"Replace Existing Files is off. Reload the page."));
+            return;
+        }
+        BOOL replaceable = NO;
+        NSString *replaceError = nil;
+        BOOL replaced = wq_replace_file_from([dir stringByAppendingPathComponent:name], temp, &replaceable, &replaceError);
+        if (replaceable) {
+            unlink(temp.fileSystemRepresentation);
+            if (!replaced) { reply(500, WQLocalizedFormat(@"Upload failed: %@", replaceError ?: @"?")); return; }
+            succeeded(name, YES);
+            return;
+        }
+    }
     // Stage the bytes on the destination volume outside the publish lock.
     // Only the final no-replace rename is serialized with Stop.
     NSString *stageName = [kWQUploadStagePrefix stringByAppendingString:NSUUID.UUID.UUIDString];
@@ -624,12 +657,7 @@ static NSString *WQWebRealPath(NSString *path)
     }
     if (!finalName && _stopped) return;
     if (!finalName) { reply(500, WQLocalizedFormat(@"Upload failed: %@", error ?: @"?")); return; }
-    wq_log(@"wifi sharing: uploaded %@ (%lld bytes) to %@", finalName, length, dir);
-    NSString *line = [NSString stringWithFormat:@"PUT %@", [[@"/" stringByAppendingString:[dirComponents componentsJoinedByString:@"/"]] stringByAppendingPathComponent:finalName]];
-    void (^log)(NSString *) = self.requestHandler;
-    if (log) dispatch_async(dispatch_get_main_queue(), ^{ log(line); });
-    NSData *json = [NSJSONSerialization dataWithJSONObject:@{@"name": finalName} options:0 error:nil];
-    [self respond:fd status:201 type:@"application/json" body:json head:NO extra:nil];
+    succeeded(finalName, NO);
 }
 
 - (BOOL)authorized:(NSString *)header
@@ -959,7 +987,7 @@ static NSString *const kWQWebScript =
     "function send(files,i){if(i>=files.length){label.textContent=b.dataset.done;setTimeout(function(){location.reload();},700);return;}"
     "var f=files[i],x=new XMLHttpRequest();box.hidden=false;bar.value=0;"
     "label.textContent=fmt(b.dataset.uploading,f.name)+(files.length>1?' ('+(i+1)+'/'+files.length+')':'');"
-    "x.open('PUT',base+encodeURIComponent(f.name));x.setRequestHeader('X-WQ-Upload','1');"
+    "x.open('PUT',base+encodeURIComponent(f.name));x.setRequestHeader('X-WQ-Upload','1');if(b.dataset.replace)x.setRequestHeader('X-WQ-Replace','1');"
     "x.upload.onprogress=function(e){if(e.lengthComputable)bar.value=e.loaded/e.total;};"
     "x.onload=function(){if(x.status>=200&&x.status<300)send(files,i+1);else label.textContent=fmt(b.dataset.failed,x.responseText||x.status);};"
     "x.onerror=function(){label.textContent=fmt(b.dataset.failed,'network');};x.send(f);}"
@@ -1099,6 +1127,7 @@ static NSString *WQWebTone(WQWebItem *item)
         attributes = [NSString stringWithFormat:@" data-upload=\"%@\" data-uploading=\"%@\" data-done=\"%@\" data-failed=\"%@\"",
                       WQWebHTMLEscape(uploadBase), WQWebHTMLEscape(WQLocalized(@"Uploading %@…")),
                       WQWebHTMLEscape(WQLocalized(@"Uploaded.")), WQWebHTMLEscape(WQLocalized(@"Upload failed: %@"))];
+        if (self.replaceExisting) attributes = [attributes stringByAppendingString:@" data-replace=\"1\""];
         script = @"<script src=\"/app.js\"></script>";
     }
     NSString *language = WQLanguageInUse();
@@ -1147,7 +1176,8 @@ static NSString *WQWebTone(WQWebItem *item)
     if (uploadBase) {
         [body appendFormat:@"<div class=\"hint\">%@</div><div class=\"upbox\" id=\"wq-box\" hidden><div id=\"wq-label\"></div>"
                            "<progress id=\"wq-bar\" max=\"1\" value=\"0\"></progress></div>",
-                           WQWebHTMLEscape(WQLocalized(@"Drop files here or use Upload Files. Nothing is overwritten."))];
+                           WQWebHTMLEscape(WQLocalized(self.replaceExisting ? @"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device."
+                                                                            : @"Drop files here or use Upload Files. Nothing is overwritten."))];
     }
     [body appendString:@"<div class=\"list\">"];
     if (!items) {
@@ -1205,7 +1235,7 @@ static NSString *WQWebTone(WQWebItem *item)
     NSString *_problem;
     NSMutableArray<NSString *> *_requests;
     UIImage *_qr;
-    BOOL _uploadable, _allowUploads;
+    BOOL _uploadable, _allowUploads, _replaceExisting;   // Replace Existing Files: off again whenever sharing stops
 }
 
 - (instancetype)initWithRoot:(NSString *)root title:(NSString *)title entries:(NSArray<WQWebEntry *> *)entries uploadable:(BOOL)uploadable
@@ -1268,6 +1298,7 @@ static NSString *WQWebTone(WQWebItem *item)
     // A new server each time: a new password.
     _server = [[WQWebServer alloc] initWithRoot:_root title:_folderTitle rootEntries:_entries];
     _server.allowUploads = _allowUploads;
+    _server.replaceExisting = _replaceExisting;
     __weak typeof(self) weakSelf = self;
     _server.requestHandler = ^(NSString *line) {
         typeof(self) me = weakSelf;
@@ -1286,9 +1317,24 @@ static NSString *WQWebTone(WQWebItem *item)
 - (void)stopSharing
 {
     [_server stop];
+    _replaceExisting = NO;
     _qr = nil;
     UIApplication.sharedApplication.idleTimerDisabled = NO;
     if (self.isViewLoaded) [self.tableView reloadData];
+}
+
+// The footer text follows the switches. Reloaded after the switch has
+// finished moving, so its animation isn't cut short.
+- (void)reloadSharingFooter
+{
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC / 4), dispatch_get_main_queue(), ^{
+        typeof(self) me = weakSelf;
+        if (!me || !me.isViewLoaded || [me.tableView numberOfSections] < 3) return;
+        [UIView performWithoutAnimation:^{
+            [me.tableView reloadSections:[NSIndexSet indexSetWithIndex:2] withRowAnimation:UITableViewRowAnimationNone];
+        }];
+    });
 }
 
 - (UIImage *)qrFor:(NSString *)text
@@ -1321,7 +1367,7 @@ static NSString *WQWebTone(WQWebItem *item)
 {
     if (section == 0) return 1;
     if (section == 1) return _server.running ? 3 : 0;
-    if (section == 2) return _server.running ? (_uploadable ? 3 : 2) : 1;
+    if (section == 2) return _server.running ? 2 + (_uploadable ? 1 : 0) + (_uploadable && _allowUploads ? 1 : 0) : 1;
     return _server.running ? (NSInteger)MAX(_requests.count, 1) : 0;
 }
 
@@ -1338,7 +1384,9 @@ static NSString *WQWebTone(WQWebItem *item)
         WQLocalized(wq_sharing_password() ? @"The password is the one set in Settings → Sharing Password."
                                           : @"The password changes each time; set a fixed one in Settings → Sharing Password.")];
     text = [text stringByAppendingFormat:@"\n\n%@", WQLocalized(@"The connection is not encrypted: others on the same network can read the password and the files. Share only on a network you trust.")];
-    if (_uploadable) text = [text stringByAppendingFormat:@"\n\n%@", WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”.")];
+    if (_uploadable) text = [text stringByAppendingFormat:@"\n\n%@", _allowUploads && _replaceExisting
+        ? WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted.")
+        : WQLocalized(@"Allow Uploads: the browser can add files to this folder and its subfolders. Nothing is overwritten or deleted: a file whose name is taken is saved as “name 2”.")];
     return text;
 }
 
@@ -1416,7 +1464,34 @@ static NSString *WQWebTone(WQWebItem *item)
             typeof(self) me = weakSelf;
             if (!me) return;
             me->_allowUploads = ((UISwitch *)action.sender).isOn;
+            if (!me->_allowUploads) me->_replaceExisting = NO;
+            me->_server.replaceExisting = me->_replaceExisting;
             me->_server.allowUploads = me->_allowUploads;
+            NSIndexPath *replaceRow = [NSIndexPath indexPathForRow:2 inSection:2];
+            [me.tableView performBatchUpdates:^{
+                if (me->_allowUploads) [me.tableView insertRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
+                else [me.tableView deleteRowsAtIndexPaths:@[replaceRow] withRowAnimation:UITableViewRowAnimationFade];
+            } completion:nil];
+            [me reloadSharingFooter];
+        }] forControlEvents:UIControlEventValueChanged];
+        cell.accessoryView = toggle;
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        return cell;
+    }
+    if (indexPath.section == 2 && _server.running && _uploadable && _allowUploads && indexPath.row == 2) {
+        c = [UIListContentConfiguration cellConfiguration];
+        c.text = WQLocalized(@"Replace Existing Files");
+        c.image = [UIImage systemImageNamed:@"arrow.triangle.2.circlepath.doc.on.clipboard"];
+        cell.contentConfiguration = c;
+        UISwitch *toggle = [UISwitch new];
+        toggle.on = _replaceExisting;
+        __weak typeof(self) weakSelf = self;
+        [toggle addAction:[UIAction actionWithHandler:^(UIAction *action) {
+            typeof(self) me = weakSelf;
+            if (!me) return;
+            me->_replaceExisting = ((UISwitch *)action.sender).isOn;
+            me->_server.replaceExisting = me->_replaceExisting;
+            [me reloadSharingFooter];
         }] forControlEvents:UIControlEventValueChanged];
         cell.accessoryView = toggle;
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -1459,7 +1534,7 @@ static NSString *WQWebTone(WQWebItem *item)
         else if (_server.running && indexPath.row == [self tableView:tableView numberOfRowsInSection:2] - 1) {
             [self stopSharing]; _problem = nil; [tableView reloadData];
         }
-        else if (_server.running) return;   // the Allow Uploads switch row
+        else if (_server.running) return;   // the Allow Uploads and Replace Existing Files switch rows
         else [self startSharing];
     }
 }

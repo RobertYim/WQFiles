@@ -1298,3 +1298,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Değiştirilmedi: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor. Dosyalarından yalnızca birini taşımak veya yeniden adlandırmak bunları kaybettirir.";
 "This folder changed while it was being read. Reload the page." = "Bu klasör okunurken değişti. Sayfayı yeniden yükleyin.";
 "%@ (%lu unreadable items left out)" = "%@ (%lu okunamayan öge dışarıda bırakıldı)";
+"Replace Existing Files" = "Mevcut Dosyaları Değiştir";
+"Replace Existing Files is off. Reload the page." = "“Mevcut Dosyaları Değiştir” kapalı. Sayfayı yeniden yükleyin.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Dosyaları buraya bırakın veya “Dosya Yükle” seçeneğini kullanın. Aynı adlı dosya değiştirilir; eskisi aygıttaki “Dosya Yedekleri” içinde saklanır.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "Yüklemelere İzin Ver: Tarayıcı bu klasöre ve alt klasörlerine dosya ekleyebilir. “Mevcut Dosyaları Değiştir” açık: Yüklenen dosya aynı adlı dosyanın yerini alır ve eski dosya “Dosya Yedekleri” içinde saklanır. Klasörler asla değiştirilmez ve hiçbir şey silinmez.";

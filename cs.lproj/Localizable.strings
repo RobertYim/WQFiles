@@ -1298,3 +1298,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nezměněno: %@ obsahuje změny téže databáze SQLite, které ještě nejsou v %@. Přesunutím nebo přejmenováním jen jednoho z jejích souborů by se ztratily.";
 "This folder changed while it was being read. Reload the page." = "Tato složka se během čtení změnila. Načtěte stránku znovu.";
 "%@ (%lu unreadable items left out)" = "%@ (vynecháno nečitelných položek: %lu)";
+"Replace Existing Files" = "Nahrazovat existující soubory";
+"Replace Existing Files is off. Reload the page." = "„Nahrazovat existující soubory“ je vypnuto. Načtěte stránku znovu.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Přetáhněte sem soubory nebo použijte „Nahrát soubory“. Soubor se stejným názvem se nahradí; starý zůstane v „Zálohy souborů“ v zařízení.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "Povolit nahrávání: prohlížeč může přidávat soubory do této složky a jejích podsložek. „Nahrazovat existující soubory“ je zapnuto: nahraný soubor nahradí soubor se stejným názvem a starý zůstane v „Zálohy souborů“. Složky se nikdy nenahrazují a nic se nemaže.";

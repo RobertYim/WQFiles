@@ -1298,3 +1298,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "לא שונה: %@ מכיל שינויים של אותו מסד נתונים SQLite שעדיין אינם ב-%@. העברה או שינוי שם של אחד מקבציו בלבד יגרמו לאובדנם.";
 "This folder changed while it was being read. Reload the page." = "התיקייה הזו השתנתה בזמן הקריאה. טענו את הדף מחדש.";
 "%@ (%lu unreadable items left out)" = "%@ (הושמטו %lu פריטים שאינם קריאים)";
+"Replace Existing Files" = "החלפת קבצים קיימים";
+"Replace Existing Files is off. Reload the page." = "„החלפת קבצים קיימים“ כבוי. טען מחדש את הדף.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "שחרר כאן קבצים או השתמש ב„העלאת קבצים“. קובץ באותו שם מוחלף; הישן נשמר ב„גיבויי קבצים“ במכשיר.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "אפשר העלאות: הדפדפן יכול להוסיף קבצים לתיקייה זו ולתיקיות המשנה שלה. „החלפת קבצים קיימים“ פועל: העלאה מחליפה את הקובץ באותו שם, והקובץ הישן נשמר ב„גיבויי קבצים“. תיקיות לעולם אינן מוחלפות, ושום דבר לא נמחק.";

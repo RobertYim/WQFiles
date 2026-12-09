@@ -1298,3 +1298,7 @@
 "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ni spremenjeno: %@ vsebuje spremembe iste zbirke podatkov SQLite, ki še niso v %@. Če premaknete ali preimenujete samo eno njeno datoteko, se izgubijo.";
 "This folder changed while it was being read. Reload the page." = "Ta mapa se je med branjem spremenila. Znova naložite stran.";
 "%@ (%lu unreadable items left out)" = "%@ (izpuščeni neberljivi elementi: %lu)";
+"Replace Existing Files" = "Zamenjaj obstoječe datoteke";
+"Replace Existing Files is off. Reload the page." = "»Zamenjaj obstoječe datoteke« je izklopljeno. Znova naložite stran.";
+"Drop files here or use Upload Files. A file with the same name is replaced; the old one is kept in File Backups on the device." = "Spustite datoteke sem ali uporabite »Naloži datoteke«. Datoteka z enakim imenom se zamenja; stara ostane v »Varnostne kopije datotek« v napravi.";
+"Allow Uploads: the browser can add files to this folder and its subfolders. Replace Existing Files is on: an upload replaces the file with the same name, and the old file is kept in File Backups. Folders are never replaced, and nothing is deleted." = "Dovoli nalaganje: brskalnik lahko dodaja datoteke v to mapo in njene podmape. »Zamenjaj obstoječe datoteke« je vklopljeno: naložena datoteka zamenja datoteko z enakim imenom, stara pa ostane v »Varnostne kopije datotek«. Mape se nikoli ne zamenjajo in nič se ne izbriše.";

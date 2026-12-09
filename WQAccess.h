@@ -74,6 +74,13 @@ BOOL wq_write_from_file_with_backup(NSString *path, NSString *source, NSString *
 BOOL wq_backup_local_copy(NSString *originalPath, NSString *source, NSString *_Nullable *_Nonnull backupUnit,
                           NSString *_Nullable *_Nullable errorText);
 BOOL wq_create_file_from(NSString *path, NSString *source, NSString *_Nullable *_Nullable errorText);
+// Wi-Fi Sharing's Replace Existing Files: overwrites the regular file at path
+// with source as wq_write_from_file_if_unchanged does (same inode, owner and
+// xattrs; the previous contents go to File Backups). Refuses a database with
+// pending -wal/-journal changes. NO with *replaceable = NO when there is no
+// regular file at path (nothing, a folder, a link): the caller saves the
+// upload under a new name instead.
+BOOL wq_replace_file_from(NSString *path, NSString *source, BOOL *replaceable, NSString *_Nullable *_Nullable errorText);
 // Streams a regular file into a staged local path, then replaces the destination.
 // Same-file aliases are refused; failed streaming leaves the destination intact.
 BOOL wq_copy_to_local(NSString *path, NSString *dest, NSString *_Nullable *_Nullable errorText);
