@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 // With allowUploads: an upload whose name is taken by a regular file replaces
 // that file (previous contents in File Backups) instead of getting " 2".
 // Honored only for requests from a page shown while it was on (X-WQ-Replace).
-// Off by default; settable while running.
+// Off by default; settable while running. The sharing screen remembers it.
 @property (atomic) BOOL replaceExisting;
 // Called on the main queue for each served request ("GET /browse/…").
 @property (nonatomic, copy, nullable) void (^requestHandler)(NSString *line);

@@ -8,7 +8,7 @@ Pick the right icon for sideloaded apps, replace files from Wi-Fi Sharing, App S
 ## New
 
 - **Choose Icon:** long-press an app in **Apps** → **Choose Icon…**, search the App Store and pick the app whose icon it should show. Made for sideloaded apps re-signed under another bundle ID. **Reset Icon** goes back. Works with **App Store Icons** off too; nothing is sent until you tap **Search**, and then only the search text.
-- **Wi-Fi Sharing: Replace Existing Files.** With **Allow Uploads** on, a second switch lets an upload replace the file with the same name instead of saving it as "name 2". The old file is kept in **File Backups**. It's off by default and turns off again when sharing stops; folders are never replaced. ([#90](https://github.com/kolbicz/WQFiles/issues/90))
+- **Wi-Fi Sharing: Replace Existing Files.** With **Allow Uploads** on, a second switch lets an upload replace the file with the same name instead of saving it as "name 2". The old file is kept in **File Backups**. It's off by default and remembered once you turn it on; it only acts while **Allow Uploads** is on, which still starts off each time. Folders are never replaced. ([#90](https://github.com/kolbicz/WQFiles/issues/90))
 
 ## Fixed
 

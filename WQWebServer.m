@@ -48,6 +48,7 @@ static NSDictionary *WQSharingPasswordQuery(void)
 // Fallback for signers that leave out the keychain entitlement (SecItemAdd
 // fails with -34018): the app's own preferences, inside its sandbox.
 static NSString *const kWQSharingPasswordPref = @"WQSharingPassword";
+static NSString *const kWQSharingReplacePref = @"WQSharingReplaceExisting";
 
 NSString *wq_sharing_password(void)
 {
@@ -1235,7 +1236,9 @@ static NSString *WQWebTone(WQWebItem *item)
     NSString *_problem;
     NSMutableArray<NSString *> *_requests;
     UIImage *_qr;
-    BOOL _uploadable, _allowUploads, _replaceExisting;   // Replace Existing Files: off again whenever sharing stops
+    // Allow Uploads starts off on every visit; Replace Existing Files is
+    // remembered (it does nothing until uploads are allowed).
+    BOOL _uploadable, _allowUploads, _replaceExisting;
 }
 
 - (instancetype)initWithRoot:(NSString *)root title:(NSString *)title entries:(NSArray<WQWebEntry *> *)entries uploadable:(BOOL)uploadable
@@ -1246,6 +1249,7 @@ static NSString *WQWebTone(WQWebItem *item)
         _folderTitle = [title copy];
         _entries = [entries copy];
         _requests = [NSMutableArray new];
+        _replaceExisting = [NSUserDefaults.standardUserDefaults boolForKey:kWQSharingReplacePref];
         self.title = WQLocalizedNullable(@"Wi-Fi Sharing");
     }
     return self;
@@ -1317,7 +1321,6 @@ static NSString *WQWebTone(WQWebItem *item)
 - (void)stopSharing
 {
     [_server stop];
-    _replaceExisting = NO;
     _qr = nil;
     UIApplication.sharedApplication.idleTimerDisabled = NO;
     if (self.isViewLoaded) [self.tableView reloadData];
@@ -1464,7 +1467,6 @@ static NSString *WQWebTone(WQWebItem *item)
             typeof(self) me = weakSelf;
             if (!me) return;
             me->_allowUploads = ((UISwitch *)action.sender).isOn;
-            if (!me->_allowUploads) me->_replaceExisting = NO;
             me->_server.replaceExisting = me->_replaceExisting;
             me->_server.allowUploads = me->_allowUploads;
             NSIndexPath *replaceRow = [NSIndexPath indexPathForRow:2 inSection:2];
@@ -1490,6 +1492,7 @@ static NSString *WQWebTone(WQWebItem *item)
             typeof(self) me = weakSelf;
             if (!me) return;
             me->_replaceExisting = ((UISwitch *)action.sender).isOn;
+            [NSUserDefaults.standardUserDefaults setBool:me->_replaceExisting forKey:kWQSharingReplacePref];
             me->_server.replaceExisting = me->_replaceExisting;
             [me reloadSharingFooter];
         }] forControlEvents:UIControlEventValueChanged];
