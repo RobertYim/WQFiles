@@ -219,6 +219,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSString *_table, *_alias;
     long long _rowid;
     BOOL _updating;
+    BOOL _fullLoaded;                 // the values are whole, not the list's previews
     NSArray<NSString *> *_columns;
     NSArray<NSString *> *_values;
     NSArray<NSNumber *> *_types;
@@ -236,12 +237,55 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         _columns = [columns copy];
         _values = [values copy];
         _types = [types copy];
+        // A table row comes from the list as a preview (long values cut);
+        // it is read whole when the screen opens. Query results are whole.
+        _fullLoaded = !(table && alias);
         self.title = title;
     }
     return self;
 }
 
-- (BOOL)editable { return _snapshot.editing && _table && _alias && !_updating; }
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    if (!_fullLoaded) [self loadFullRow];
+}
+
+- (void)loadFullRow
+{
+    WQSQLiteSnapshot *snapshot = _snapshot;
+    NSString *sql = [NSString stringWithFormat:@"SELECT * FROM %@ WHERE %@ = ?", wq_sqlite_quote_identifier(_table), _alias];
+    long long rowid = _rowid;
+    NSUInteger count = _columns.count;
+    __weak typeof(self) weakSelf = self;
+    dispatch_async(snapshot.queue, ^{
+        NSMutableArray *values = nil, *types = nil;
+        sqlite3_stmt *stmt = NULL;
+        if (sqlite3_prepare_v2(snapshot.db, sql.UTF8String, -1, &stmt, NULL) == SQLITE_OK) {
+            sqlite3_bind_int64(stmt, 1, rowid);
+            if (sqlite3_step(stmt) == SQLITE_ROW && (NSUInteger)sqlite3_column_count(stmt) == count) {
+                values = [NSMutableArray new];
+                types = [NSMutableArray new];
+                for (int i = 0; i < (int)count; i++) {
+                    int kind = 0;
+                    [values addObject:wq_sqlite_value(stmt, i, YES, &kind)];
+                    [types addObject:@(kind)];
+                }
+            }
+        }
+        sqlite3_finalize(stmt);
+        dispatch_async(dispatch_get_main_queue(), ^{
+            typeof(self) strongSelf = weakSelf;
+            if (!strongSelf || !values) return;   // gone: the preview stays, and editing stays off
+            strongSelf->_values = values;
+            strongSelf->_types = types;
+            strongSelf->_fullLoaded = YES;
+            [strongSelf.tableView reloadData];
+        });
+    });
+}
+
+- (BOOL)editable { return _snapshot.editing && _table && _alias && !_updating && _fullLoaded; }
 
 - (BOOL)wq_needsLeaveConfirmation { return NO; }
 - (void)confirmLeaveThen:(void (^)(void))proceed
@@ -416,6 +460,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSMutableArray<NSNumber *> *_rowids;
     NSString *_table, *_alias;       // _alias: how this table's rowid is reached, if it has one
     BOOL _aliasResolved;
+    BOOL _rowWritesAreLocal;          // no triggers or foreign keys: a write changes only its own row
     NSUInteger _generation;
     NSUInteger _loadEpoch;            // bumps when the shown rows are thrown away
     BOOL _loading, _done;
@@ -448,18 +493,21 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
 {
     [super viewWillAppear:animated];
     // Changed through SQL (or another screen) since these rows were read.
-    if (_generation != _snapshot.generation && (_rows.count || _done)) {
-        _generation = _snapshot.generation;
-        _loadEpoch++;
-        [_rows removeAllObjects];
-        [_types removeAllObjects];
-        [_rowids removeAllObjects];
-        _done = NO;
-        _error = nil;
-        _columns = nil;
-        [self.tableView reloadData];
-        [self loadMore];
-    }
+    if (_generation != _snapshot.generation && (_rows.count || _done)) [self reloadAllRows];
+}
+
+- (void)reloadAllRows
+{
+    _generation = _snapshot.generation;
+    _loadEpoch++;
+    [_rows removeAllObjects];
+    [_types removeAllObjects];
+    [_rowids removeAllObjects];
+    _done = NO;
+    _error = nil;
+    _columns = nil;
+    [self.tableView reloadData];
+    [self loadMore];
 }
 
 - (instancetype)initWithSnapshot:(WQSQLiteSnapshot *)snapshot sql:(NSString *)sql title:(NSString *)title
@@ -506,6 +554,16 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
     NSUInteger epoch = _loadEpoch, generation = _generation;
     dispatch_async(snapshot.queue, ^{
         NSString *alias = aliasResolved ? knownAlias : (table ? wq_sqlite_rowid_alias(snapshot.db, table) : nil);
+        // A trigger or a foreign key action can change other rows than the
+        // one edited or deleted here; then the list is read again after a write.
+        BOOL local = NO;
+        if (!aliasResolved && table) {
+            sqlite3_stmt *probe = NULL;
+            if (sqlite3_prepare_v2(snapshot.db, "SELECT 1 FROM sqlite_master WHERE type = 'trigger' OR sql LIKE '%REFERENCES%' LIMIT 1",
+                                   -1, &probe, NULL) == SQLITE_OK)
+                local = sqlite3_step(probe) == SQLITE_DONE;
+            sqlite3_finalize(probe);
+        }
         // Tables with a rowid page by it ("after the last row shown", in
         // rowid order, which is the order a plain scan gives anyway): OFFSET
         // reads and drops every earlier row again, for each page. Other
@@ -538,7 +596,10 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                 NSMutableArray *kinds = [NSMutableArray arrayWithCapacity:(NSUInteger)count];
                 for (int i = first; i < count; i++) {
                     int kind = 0;
-                    [values addObject:wq_sqlite_value(stmt, i, YES, &kind)];
+                    // Rows the detail screen can read again by rowid keep only
+                    // a preview here: long text and blobs don't pile up page
+                    // after page. Other results are kept whole.
+                    [values addObject:wq_sqlite_value(stmt, i, !alias, &kind)];
                     [kinds addObject:@(kind)];
                 }
                 [rows addObject:values];
@@ -554,6 +615,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
                 [self loadMore];
                 return;
             }
+            if (!self->_aliasResolved) self->_rowWritesAreLocal = local;
             self->_alias = alias;
             self->_aliasResolved = YES;
             if (error) { self->_error = error; self->_done = YES; [self.tableView reloadData]; return; }
@@ -635,7 +697,9 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         strongSelf->_rowids[at] = newRowid;
         strongSelf->_rows[at] = values;
         strongSelf->_types[at] = types;
-        strongSelf->_generation = strongSelf->_snapshot.generation;
+        // Otherwise the generation stays stale and the list is read again
+        // when it reappears: a trigger may have changed other rows too.
+        if (strongSelf->_rowWritesAreLocal) strongSelf->_generation = strongSelf->_snapshot.generation;
         [strongSelf.tableView reloadData];
     };
     [self.navigationController pushViewController:detail animated:YES];
@@ -670,6 +734,7 @@ static BOOL wq_sqlite_bind_typed(sqlite3_stmt *stmt, int index, NSString *text, 
         dispatch_async(dispatch_get_main_queue(), ^{
             if (error) { done(NO); wq_alert(self, @"Cannot delete", error); return; }
             [snapshot changed];
+            if (!self->_rowWritesAreLocal) { done(YES); [self reloadAllRows]; return; }
             self->_generation = snapshot.generation;
             NSUInteger at = [self->_rowids indexOfObject:rowid];
             if (at != NSNotFound) {

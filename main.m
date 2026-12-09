@@ -851,20 +851,26 @@ static void wq_open_file(UINavigationController *nav, NSString *path, BOOL readO
         }
         [nav pushViewController:vc animated:YES];
     };
-    if (!wq_regular_file_for_ui(path)) {
-        UIViewController *host = nav.topViewController;
-        struct stat st;
-        BOOL link = wq_stat(path, &st) && S_ISLNK(st.st_mode);
-        if (host) wq_alert(host, link ? @"Symbolic link" : @"Cannot open this item",
-                           link ? @"WQ Files does not follow symbolic links for viewing, sharing or editing."
-                                : @"Only regular files can be viewed.");
-        return;
-    }
     if (mode == WQOpenAuto && wq_is_media_name(path)) mode = WQOpenMedia;
-    if (mode != WQOpenAuto) { push(mode); return; }
+    // Checking the file can wait for access to its folder: never on the
+    // main thread, so a slow grant doesn't freeze the screen.
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
-        NSData *head = wq_permission_hint(path, NO) ? nil : wq_read_range(path, 0, 4096, NULL);
-        WQOpenMode m = head ? wq_sniff(head) : WQOpenText;   // unreadable: the file viewer shows why
+        if (!wq_regular_file_for_ui(path)) {
+            struct stat st;
+            BOOL link = wq_stat(path, &st) && S_ISLNK(st.st_mode);
+            dispatch_async(dispatch_get_main_queue(), ^{
+                if (!origin || request != wq_open_generation || nav.topViewController != origin) return;
+                wq_alert(origin, link ? @"Symbolic link" : @"Cannot open this item",
+                         link ? @"WQ Files does not follow symbolic links for viewing, sharing or editing."
+                              : @"Only regular files can be viewed.");
+            });
+            return;
+        }
+        WQOpenMode m = mode;
+        if (m == WQOpenAuto) {
+            NSData *head = wq_permission_hint(path, NO) ? nil : wq_read_range(path, 0, 4096, NULL);
+            m = head ? wq_sniff(head) : WQOpenText;   // unreadable: the file viewer shows why
+        }
         dispatch_async(dispatch_get_main_queue(), ^{ push(m); });
     });
 }
@@ -2812,6 +2818,21 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
     wq_set_move_paths(nil, nil, NO);
 }
 
+// Whether the main file and every -wal/-journal of path's SQLite set are in
+// `selected`.
+static BOOL wq_sqlite_set_selected(NSString *path, NSSet<NSString *> *selected)
+{
+    NSString *dir = path.stringByDeletingLastPathComponent;
+    NSString *base = [dir stringByAppendingPathComponent:wq_sqlite_family_base(path.lastPathComponent)];
+    if (![selected containsObject:base]) return NO;
+    for (NSString *suffix in @[@"-wal", @"-journal"]) {
+        NSString *companion = [base stringByAppendingString:suffix];
+        struct stat st;
+        if (lstat(companion.fileSystemRepresentation, &st) == 0 && ![selected containsObject:companion]) return NO;
+    }
+    return YES;
+}
+
 - (void)moveHere
 {
     NSArray<NSString *> *paths = gWQMovePaths;
@@ -2822,10 +2843,17 @@ static void wq_dismiss_hud(UIAlertController *hud, void (^finish)(void))
     [self runIO:^BOOL(NSString **error) {
         NSUInteger failed = 0;
         NSString *first = nil;
-        for (NSUInteger i = 0; i < paths.count; i++) {
+        NSSet<NSString *> *selected = [NSSet setWithArray:paths];
+        for (NSNumber *index in wq_sqlite_family_order(paths)) {
+            NSUInteger i = index.unsignedIntegerValue;
             NSString *path = paths[i];
             NSString *e = nil;
-            if (!wq_move_expecting(path, dest, wq_identity_at(identities, i), &e)) {
+            // A SQLite file whose main file and -wal/-journal are all selected
+            // moves even with rows still in the -wal: the set moves together
+            // (main file first).
+            BOOL wholeSet = wq_sqlite_set_selected(path, selected);
+            if (!(wholeSet ? wq_move_set_member_expecting(path, dest, wq_identity_at(identities, i), &e)
+                           : wq_move_expecting(path, dest, wq_identity_at(identities, i), &e))) {
                 failed++;
                 if (!first) first = [NSString stringWithFormat:@"%@: %@", path.lastPathComponent, e ?: @"failed"];
             }

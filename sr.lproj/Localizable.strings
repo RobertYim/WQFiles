@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Izaberite aplikaciju iz App Store-a čiju će ikonu prikazivati ova aplikacija. Tekst pretrage se šalje kompaniji Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Инспектори не могу да раде на овој верзији iOS-а: JavaScriptCore не нуди начин да се скрипта заустави.";
 "%@ (line %@)" = "%@ (ред %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Није промењено: %@ садржи промене исте SQLite базе података које још нису у %@. Премештањем или преименовањем само једне њене датотеке оне би се изгубиле.";
+"This folder changed while it was being read. Reload the page." = "Ова фасцикла се променила током читања. Поново учитајте страницу.";
+"%@ (%lu unreadable items left out)" = "%@ (изостављено нечитљивих ставки: %lu)";

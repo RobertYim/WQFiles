@@ -1291,3 +1291,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Pasirinkite App Store programą, kurios piktogramą rodys ši programa. Paieškos tekstas siunčiamas Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspektoriai negali veikti šioje „iOS“ versijoje: „JavaScriptCore“ nesuteikia būdo sustabdyti scenarijų.";
 "%@ (line %@)" = "%@ (%@ eilutė)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nepakeista: %@ yra tos pačios SQLite duomenų bazės pakeitimų, kurių dar nėra %@. Perkėlus ar pervadinus tik vieną jos failą, jie būtų prarasti.";
+"This folder changed while it was being read. Reload the page." = "Šis aplankas pasikeitė jį skaitant. Įkelkite puslapį iš naujo.";
+"%@ (%lu unreadable items left out)" = "%@ (praleista neperskaitomų elementų: %lu)";

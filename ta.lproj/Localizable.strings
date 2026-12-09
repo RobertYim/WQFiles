@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "இந்த ஆப் காட்ட வேண்டிய ஐகானைக் கொண்ட App Store ஆப்பைத் தேர்ந்தெடுக்கவும். தேடல் உரை Apple-க்கு அனுப்பப்படும்.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "இந்த iOS பதிப்பில் இன்ஸ்பெக்டர்களை இயக்க முடியாது: ஸ்கிரிப்ட்டை நிறுத்த JavaScriptCore எந்த வழியும் வழங்கவில்லை.";
 "%@ (line %@)" = "%@ (வரி %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "மாற்றப்படவில்லை: %@-இல் அதே SQLite தரவுத்தளத்தின் மாற்றங்கள் உள்ளன, அவை இன்னும் %@-இல் இல்லை. அதன் ஒரு கோப்பை மட்டும் நகர்த்தினால் அல்லது மறுபெயரிட்டால் அவை இழக்கப்படும்.";
+"This folder changed while it was being read. Reload the page." = "படிக்கும்போது இந்தக் கோப்புறை மாறியது. பக்கத்தை மீண்டும் ஏற்றவும்.";
+"%@ (%lu unreadable items left out)" = "%@ (படிக்க முடியாத %lu உருப்படிகள் விடுபட்டன)";

@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "选择一个 App Store 应用，此应用将显示它的图标。搜索文字会发送给 Apple。";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "此 iOS 版本无法运行检查器：JavaScriptCore 无法停止脚本。";
 "%@ (line %@)" = "%@（第 %@ 行）";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "未更改：%@ 中有同一 SQLite 数据库尚未写入 %@ 的更改。单独移动或重命名其中一个文件会丢失这些更改。";
+"This folder changed while it was being read. Reload the page." = "读取时此文件夹已更改。请重新载入页面。";
+"%@ (%lu unreadable items left out)" = "%@（已略过 %lu 个无法读取的项目）";

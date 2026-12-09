@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Veldu forritið í App Store sem þetta forrit á að sýna táknið frá. Leitartextinn er sendur til Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Skoðarar geta ekki keyrt á þessari útgáfu iOS: JavaScriptCore býður enga leið til að stöðva skriftu.";
 "%@ (line %@)" = "%@ (lína %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Óbreytt: %@ geymir breytingar á sama SQLite-gagnagrunni sem eru ekki enn í %@. Ef aðeins ein skráa hans er færð eða endurnefnd tapast þær.";
+"This folder changed while it was being read. Reload the page." = "Þessi mappa breyttist meðan hún var lesin. Endurhlaðið síðunni.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu ólæsilegum atriðum sleppt)";

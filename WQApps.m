@@ -93,7 +93,14 @@
     [_searchBar sizeToFit];
     self.tableView.tableHeaderView = _searchBar;
     self.tableView.rowHeight = 64;
-    [self search:_term];
+    // Nothing is sent before Search is tapped: the footer saying the search
+    // text goes to Apple is on screen first.
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+    [super viewDidAppear:animated];
+    if (!_results.count && !_status) [_searchBar becomeFirstResponder];
 }
 
 // Closing drops a download still on its way: it must not pick an icon after

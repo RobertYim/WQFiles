@@ -1291,3 +1291,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Wähle eine App aus dem App Store, deren Symbol für die ausgewählte App angezeigt werden soll. Dein Suchbegriff wird an Apple gesendet.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspektoren laufen auf dieser iOS-Version nicht: JavaScriptCore bietet keine Möglichkeit, ein Skript anzuhalten.";
 "%@ (line %@)" = "%@ (Zeile %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nicht geändert: %@ enthält Änderungen derselben SQLite-Datenbank, die noch nicht in %@ stehen. Wird nur eine ihrer Dateien verschoben oder umbenannt, gehen sie verloren.";
+"This folder changed while it was being read. Reload the page." = "Dieser Ordner hat sich beim Lesen geändert. Lade die Seite neu.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu unlesbare Objekte ausgelassen)";

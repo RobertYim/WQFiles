@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Pick the App Store app whose icon this app should show. The search text is sent to Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script.";
 "%@ (line %@)" = "%@ (line %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them.";
+"This folder changed while it was being read. Reload the page." = "This folder changed while it was being read. Reload the page.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu unreadable items left out)";

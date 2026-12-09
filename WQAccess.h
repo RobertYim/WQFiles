@@ -132,6 +132,7 @@ NSString *_Nullable wq_sqlite_family_locked_member(NSString *path);
 // when lockedName is nil.
 NSString *_Nullable wq_sqlite_family_refusal_text(NSString *name, NSString *_Nullable lockedName);
 NSString *_Nullable wq_sqlite_family_refusal(NSString *path);
+NSString *_Nullable wq_sqlite_family_pending_refusal(NSString *path);
 // Why a file is skipped after `failedName` of its set could not be changed.
 NSString *wq_sqlite_family_skipped_text(NSString *failedName);
 
@@ -191,6 +192,10 @@ BOOL wq_chmod_expecting(NSString *path, mode_t mode, NSDictionary<NSString *, NS
 BOOL wq_move(NSString *path, NSString *destDir, NSString *_Nullable *_Nullable errorText);
 BOOL wq_move_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
                        NSString *_Nullable *_Nullable errorText);
+// As wq_move_expecting, for one file of a SQLite set whose main file and
+// -wal/-journal are all being moved: committed -wal rows don't hold it back.
+BOOL wq_move_set_member_expecting(NSString *path, NSString *destDir, NSDictionary<NSString *, NSNumber *> *_Nullable identity,
+                                  NSString *_Nullable *_Nullable errorText);
 // Read-only descriptor for a regular file (asks for access when refused), or -1.
 int wq_open_for_reading(NSString *path);
 
@@ -246,6 +251,10 @@ BOOL wq_purge_contents(NSString *dir, unsigned long long *freed);
 // Cancellable variant for long cache cleans; returns NO when cancelled.
 BOOL wq_purge_contents_cancellable(NSString *dir, unsigned long long *freed,
                                    WQScanCancellation *_Nullable cancellation);
+// As wq_purge_contents_cancellable, only when the folder opened at `dir` is
+// the object (device, inode) that was scanned; otherwise nothing is removed.
+BOOL wq_purge_contents_expecting(NSString *dir, dev_t device, ino_t inode, unsigned long long *_Nullable freed,
+                                 WQScanCancellation *_Nullable cancellation);
 // Like wq_purge_contents, but leaves a container's own metadata file
 // (.com.apple.mobile_container_manager.metadata.plist) directly inside dir in
 // place: for emptying an App Group folder, whose identity that file holds.

@@ -11,6 +11,7 @@
 #import "WQLaunchServices.h"
 #import "WQStoreIconsSupport.h"
 #import <fcntl.h>
+#import <ImageIO/ImageIO.h>
 #import <sys/sysctl.h>
 #import <sys/utsname.h>
 #import "WQCore.h"
@@ -436,27 +437,115 @@ static void wq_store_preload(void)
     });
 }
 
+// Collects one response and stops it as soon as it is not a 200 or grows
+// past its limit, so an oversized answer is never buffered whole.
+@interface WQStoreFetch : NSObject <NSURLSessionDataDelegate>
+@end
+
+@implementation WQStoreFetch {
+    NSMutableDictionary<NSNumber *, NSMutableData *> *_bodies;
+    NSMutableDictionary<NSNumber *, NSNumber *> *_limits;
+    NSMutableDictionary<NSNumber *, void (^)(NSData *)> *_done;
+}
+
+- (instancetype)init
+{
+    if ((self = [super init])) { _bodies = [NSMutableDictionary new]; _limits = [NSMutableDictionary new]; _done = [NSMutableDictionary new]; }
+    return self;
+}
+
+- (void)start:(NSURLSessionDataTask *)task limit:(NSUInteger)limit done:(void (^)(NSData *))done
+{
+    @synchronized (self) {
+        _bodies[@(task.taskIdentifier)] = [NSMutableData new];
+        _limits[@(task.taskIdentifier)] = @(limit);
+        _done[@(task.taskIdentifier)] = done;
+    }
+    [task resume];
+}
+
+- (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)task didReceiveResponse:(NSURLResponse *)response
+ completionHandler:(void (^)(NSURLSessionResponseDisposition))completionHandler
+{
+    NSInteger status = [response isKindOfClass:NSHTTPURLResponse.class] ? ((NSHTTPURLResponse *)response).statusCode : 0;
+    NSUInteger limit;
+    @synchronized (self) { limit = _limits[@(task.taskIdentifier)].unsignedIntegerValue; }
+    BOOL fits = response.expectedContentLength < 0 || (unsigned long long)response.expectedContentLength <= limit;
+    completionHandler(status == 200 && fits ? NSURLSessionResponseAllow : NSURLSessionResponseCancel);
+}
+
+- (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)task didReceiveData:(NSData *)data
+{
+    BOOL over = NO;
+    @synchronized (self) {
+        NSMutableData *body = _bodies[@(task.taskIdentifier)];
+        if (body.length + data.length > _limits[@(task.taskIdentifier)].unsignedIntegerValue) {
+            over = YES;
+            [_bodies removeObjectForKey:@(task.taskIdentifier)];
+        } else {
+            [body appendData:data];
+        }
+    }
+    if (over) [task cancel];
+}
+
+- (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didCompleteWithError:(NSError *)error
+{
+    NSData *body;
+    void (^done)(NSData *);
+    @synchronized (self) {
+        body = error ? nil : _bodies[@(task.taskIdentifier)];
+        done = _done[@(task.taskIdentifier)];
+        [_bodies removeObjectForKey:@(task.taskIdentifier)];
+        [_limits removeObjectForKey:@(task.taskIdentifier)];
+        [_done removeObjectForKey:@(task.taskIdentifier)];
+    }
+    if (done) done(body);
+}
+@end
+
 static NSData *_Nullable wq_store_get(NSURL *url, NSUInteger limit)
 {
     static NSURLSession *session;
+    static WQStoreFetch *fetch;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
         NSURLSessionConfiguration *config = NSURLSessionConfiguration.ephemeralSessionConfiguration;
         config.timeoutIntervalForRequest = 20;
+        config.timeoutIntervalForResource = 60;
         config.HTTPCookieStorage = nil;
         config.HTTPShouldSetCookies = NO;
         config.URLCache = nil;
-        session = [NSURLSession sessionWithConfiguration:config];
+        fetch = [WQStoreFetch new];
+        session = [NSURLSession sessionWithConfiguration:config delegate:fetch delegateQueue:nil];
     });
     __block NSData *result = nil;
     dispatch_semaphore_t done = dispatch_semaphore_create(0);
-    [[session dataTaskWithURL:url completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-        NSInteger status = [response isKindOfClass:NSHTTPURLResponse.class] ? ((NSHTTPURLResponse *)response).statusCode : 0;
-        if (!error && status == 200 && data.length <= limit) result = data;
+    [fetch start:[session dataTaskWithURL:url] limit:limit done:^(NSData *data) {
+        result = data;
         dispatch_semaphore_signal(done);
-    }] resume];
+    }];
     dispatch_semaphore_wait(done, DISPATCH_TIME_FOREVER);
     return result;
+}
+
+// An App Store icon, decoded at no more than 512 pixels a side whatever the
+// image claims to be.
+static UIImage *_Nullable wq_store_decode_icon(NSData *_Nullable data)
+{
+    if (!data.length) return nil;
+    CGImageSourceRef source = CGImageSourceCreateWithData((__bridge CFDataRef)data, NULL);
+    if (!source) return nil;
+    NSDictionary *options = @{ (id)kCGImageSourceCreateThumbnailFromImageAlways: @YES,
+                               (id)kCGImageSourceThumbnailMaxPixelSize: @512,
+                               (id)kCGImageSourceCreateThumbnailWithTransform: @YES,
+                               (id)kCGImageSourceShouldCacheImmediately: @YES };
+    CGImageRef cg = CGImageSourceGetCount(source) ? CGImageSourceCreateThumbnailAtIndex(source, 0, (__bridge CFDictionaryRef)options) : NULL;
+    CFRelease(source);
+    if (!cg) return nil;
+    UIImage *image = [UIImage imageWithCGImage:cg scale:1 orientation:UIImageOrientationUp];
+    CGImageRelease(cg);
+    return image;
 }
 
 // One lookup round: ids -> icons saved; returns the ids without an entry.
@@ -473,7 +562,7 @@ static NSArray<NSString *> *wq_store_fetch_batch(NSArray<NSString *> *ids, NSStr
         if (!url) { [missing addObject:bid]; continue; }
         if (!wq_store_icons_enabled()) continue;   // switched off meanwhile: no more requests
         NSData *png = wq_store_get(url, WQStoreIconsMaxIconBytes);
-        UIImage *image = png ? [UIImage imageWithData:png scale:1] : nil;
+        UIImage *image = wq_store_decode_icon(png);
         if (!image.CGImage) continue;   // try again next launch
         NSData *stored = UIImagePNGRepresentation(image);
         if (stored.length && stored.length <= WQStoreIconsMaxIconBytes && [stored writeToFile:wq_store_file(bid) atomically:YES]) {
@@ -711,7 +800,7 @@ void wq_store_download_icon(NSURL *artwork, void (^completion)(UIImage *_Nullabl
     NSURL *url = WQStoreIconsArtworkURL(artwork.absoluteString);
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
         NSData *png = url ? wq_store_get(url, WQStoreIconsMaxIconBytes) : nil;
-        UIImage *image = png ? [UIImage imageWithData:png scale:1] : nil;
+        UIImage *image = wq_store_decode_icon(png);
         dispatch_async(dispatch_get_main_queue(), ^{ completion(image.CGImage ? image : nil); });
     });
 }

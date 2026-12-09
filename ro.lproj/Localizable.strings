@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Alege aplicația din App Store a cărei pictogramă o va afișa această aplicație. Textul căutat este trimis către Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspectorii nu pot rula pe această versiune de iOS: JavaScriptCore nu oferă o modalitate de a opri un script.";
 "%@ (line %@)" = "%@ (linia %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nemodificat: %@ conține modificări ale aceleiași baze de date SQLite care nu sunt încă în %@. Mutarea sau redenumirea unui singur fișier al ei le-ar pierde.";
+"This folder changed while it was being read. Reload the page." = "Acest dosar s-a schimbat în timpul citirii. Reîncarcă pagina.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu elemente ilizibile omise)";

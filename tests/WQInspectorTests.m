@@ -97,6 +97,15 @@ int main(void)
                  " return {sections:[{rows}, {text:'x'.repeat(30000)}]} }", json, NO, &error, NULL);
         check(r.capped && r.sections[0].rows.count == WQInspectorMaxRows && r.sections[1].text.length == WQInspectorMaxText + 1,
               @"rows and text are capped");
+        r = run(@"function inspect(){ const rows=[]; for (let i=0;i<6000;i++) rows.push({label:''+i, value:i});"
+                 " return {sections:[{rows}, {rows:[{label:'late', value:1}]}]} }", json, NO, &error, NULL);
+        check(r.capped && r.sections.count == 1, @"a rows-only section emptied by the cap is dropped, not refused");
+        error = nil;
+        check(!run(@"function inspect(){ return {sections:[{rows:[{label:'x', value:{toJSON(){ throw new Error('bad value'); }}}]}]} }",
+                   json, NO, &error, NULL) && [error containsString:@"bad value"], @"a value that throws is reported, not fatal");
+        r = run(@"function inspect(){ console.log({toJSON(){ throw 1; }, toString(){ throw 2; }}); return {sections:[{text:'ok'}]} }",
+                json, NO, &error, NULL);
+        check(r || error.length, @"logging a value that throws doesn't crash");
 
         // The time limit stops an endless loop.
         NSDate *start = NSDate.date;

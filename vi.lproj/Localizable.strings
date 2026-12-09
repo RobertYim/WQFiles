@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Chọn ứng dụng trên App Store có biểu tượng mà ứng dụng này sẽ hiển thị. Nội dung tìm kiếm được gửi đến Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Không thể chạy trình kiểm tra trên phiên bản iOS này: JavaScriptCore không có cách dừng tập lệnh.";
 "%@ (line %@)" = "%@ (dòng %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Không thay đổi: %@ chứa các thay đổi của cùng cơ sở dữ liệu SQLite chưa có trong %@. Di chuyển hoặc đổi tên chỉ một tệp của nó sẽ làm mất chúng.";
+"This folder changed while it was being read. Reload the page." = "Thư mục này đã thay đổi trong khi đang đọc. Hãy tải lại trang.";
+"%@ (%lu unreadable items left out)" = "%@ (đã bỏ qua %lu mục không đọc được)";

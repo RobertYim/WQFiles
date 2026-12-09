@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "בחרו את היישום מה-App Store שאת הסמל שלו יציג יישום זה. טקסט החיפוש נשלח ל-Apple.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "לא ניתן להריץ בודקים בגרסת iOS זו: JavaScriptCore לא מספק דרך לעצור סקריפט.";
 "%@ (line %@)" = "%@ (שורה %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "לא שונה: %@ מכיל שינויים של אותו מסד נתונים SQLite שעדיין אינם ב-%@. העברה או שינוי שם של אחד מקבציו בלבד יגרמו לאובדנם.";
+"This folder changed while it was being read. Reload the page." = "התיקייה הזו השתנתה בזמן הקריאה. טענו את הדף מחדש.";
+"%@ (%lu unreadable items left out)" = "%@ (הושמטו %lu פריטים שאינם קריאים)";

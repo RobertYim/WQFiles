@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Bu uygulamanın simgesini göstereceği App Store uygulamasını seçin. Arama metni Apple'a gönderilir.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Denetçiler bu iOS sürümünde çalışamaz: JavaScriptCore bir betiği durdurmanın yolunu sunmuyor.";
 "%@ (line %@)" = "%@ (satır %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Değiştirilmedi: %@, aynı SQLite veritabanının henüz %@ içinde olmayan değişikliklerini tutuyor. Dosyalarından yalnızca birini taşımak veya yeniden adlandırmak bunları kaybettirir.";
+"This folder changed while it was being read. Reload the page." = "Bu klasör okunurken değişti. Sayfayı yeniden yükleyin.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu okunamayan öge dışarıda bırakıldı)";

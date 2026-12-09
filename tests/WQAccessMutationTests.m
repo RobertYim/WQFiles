@@ -346,8 +346,32 @@ int main(void)
                   @"a folder delete stops before any file of a database in use");
             close(app);
             check(wq_sqlite_family_locked_member(wal) == nil, @"the set is free once the app lets go");
+            // Idle, but its -wal still holds rows: neither file moves alone.
+            error = nil;
+            check(!wq_rename(db, @"renamed.sqlite", &error) && has(db, @"db") && [error containsString:@"analytics.sqlite-wal"],
+                  @"an idle database is not renamed away from a nonempty -wal");
+            error = nil;
+            check(!wq_move(wal, elsewhere, &error) && has(wal, @"wal"), @"a nonempty -wal is not moved away from its database");
+            check(wq_sqlite_family_pending_refusal(shm) == nil, @"-shm holds no rows and isn't held back");
+            NSString *walCopy = [base stringByAppendingPathComponent:@"wal-copy"];
+            [fm copyItemAtPath:wal toPath:walCopy error:nil];
+            truncate(wal.fileSystemRepresentation, 0);
+            NSString *renamedDb = [liveDir stringByAppendingPathComponent:@"renamed.sqlite"];
+            check(wq_rename(db, @"renamed.sqlite", &error) && has(renamedDb, @"db"), @"with an empty -wal the database renames");
+            check(wq_rename(renamedDb, @"analytics.sqlite", &error) && has(db, @"db"), @"... and back");
+            [fm removeItemAtPath:wal error:nil];
+            [fm moveItemAtPath:walCopy toPath:wal error:nil];
             check(wq_delete(wal, &error) && wq_delete(db, &error) && ![fm fileExistsAtPath:wal] && ![fm fileExistsAtPath:db],
                   @"an idle SQLite set is deleted normally");
+            NSString *setDb = [liveDir stringByAppendingPathComponent:@"set.sqlite"];
+            NSString *setWal = [setDb stringByAppendingString:@"-wal"];
+            put(setDb, @"set db"); put(setWal, @"set wal");
+            error = nil;
+            check(wq_move_set_member_expecting(setDb, elsewhere, nil, &error) &&
+                  wq_move_set_member_expecting(setWal, elsewhere, nil, &error) &&
+                  has([elsewhere stringByAppendingPathComponent:@"set.sqlite"], @"set db") &&
+                  has([elsewhere stringByAppendingPathComponent:@"set.sqlite-wal"], @"set wal"),
+                  @"a whole SQLite set with rows in its -wal moves together");
 
             check(wq_enumerate([base stringByAppendingPathComponent:@"absent"], 1, nil, nil) == nil, @"missing enumeration base is failure, not empty success");
             wq_test_volume_limit = 0;

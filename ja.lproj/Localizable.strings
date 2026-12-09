@@ -1291,3 +1291,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "この App に表示するアイコンの App Store の App を選んでください。検索テキストは Apple に送信されます。";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "この iOS バージョンではインスペクタを実行できません: JavaScriptCore にスクリプトを停止する手段がありません。";
 "%@ (line %@)" = "%@（%@ 行目）";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "変更されていません: %@ には、まだ %@ に書き込まれていない同じ SQLite データベースの変更があります。ファイルの一つだけを移動または名前変更すると失われます。";
+"This folder changed while it was being read. Reload the page." = "読み込み中にこのフォルダが変更されました。ページを再読み込みしてください。";
+"%@ (%lu unreadable items left out)" = "%@（読み取れない項目 %lu 個を除外）";

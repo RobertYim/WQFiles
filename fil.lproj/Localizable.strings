@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Piliin ang app sa App Store na ang icon ay ipapakita ng app na ito. Ipinapadala sa Apple ang hinahanap na teksto.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Hindi gumagana ang mga inspector sa bersyong ito ng iOS: walang paraan ang JavaScriptCore para ihinto ang isang script.";
 "%@ (line %@)" = "%@ (linya %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Hindi binago: may mga pagbabago ang %@ sa parehong SQLite database na wala pa sa %@. Mawawala ang mga ito kapag inilipat o pinalitan ng pangalan ang isa lang sa mga file nito.";
+"This folder changed while it was being read. Reload the page." = "Nagbago ang folder na ito habang binabasa. I-reload ang page.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu hindi mabasang item ang hindi isinama)";

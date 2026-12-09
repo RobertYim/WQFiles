@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Válaszd ki azt az App Store-appot, amelynek ikonját ez az app mutassa. A keresett szöveg az Apple-hez kerül.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Az inspektorok nem futtathatók ezen az iOS-verzión: a JavaScriptCore nem teszi lehetővé egy szkript leállítását.";
 "%@ (line %@)" = "%@ (%@. sor)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Nem változott: a(z) %@ olyan módosításokat tartalmaz ugyanabból az SQLite-adatbázisból, amelyek még nincsenek a(z) %@ fájlban. Ha csak az egyik fájlját helyezed át vagy nevezed át, elvesznek.";
+"This folder changed while it was being read. Reload the page." = "Ez a mappa olvasás közben megváltozott. Töltsd be újra az oldalt.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu olvashatatlan elem kihagyva)";

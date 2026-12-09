@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Kies de App Store-app waarvan deze app het pictogram moet tonen. De zoektekst wordt naar Apple gestuurd.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspectors kunnen niet draaien op deze iOS-versie: JavaScriptCore biedt geen manier om een script te stoppen.";
 "%@ (line %@)" = "%@ (regel %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Niet gewijzigd: %@ bevat wijzigingen van dezelfde SQLite-database die nog niet in %@ staan. Door maar één van de bestanden te verplaatsen of te hernoemen, gaan ze verloren.";
+"This folder changed while it was being read. Reload the page." = "Deze map is gewijzigd tijdens het lezen. Laad de pagina opnieuw.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu onleesbare onderdelen weggelaten)";

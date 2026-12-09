@@ -307,7 +307,10 @@ static NSString *wq_inspector_value_text(JSValue *value)
     if (value.isBoolean) return value.toBool ? @"true" : @"false";
     if (value.isNumber) return value.toString;
     JSValue *json = [value.context[@"JSON"] invokeMethod:@"stringify" withArguments:@[value]];
-    return json.isString ? json.toString : value.toString;
+    // toJSON or toString can throw: the exception handler records it, and
+    // the value is never nil (it goes into arrays and log lines).
+    NSString *text = json.isString ? json.toString : value.toString;
+    return text ?: @"";
 }
 
 // Reading the result runs script code again (getters, toJSON), and each
@@ -360,6 +363,10 @@ static NSString *wq_inspector_check(JSValue *result, WQInspectorResult *out, CFA
             }
         }
         section.rows = rowList;
+        // A rows-only section left empty by the row cap is dropped, not an error.
+        if (!section.rows.count && !section.text && !section.title && rowsTotal >= WQInspectorMaxRows &&
+            rows.isArray && [rows[@"length"] toUInt32] > 0)
+            continue;
         if (!section.rows.count && !section.text && !section.title)
             return WQLocalizedFormat(@"Section %lu has no title, rows or text.", (unsigned long)i + 1);
         [list addObject:section];
@@ -478,7 +485,7 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
     context[@"console"][@"log"] = ^{
         if (log.count >= WQInspectorMaxLogLines) return;
         NSMutableArray *parts = [NSMutableArray new];
-        for (JSValue *v in JSContext.currentArguments) [parts addObject:v.isString ? v.toString : wq_inspector_value_text(v)];
+        for (JSValue *v in JSContext.currentArguments) [parts addObject:(v.isString ? v.toString : wq_inspector_value_text(v)) ?: @""];
         BOOL unused = NO;
         [log addObject:wq_inspector_cap([parts componentsJoinedByString:@" "], &unused)];
     };
@@ -522,6 +529,8 @@ WQInspectorResult *wq_inspector_run(WQInspector *inspector, NSData *bytes, BOOL 
     NSString *problem = wq_inspector_check(result, out, started + 2 * timeLimit, &timedOut);
     if (timedOut || [exceptionText containsString:@"terminated"])
         problem = WQLocalizedFormat(@"The script took longer than %.0f seconds and was stopped.", timeLimit);
+    else if (!problem && exceptionText)
+        problem = exceptionText;   // a getter, toJSON or toString threw while the result was read
     if (problem) { if (error) *error = problem; return nil; }
     out.log = [log copy];
     return out;

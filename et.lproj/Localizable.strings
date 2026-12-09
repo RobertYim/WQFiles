@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "Vali App Store'i rakendus, mille ikooni see rakendus näitab. Otsingutekst saadetakse Apple'ile.";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "Inspektorid ei saa selles iOS-i versioonis töötada: JavaScriptCore ei paku võimalust skripti peatada.";
 "%@ (line %@)" = "%@ (rida %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "Ei muudetud: %@ sisaldab sama SQLite’i andmebaasi muudatusi, mis pole veel failis %@. Ainult ühe selle faili teisaldamine või ümbernimetamine kaotaks need.";
+"This folder changed while it was being read. Reload the page." = "See kaust muutus lugemise ajal. Laadi leht uuesti.";
+"%@ (%lu unreadable items left out)" = "%@ (%lu loetamatut üksust jäeti välja)";

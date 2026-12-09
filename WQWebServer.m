@@ -174,6 +174,49 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
 @implementation WQWebItem
 @end
 
+// Bytes promised to uploads in progress, across all servers.
+static unsigned long long gWQWebReserved;
+static NSLock *WQWebSpaceLock(void)
+{
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ lock = [NSLock new]; });
+    return lock;
+}
+
+static BOOL WQWebReserveSpace(unsigned long long length, unsigned long long reservation, unsigned long long available)
+{
+    NSLock *lock = WQWebSpaceLock();
+    [lock lock];
+    unsigned long long unreserved = available > gWQWebReserved ? available - gWQWebReserved : 0;
+    BOOL fits = WQWebUploadFits(length, unreserved) && gWQWebReserved <= ULLONG_MAX - reservation;
+    if (fits) gWQWebReserved += reservation;
+    [lock unlock];
+    return fits;
+}
+
+@interface WQWebReservation : NSObject
+- (instancetype)initWithBytes:(unsigned long long)bytes;
+@end
+
+@implementation WQWebReservation {
+    unsigned long long _bytes;
+}
+- (instancetype)initWithBytes:(unsigned long long)bytes
+{
+    if ((self = [super init])) _bytes = bytes;
+    return self;
+}
+- (void)dealloc
+{
+    if (!_bytes) return;
+    NSLock *lock = WQWebSpaceLock();
+    [lock lock];
+    gWQWebReserved -= MIN(_bytes, gWQWebReserved);
+    [lock unlock];
+}
+@end
+
 @implementation WQWebServer {
     NSString *_root, *_title;
     NSDictionary<NSString *, WQWebEntry *> *_entries;
@@ -183,6 +226,18 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     NSData *_expectedAuth;
     atomic_bool _stopped;
     NSLock *_publishLock;
+    NSMutableSet<NSNumber *> *_clients;      // accepted sockets still being served; guarded by _publishLock
+    NSArray<NSString *> *_sharedRoots;       // real paths everything served must lie in
+}
+
+// The real path of a shared folder (as F_GETPATH reports it), for checking
+// that what was opened lies inside it.
+static NSString *WQWebRealPath(NSString *path)
+{
+    char buffer[PATH_MAX];
+    if (realpath(path.fileSystemRepresentation, buffer)) path = @(buffer);
+    if ([path hasPrefix:@"/var/"]) return [@"/private" stringByAppendingString:path];
+    return path;
 }
 
 - (instancetype)initWithRoot:(NSString *)root title:(NSString *)title rootEntries:(NSArray<WQWebEntry *> *)entries
@@ -198,6 +253,10 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
         _listenFD = -1;
         atomic_init(&_stopped, false);
         _publishLock = [NSLock new];
+        _clients = [NSMutableSet new];
+        NSMutableArray *roots = [NSMutableArray arrayWithObject:WQWebRealPath(_root)];
+        for (WQWebEntry *e in _entries.allValues) [roots addObject:WQWebRealPath(e.path)];
+        _sharedRoots = roots;
         _user = @"wq";
         _password = wq_sharing_password() ?: [WQWebServer randomPassword];
         _slots = dispatch_semaphore_create(kWQWebMaxConnections);
@@ -302,6 +361,9 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     _running = NO;
     [_publishLock lock];
     _stopped = YES;
+    // Requests already accepted end now too: their sockets are shut down, so
+    // a listing or download in progress fails instead of finishing after Stop.
+    for (NSNumber *client in _clients) shutdown(client.intValue, SHUT_RDWR);
     [_publishLock unlock];
     if (_source) dispatch_source_cancel(_source);
     _source = nil;
@@ -326,8 +388,17 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
             close(client);
             continue;
         }
+        [_publishLock lock];
+        BOOL stopped = _stopped;
+        if (!stopped) [_clients addObject:@(client)];
+        [_publishLock unlock];
+        if (stopped) { close(client); dispatch_semaphore_signal(_slots); continue; }
         dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
             @autoreleasepool { [self handleConnection:client]; }
+            // Out of the set before close: Stop never shuts down a reused number.
+            [self->_publishLock lock];
+            [self->_clients removeObject:@(client)];
+            [self->_publishLock unlock];
             close(client);
             dispatch_semaphore_signal(self->_slots);
         });
@@ -435,7 +506,7 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
             return;
         }
         BOOL download = [[query componentsSeparatedByString:@"&"] containsObject:@"dl=1"];
-        [self sendFile:fd path:path download:download range:headers[@"range"] head:isHead];
+        [self sendFile:fd path:path expected:&st download:download range:headers[@"range"] head:isHead];
     } else {
         if (!S_ISDIR(st.st_mode)) {
             [self respondError:fd status:404 message:WQLocalized(@"Not found.") head:isHead];
@@ -474,10 +545,19 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     long long length = (long long)declared;
     // An upload is written to temporary storage and then copied next to its
     // destination: room for both, and a reserve, before a byte is read.
+    // Uploads running at the same time each reserve their room, so two of
+    // them can't both pass the check against the same free space.
     struct statfs fs;
     BOOL spaceKnown = statfs(NSTemporaryDirectory().fileSystemRepresentation, &fs) == 0;
     unsigned long long available = spaceKnown ? (unsigned long long)fs.f_bavail * fs.f_bsize : 0;
-    if (spaceKnown && !WQWebUploadFits(declared, available)) { reply(507, WQLocalized(@"Not enough space on this device.")); return; }
+    unsigned long long reservation = declared > ULLONG_MAX / 2 ? ULLONG_MAX : declared * 2;
+    if (spaceKnown && !WQWebReserveSpace(declared, reservation, available)) {
+        reply(507, WQLocalized(@"Not enough space on this device."));
+        return;
+    }
+    if (!spaceKnown) reservation = 0;
+    // Released however this request ends; by then the bytes are on disk (or gone).
+    __attribute__((objc_precise_lifetime)) WQWebReservation *held = [[WQWebReservation alloc] initWithBytes:reservation];
     if ([headers[@"expect"].lowercaseString isEqualToString:@"100-continue"]) {
         static const char cont[] = "HTTP/1.1 100 Continue\r\n\r\n";
         WQWebSend(fd, cont, sizeof cont - 1);
@@ -586,6 +666,58 @@ static BOOL WQWebSend(int fd, const void *bytes, size_t length)
     return current;
 }
 
+// Whether an open file or folder lies inside the shared folder. A path is
+// checked when it is resolved; this binds what was actually opened to that
+// check, so a folder on the way swapped for a link meanwhile can't lead
+// outside.
+- (BOOL)isInsideShared:(int)fd
+{
+    char buffer[PATH_MAX];
+    if (fcntl(fd, F_GETPATH, buffer) != 0) return NO;
+    NSString *real = @(buffer);
+    if ([real hasPrefix:@"/var/"]) real = [@"/private" stringByAppendingString:real];
+    for (NSString *root in _sharedRoots)
+        if ([real isEqualToString:root] || [real hasPrefix:[root stringByAppendingString:@"/"]]) return YES;
+    return NO;
+}
+
+// A folder's entries, read only when the folder opened at `path` is inside
+// the shared folder and, when `expected` is given, is the object checked.
+- (nullable NSArray<NSString *> *)listShared:(NSString *)path expected:(const struct stat *)expected error:(NSString **)error
+{
+    int dir = open(path.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (dir < 0 && (errno == EACCES || errno == EPERM) && wq_grant(path))
+        dir = open(path.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (dir < 0) {
+        int err = errno;
+        if (error) *error = @(strerror(err));
+        errno = err;
+        return nil;
+    }
+    struct stat opened;
+    BOOL ok = fstat(dir, &opened) == 0 && [self isInsideShared:dir] &&
+              (!expected || (opened.st_dev == expected->st_dev && opened.st_ino == expected->st_ino));
+    NSArray<NSString *> *names = ok ? wq_list(path, error) : nil;
+    int err = errno;
+    // The listing went by path: the folder must still be the one opened.
+    struct stat after;
+    if (names && (lstat(path.fileSystemRepresentation, &after) != 0 ||
+                  after.st_dev != opened.st_dev || after.st_ino != opened.st_ino || ![self isInsideShared:dir])) {
+        names = nil;
+        ok = NO;
+    }
+    close(dir);
+    if (!ok) {
+        // Not a refusal: a moved folder fails the request (or the ZIP) rather
+        // than being skipped as unreadable.
+        if (error) *error = WQLocalized(@"This folder changed while it was being read. Reload the page.");
+        errno = EXDEV;
+    } else if (!names) {
+        errno = err;
+    }
+    return names;
+}
+
 #pragma mark Responses
 
 - (void)respond:(int)fd status:(int)status type:(NSString *)type body:(NSData *)body head:(BOOL)head
@@ -624,11 +756,14 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     return [NSString stringWithFormat:@"%@; filename=\"%@\"; filename*=UTF-8''%@", kind, ascii, WQWebEncode(name)];
 }
 
-- (void)sendFile:(int)fd path:(NSString *)path download:(BOOL)download range:(nullable NSString *)range head:(BOOL)head
+- (void)sendFile:(int)fd path:(NSString *)path expected:(const struct stat *)expected download:(BOOL)download
+          range:(nullable NSString *)range head:(BOOL)head
 {
     int file = wq_open_for_reading(path);
     struct stat st;
-    if (file < 0 || fstat(file, &st) != 0 || !S_ISREG(st.st_mode)) {
+    // The file sent is the one resolved inside the shared folder.
+    if (file < 0 || fstat(file, &st) != 0 || !S_ISREG(st.st_mode) || st.st_dev != expected->st_dev ||
+        st.st_ino != expected->st_ino || ![self isInsideShared:file]) {
         if (file >= 0) close(file);
         [self respondError:fd status:403 message:WQLocalized(@"WQ Files can't open this file.") head:head];
         return;
@@ -703,13 +838,21 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     NSString *zip = [dir stringByAppendingPathComponent:[[name stringByReplacingOccurrencesOfString:@"/" withString:@"_"] stringByAppendingPathExtension:@"zip"]];
     WQArchiveIO *io = [WQArchiveIO new];
     io.stat = ^BOOL(NSString *p, struct stat *s) { return wq_stat(p, s); };
+    __weak typeof(self) weakIO = self;
     io.list = ^NSArray<NSString *> *(NSString *d) {
-        return [wq_list(d, NULL) filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:
+        WQWebServer *me = weakIO;
+        NSArray<NSString *> *names = me ? [me listShared:d expected:NULL error:NULL] : nil;
+        return [names filteredArrayUsingPredicate:[NSPredicate predicateWithBlock:
             ^BOOL(NSString *name, NSDictionary *__unused bindings) {
                 return ![name.lowercaseString hasPrefix:kWQUploadStagePrefix];
             }]];
     };
-    io.openRead = ^int(NSString *p) { return wq_open_for_reading(p); };
+    io.openRead = ^int(NSString *p) {
+        int file = wq_open_for_reading(p);
+        WQWebServer *me = weakIO;
+        if (file >= 0 && (!me || ![me isInsideShared:file])) { close(file); errno = EXDEV; return -1; }
+        return file;
+    };
     io.skipUnreadable = YES;
     io.expectedUnreadableNames = [NSSet setWithObject:@".com.apple.mobile_container_manager.metadata.plist"];
     NSArray<NSString *> *paths = @[path];
@@ -725,11 +868,23 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
         if (_stopped) { [NSFileManager.defaultManager removeItemAtPath:dir error:nil]; return; }
     }
     BOOL ok = wq_zip_write(paths, zip, io, ^BOOL { WQWebServer *me = weakSelf; return !me || me->_stopped; }, nil, NULL, &error);
-    dispatch_semaphore_signal(oneZip);
+    // The next archive starts only once this one is sent and removed: two
+    // finished archives never sit in temporary storage at once.
     if (!ok) {
         [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+        dispatch_semaphore_signal(oneZip);
         [self respondError:fd status:500 message:WQLocalizedFormat(@"The ZIP could not be created: %@", error ?: @"?") head:head];
         return;
+    }
+    // Unreadable items were left out: the download says so in its name
+    // rather than passing for a complete copy.
+    NSUInteger omitted = io.unreadable;
+    if (omitted) {
+        NSString *marked = [dir stringByAppendingPathComponent:[WQLocalizedFormat(@"%@ (%lu unreadable items left out)",
+                            zip.lastPathComponent.stringByDeletingPathExtension, (unsigned long)omitted)
+                            stringByAppendingPathExtension:@"zip"]];
+        if (rename(zip.fileSystemRepresentation, marked.fileSystemRepresentation) == 0) zip = marked;
+        wq_log(@"wifi sharing: ZIP of %@ leaves out %lu unreadable items", name, (unsigned long)omitted);
     }
     int file = open(zip.fileSystemRepresentation, O_RDONLY);
     struct stat st;
@@ -748,6 +903,7 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     }
     if (file >= 0) close(file);
     [NSFileManager.defaultManager removeItemAtPath:dir error:nil];
+    dispatch_semaphore_signal(oneZip);
 }
 
 #pragma mark Page
@@ -757,7 +913,11 @@ static NSString *WQWebDisposition(NSString *kind, NSString *name)
     NSMutableArray<WQWebItem *> *items = [NSMutableArray new];
     NSArray<NSString *> *names;
     if (!components.count && _entries) names = _entries.allKeys;
-    else names = wq_list(path, error);
+    else {
+        struct stat expected;
+        names = [self resolve:components stat:&expected] ? [self listShared:path expected:&expected error:error] : nil;
+        if (!names && error && !*error) *error = WQLocalized(@"Not found.");
+    }
     if (!names) return nil;
     BOOL containers = [@[@"Application", @"AppGroup", @"PluginKitPlugin", @"InternalDaemon", @"System"]
                        containsObject:path.lastPathComponent];

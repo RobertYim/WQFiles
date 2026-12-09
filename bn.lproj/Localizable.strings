@@ -1295,3 +1295,6 @@
 "Pick the App Store app whose icon this app should show. The search text is sent to Apple." = "যে App Store অ্যাপের আইকন এই অ্যাপ দেখাবে সেটি বেছে নিন। খোঁজার লেখা Apple-এ পাঠানো হয়।";
 "Inspectors can't run on this iOS version: JavaScriptCore offers no way to stop a script." = "এই iOS সংস্করণে ইন্সপেক্টর চলতে পারে না: JavaScriptCore কোনো স্ক্রিপ্ট থামানোর উপায় দেয় না।";
 "%@ (line %@)" = "%@ (লাইন %@)";
+"Not changed: %@ holds changes of the same SQLite database that aren't in %@ yet. Moving or renaming one of its files alone would lose them." = "পরিবর্তন করা হয়নি: %@-এ একই SQLite ডেটাবেসের এমন পরিবর্তন আছে যা এখনও %@-এ নেই। এর একটি ফাইল আলাদাভাবে সরালে বা নাম বদলালে সেগুলো হারিয়ে যাবে।";
+"This folder changed while it was being read. Reload the page." = "পড়ার সময় এই ফোল্ডারটি বদলে গেছে। পৃষ্ঠাটি আবার লোড করুন।";
+"%@ (%lu unreadable items left out)" = "%@ (%lu টি পড়া যায় না এমন আইটেম বাদ দেওয়া হয়েছে)";

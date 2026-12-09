@@ -468,6 +468,13 @@ static void wqh_alert(UIViewController *host, NSString *title, NSString *message
                     return;
                 }
                 self->_version = savedVersion;
+                // A search started before the save read the old bytes: it is
+                // dropped (its "Searching" status with it) rather than shown.
+                if (self->_searchCancel) {
+                    [self->_searchCancel cancel];
+                    self->_searchCancel = nil;
+                }
+                self->_searchGeneration++;
                 self->_status = nil;
                 if (self->_editState.revision == savedRevision) [self->_edits removeAllObjects];
                 [self->_pages removeAllObjects];
@@ -614,7 +621,8 @@ static void wqh_alert(UIViewController *host, NSString *title, NSString *message
         if (fd >= 0) close(fd);
         BOOL cancelled = cancel.cancelled;
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (cancelled || generation != self->_searchGeneration || !wqh_is_visible(self)) return;
+            if (cancelled || generation != self->_searchGeneration || !wqh_is_visible(self) ||
+                !(version == self->_version || [version isEqual:self->_version])) return;
             if (self->_searchCancel == cancel) self->_searchCancel = nil;
             self->_status = nil;
             [self updateBar];
