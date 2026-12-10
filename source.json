@@ -21,6 +21,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.9.51",
+          "buildVersion": "125",
+          "date": "2026-12-10",
+          "size": 3678660,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.51/WQFiles.ipa",
+          "localizedDescription": "Choose Icon for sideloaded apps, a Replace Existing Files switch for Wi-Fi Sharing uploads, App Store icons from your language's store, and fixes for SQLite databases, Wi-Fi Sharing and unsaved edits.",
+          "minOSVersion": "26.0"
+        },
+        {
           "version": "0.9.50",
           "buildVersion": "124",
           "date": "2026-12-07",
