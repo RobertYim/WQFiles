@@ -23,8 +23,17 @@ jobs:
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
-      - name: Build IPA (with preflight tests)
-        run: bash build.sh
+      - name: Run Profile, Localization & Build Tests
+        run: |
+          MAC_SDK=$(xcrun --sdk macosx --show-sdk-path)
+          xcrun --sdk macosx clang -fobjc-arc -fmodules -isysroot "$MAC_SDK" \
+            -Wall -Wextra -Werror -I. WQLocalization.m tests/WQProfilesSupportTests.m \
+            -framework Foundation -o /tmp/WQProfilesSupportTests
+          /tmp/WQProfilesSupportTests
+          python3 -m unittest tests/test_localization.py tests/test_build.py
+
+      - name: Build IPA
+        run: WQ_SKIP_PREFLIGHT=1 bash build.sh
 
       - name: Upload WQFiles.ipa
         if: always() && hashFiles('WQFiles.ipa') != ''
