@@ -22,6 +22,7 @@
 #import "WQSharing.h"
 #import "WQDir.h"
 #import "WQApps.h"
+#import "WQProfiles.h"
 #import "WQCache.h"
 #import "WQCacheSafety.h"
 #import "WQCore.h"
@@ -6107,6 +6108,12 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
                 wq_alert(weakSelf, @"Restore recovery", recovery);
             });
         }
+        NSString *profileRecovery = wq_recover_interrupted_profile_switch();
+        if (profileRecovery) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                wq_alert(weakSelf, @"Profile Recovery", WQVerbatim(profileRecovery));
+            });
+        }
         NSString *group = wq_app_group();   // resolves (and logs) the group off the main thread
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) strongSelf = weakSelf;
@@ -6677,9 +6684,9 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
 {
     switch (sender.tag) {
         case 0: [self openTab:1]; break;
-        case 1: [self openTab:2]; break;
+        case 1: [self openTab:3]; break;
         case 2: [self goToPath]; break;
-        case 3: [self openTab:3]; break;
+        case 3: [self openTab:4]; break;
         default: break;
     }
 }
@@ -6691,8 +6698,9 @@ static BOOL wq_design_switch_allowed(UIViewController *host, UISwitch *toggle);
         return;
     }
     if (index == 1) [self.navigationController pushViewController:[WQAppsViewController new] animated:YES];
-    else if (index == 2) [self.navigationController pushViewController:[WQCacheCleanerViewController new] animated:YES];
-    else if (index == 3) [self.navigationController pushViewController:[WQPrismVaultViewController new] animated:YES];
+    else if (index == 2) [self.navigationController pushViewController:[WQProfilesViewController new] animated:YES];
+    else if (index == 3) [self.navigationController pushViewController:[WQCacheCleanerViewController new] animated:YES];
+    else if (index == 4) [self.navigationController pushViewController:[WQPrismVaultViewController new] animated:YES];
 }
 
 - (void)openPath:(NSString *)path title:(NSString *)title
@@ -7260,11 +7268,13 @@ static NSString *const kWQTroubleshootingFooter =
     [super viewDidLoad];
     WQPrismHomeViewController *home = [WQPrismHomeViewController new];
     WQAppsViewController *apps = [WQAppsViewController new];
+    WQProfilesViewController *profiles = [WQProfilesViewController new];
     WQCacheCleanerViewController *clean = [WQCacheCleanerViewController new];
     WQPrismVaultViewController *vault = [WQPrismVaultViewController new];
 
     WQNavigationController *homeNav = [[WQNavigationController alloc] initWithRootViewController:home];
     WQNavigationController *appsNav = [[WQNavigationController alloc] initWithRootViewController:apps];
+    WQNavigationController *profilesNav = [[WQNavigationController alloc] initWithRootViewController:profiles];
     WQNavigationController *cleanNav = [[WQNavigationController alloc] initWithRootViewController:clean];
     WQNavigationController *vaultNav = [[WQNavigationController alloc] initWithRootViewController:vault];
 
@@ -7272,12 +7282,14 @@ static NSString *const kWQTroubleshootingFooter =
         image:[UIImage systemImageNamed:@"house.fill"] tag:0];
     appsNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Apps")
         image:[UIImage systemImageNamed:@"square.grid.3x3.fill"] tag:1];
+    profilesNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Profiles")
+        image:[UIImage systemImageNamed:@"person.2.crop.square.stack"] tag:2];
     cleanNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Clean")
-        image:[UIImage systemImageNamed:@"sparkles"] tag:2];
+        image:[UIImage systemImageNamed:@"sparkles"] tag:3];
     vaultNav.tabBarItem = [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Backups")
-        image:[UIImage systemImageNamed:@"clock.arrow.circlepath"] tag:3];
+        image:[UIImage systemImageNamed:@"clock.arrow.circlepath"] tag:4];
 
-    self.viewControllers = @[homeNav, appsNav, cleanNav, vaultNav];
+    self.viewControllers = @[homeNav, appsNav, profilesNav, cleanNav, vaultNav];
     self.selectedIndex = 0;
     self.delegate = self;
     self.tabBar.tintColor = wq_theme_accent();
@@ -7297,8 +7309,8 @@ static NSString *const kWQTroubleshootingFooter =
 - (void)viewDidAppear:(BOOL)animated
 {
     [super viewDidAppear:animated];
-    if (self.viewControllers.count > 2) {
-        WQNavigationController *cleanNav = self.viewControllers[2];
+    if (self.viewControllers.count > 3) {
+        WQNavigationController *cleanNav = self.viewControllers[3];
         cleanNav.tabBarItem.title = WQLocalizedNullable(@"Clean");
     }
 }
@@ -7372,6 +7384,12 @@ static NSString *const kWQTroubleshootingFooter =
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 wq_alert(self, @"Restore recovery", recovery);
+            });
+        }
+        NSString *profileRecovery = wq_recover_interrupted_profile_switch();
+        if (profileRecovery) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                wq_alert(self, @"Profile Recovery", WQVerbatim(profileRecovery));
             });
         }
         (void)wq_app_group();   // resolves (and logs) the group off the main thread
