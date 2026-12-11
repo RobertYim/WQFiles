@@ -197,12 +197,13 @@ static BOOL wq_tree_is_quiescent(NSString *dir, NSString **errorOut)
         if (errorOut) *errorOut = err ?: WQLocalized(@"Cannot inspect container state");
         return NO;
     }
-    // Check SQLite WAL/journal companions across top-level and Library/Documents subtrees.
+    // Check whether another process holds an active lock on any SQLite set
+    // (uncheckpointed -wal files left by a closed app are moved intact as a whole).
     NSArray<NSString *> *children = wq_list(dir, NULL);
     for (NSString *child in children) {
         if ([child isEqualToString:kWQProfileMetadataFile]) continue;
         NSString *childPath = [dir stringByAppendingPathComponent:child];
-        NSString *refusal = wq_sqlite_family_pending_refusal(childPath);
+        NSString *refusal = wq_sqlite_family_refusal(childPath);
         if (refusal) {
             if (errorOut) *errorOut = refusal;
             return NO;
