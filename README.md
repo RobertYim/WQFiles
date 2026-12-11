@@ -9,11 +9,11 @@ exploit. Tested on iOS 26.5 to 27.3 beta 1; see [Tested devices](#tested-devices
 > **Apple patched worse_query in iOS 27.3 beta 2** (build 24C5049d). WQ Files
 > can't open other apps' folders there or on any later build, and its startup
 > check says so. It works up to iOS 27.3 beta 1 (24C5037i) and on iOS 26.0 to
-> 26.7.2. Don't update to the 27.3 beta 2 or later if you want to keep using it.
+> 26.7.3. Don't update to the 27.3 beta 2 or later if you want to keep using it.
 
 <p align="center"><img src="screenshots/ipad-home.webp" width="520" alt="WQ Files home screen on iPad"></p>
 
-**iOS 26 (26.0 to 26.7.2):** supported since 0.7; tested on 26.7.1. worse_query reaches the app, extension, daemon and app group
+**iOS 26 (26.0 to 26.7.3):** supported since 0.7; tested on 26.7.1. worse_query reaches the app, extension, daemon and app group
 containers there, but not System Data or the system groups, so WQ Files hides
 those two and the Cache Cleaner has no crash-log section. A full inode scan
 would take most of an hour on iOS 26, so App Data, Extension Data and App
@@ -24,8 +24,7 @@ app data, the Cache Cleaner and the file browser work as on iOS 27. App icons
 don't: iOS 26 hands WQ Files only placeholder icons and doesn't let it read
 other apps' bundles, so apps show a placeholder (see App Store Icons below).
 
-WQ Files is available in English, German, Italian, Spanish, Portuguese
-(Brazil), Russian, Polish, Turkish, Thai, Vietnamese, Korean, Arabic, Japanese and Simplified Chinese. It follows
+WQ Files is available in 44 languages (see [Translations](#translations)). It follows
 the device language; **Language** in WQ Files' Settings picks another, used
 from the next start.
 
@@ -40,13 +39,14 @@ Tested by the maintainer on:
 | iPad Air 5 | iPadOS 27.0.1 |
 | iPhone 14 Pro (iPhone15,2) | 26.7.1 |
 
-Users have also reported it working on iOS 26.5, 27.2 and 27.3 beta 1. It does
+Users have also reported it working on iOS 26.5, 26.7.3, 27.2 and 27.3 beta 1. It does
 not work on 27.3 beta 2 or later (see above).
 Works on a device or iOS version not listed here? Open an issue with the Log
 (Settings → Log → Share).
 
-**Not supported:** iOS 18 and older. worse_query doesn't exist there; WQ Files shows a notice instead of scanning. On iOS 17 and 18 use
-[Cyanide](https://github.com/kolbicz/Cyanide).
+**Not supported:** iOS 18 and older. worse_query doesn't exist there; WQ Files shows a notice instead of scanning. On iOS 17 up to
+18.7.1, use [Cyanide](https://github.com/kolbicz/Cyanide); iOS 18.7.2 and later
+are supported by neither.
 
 ## What it opens
 
