@@ -1,0 +1,49 @@
+name: Build WQFiles
+
+on:
+  push:
+    branches: [ main, feat/wqprofiles-stacked ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select latest Xcode
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$LATEST_XCODE" ]; then
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Run Profile, Windows, Localization & Build Tests
+        run: |
+          MAC_SDK=$(xcrun --sdk macosx --show-sdk-path)
+          xcrun --sdk macosx clang -fobjc-arc -fmodules -isysroot "$MAC_SDK" \
+            -Wall -Wextra -Werror -I. WQLocalization.m tests/WQProfilesSupportTests.m WQCore.m WQHotdog.m \
+            -lsqlite3 -framework Foundation -o /tmp/WQProfilesSupportTests
+          /tmp/WQProfilesSupportTests
+          xcrun --sdk macosx clang -fobjc-arc -fmodules -isysroot "$MAC_SDK" \
+            -Wall -Wextra -Werror -I. WQWindows.m tests/WQWindowsTests.m \
+            -framework Foundation -o /tmp/WQWindowsTests
+          /tmp/WQWindowsTests
+          python3 tests/browser_ui_regressions.py
+          python3 -m unittest tests/test_localization.py tests/test_profiles_localization.py tests/test_build.py
+
+      - name: Build IPA
+        run: WQ_SKIP_PREFLIGHT=1 bash build.sh
+
+      - name: Upload WQFiles.ipa
+        if: always() && hashFiles('WQFiles.ipa') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: WQFiles-ipa
+          path: WQFiles.ipa
+          retention-days: 14
