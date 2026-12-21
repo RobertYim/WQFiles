@@ -109,6 +109,7 @@ compile_run WQScanRecoveryTests -DWQ_ACCESS_TESTING WQScanTask.m WQLocalization.
 compile_run WQScanInodeCheckpointTests WQLocalization.m tests/WQScanInodeCheckpointTests.m WQCore.m WQHotdog.m
 compile_run WQAppsCopyTests WQLocalization.m tests/WQAppsCopyTests.m WQCore.m WQHotdog.m
 compile_run WQAppsSupportTests WQLocalization.m tests/WQAppsSupportTests.m
+compile_run WQProfilesSupportTests WQLocalization.m tests/WQProfilesSupportTests.m WQCore.m WQHotdog.m -lsqlite3
 compile_run WQStoreIconsTests WQLocalization.m tests/WQStoreIconsTests.m
 compile_run WQTextSupportTests tests/WQTextSupportTests.m
 compile_run WQCacheSafetyTests tests/WQCacheSafetyTests.m
