@@ -7,10 +7,10 @@
 
 NSString *const WQWindowsDefaultsKey = @"WQWindows";
 const NSUInteger WQWindowLimit = 12;
-const NSUInteger WQWindowTabCount = 4;
+const NSUInteger WQWindowTabCount = 5;
 
 static NSArray<NSDictionary *> *wq_window_folders(id saved);
-static NSString *const kWQWindowTools[] = { nil, @"apps", @"clean", @"backups" };
+static NSString *const kWQWindowTools[] = { nil, @"apps", @"clean", @"backups", @"profiles" };
 
 @implementation WQWindowRecord {
     NSMutableArray<NSArray<NSDictionary *> *> *_stacks;
@@ -71,9 +71,9 @@ static NSString *const kWQWindowTools[] = { nil, @"apps", @"clean", @"backups" }
 NSDictionary *WQWindowFolderEntry(id entry)
 {
     if (![entry isKindOfClass:NSDictionary.class]) return nil;
-    // A tool opened in the window: Apps, Clean or Backups.
+    // A tool opened in the window: Apps, Clean, Backups or Profiles.
     id screen = entry[@"screen"];
-    if (screen) return [@[@"apps", @"clean", @"backups"] containsObject:screen] ? @{ @"screen": screen } : nil;
+    if (screen) return [@[@"apps", @"clean", @"backups", @"profiles"] containsObject:screen] ? @{ @"screen": screen } : nil;
     NSString *path = entry[@"path"];
     if (![path isKindOfClass:NSString.class] || ![path hasPrefix:@"/"]) return nil;
     NSString *title = [entry[@"title"] isKindOfClass:NSString.class] && [entry[@"title"] length] ? entry[@"title"]

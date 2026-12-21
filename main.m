@@ -25,6 +25,7 @@
 #import "WQDir.h"
 #import "WQApps.h"
 #import "WQAppsSupport.h"
+#import "WQProfiles.h"
 #import "WQCache.h"
 #import "WQCacheSafety.h"
 #import "WQCore.h"
@@ -9892,6 +9893,12 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
                 wq_alert_kept(weakSelf, @"Restore recovery", recovery);
             });
         }
+        NSString *profileRecovery = wq_recover_interrupted_profile_switch();
+        if (profileRecovery) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                wq_alert_kept(weakSelf, WQVerbatim(WQProfilesLocalized(@"Profile Recovery")), WQVerbatim(profileRecovery));
+            });
+        }
         NSString *group = wq_app_group();   // resolves (and logs) the group off the main thread
         dispatch_async(dispatch_get_main_queue(), ^{
             typeof(self) strongSelf = weakSelf;
@@ -10774,6 +10781,7 @@ static void wq_present_go_to_path(UIViewController *host, void (^openFolder)(NSS
     if (index == 1) [self.navigationController pushViewController:[WQAppsViewController new] animated:YES];
     else if (index == 2) [self.navigationController pushViewController:[WQCacheCleanerViewController new] animated:YES];
     else if (index == 3) [self.navigationController pushViewController:[WQPrismVaultViewController new] animated:YES];
+    else if (index == 4) [self.navigationController pushViewController:[WQProfilesViewController new] animated:YES];
 }
 
 - (void)openPath:(NSString *)path title:(NSString *)title
@@ -11688,6 +11696,7 @@ static UITabBarItem *wq_window_tab_item(NSUInteger tab)
         case 1: return [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Apps") image:[UIImage systemImageNamed:@"square.grid.3x3.fill"] tag:1];
         case 2: return [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Clean") image:[UIImage systemImageNamed:@"sparkles"] tag:2];
         case 3: return [[UITabBarItem alloc] initWithTitle:WQLocalizedNullable(@"Backups") image:[UIImage systemImageNamed:@"clock.arrow.circlepath"] tag:3];
+        case 4: return [[UITabBarItem alloc] initWithTitle:WQProfilesLocalized(@"Profiles") image:[UIImage systemImageNamed:@"person.2.crop.square.stack"] tag:4];
         default: return wq_home_tab_item();
     }
 }
@@ -11717,6 +11726,7 @@ static NSDictionary *wq_window_entry(UIViewController *vc)
     if ([vc isKindOfClass:WQAppsViewController.class]) return @{ @"screen": @"apps" };
     if ([vc isKindOfClass:WQCacheCleanerViewController.class]) return @{ @"screen": @"clean" };
     if ([vc isKindOfClass:WQPrismVaultViewController.class]) return @{ @"screen": @"backups" };
+    if ([vc isKindOfClass:WQProfilesViewController.class]) return @{ @"screen": @"profiles" };
     return nil;   // Log, Settings lists, search and the like are not kept
 }
 
@@ -11726,6 +11736,7 @@ static UIViewController *wq_window_tab_root(NSUInteger tab)
         case 1: return [WQAppsViewController new];
         case 2: return [WQCacheCleanerViewController new];
         case 3: return [WQPrismVaultViewController new];
+        case 4: return [WQProfilesViewController new];
         default: return [WQPrismHomeViewController new];
     }
 }
@@ -11754,6 +11765,7 @@ static UIViewController *wq_window_screen(NSDictionary *entry)
     if ([screen isEqualToString:@"apps"]) return [WQAppsViewController new];
     if ([screen isEqualToString:@"clean"]) return [WQCacheCleanerViewController new];
     if ([screen isEqualToString:@"backups"]) return [WQPrismVaultViewController new];
+    if ([screen isEqualToString:@"profiles"]) return [WQProfilesViewController new];
     if (screen) return nil;
     WQDirViewController *dir = [[WQDirViewController alloc] initWithPath:entry[@"path"]
                                                                    title:entry[@"titleKey"] ? WQLocalized(entry[@"titleKey"]) : entry[@"title"]];
@@ -11767,6 +11779,7 @@ static NSString *wq_window_entry_title(NSDictionary *entry)
     NSString *screen = entry[@"screen"];
     if (!entry) return WQLocalized(@"Home");
     if (!screen) return entry[@"titleKey"] ? WQLocalized(entry[@"titleKey"]) : entry[@"title"];
+    if ([screen isEqualToString:@"profiles"]) return WQProfilesLocalized(@"Profiles");
     return WQLocalized([screen isEqualToString:@"apps"] ? @"Apps" : [screen isEqualToString:@"clean"] ? @"Cache Cleaner" : @"Backups");
 }
 
@@ -12791,6 +12804,12 @@ UITabBarController *wq_windows_testing_tabs(BOOL atLaunch)
         if (recovery) {
             dispatch_async(dispatch_get_main_queue(), ^{
                 wq_alert_kept(self, @"Restore recovery", recovery);
+            });
+        }
+        NSString *profileRecovery = wq_recover_interrupted_profile_switch();
+        if (profileRecovery) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                wq_alert_kept(self, WQVerbatim(WQProfilesLocalized(@"Profile Recovery")), WQVerbatim(profileRecovery));
             });
         }
         (void)wq_app_group();   // resolves (and logs) the group off the main thread

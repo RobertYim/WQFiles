@@ -156,6 +156,34 @@ static void TestTabsPerWindow(void)
     WQCheck(bad.currentWindow.tab == 0 && [bad.currentWindow foldersForTab:1].count == 0 && [bad.currentWindow foldersForTab:2].count == 1);
 }
 
+static void TestTrailingProfilesTab(void)
+{
+    WQCheck(WQWindowTabCount == 5);
+    WQWindowList *list = [[WQWindowList alloc] initWithSaved:nil];
+    WQWindowRecord *window = list.currentWindow;
+    window.tab = 4;
+    WQCheck(window.tab == 4 && [window.frontEntry isEqual:(@{ @"screen": @"profiles" })]);
+    [window setFolders:@[@{ @"screen": @"profiles" }] forTab:0];
+    WQWindowList *again = [[WQWindowList alloc] initWithSaved:list.savedForm];
+    WQCheck(again.currentWindow.tab == 4 && [again.currentWindow.frontEntry isEqual:(@{ @"screen": @"profiles" })]);
+    WQCheck([again.currentWindow.folders isEqualToArray:(@[@{ @"screen": @"profiles" }])]);
+
+    // Existing 0.9.80 saved state with 3 tool stacks keeps tabs 0..3 intact.
+    NSDictionary *legacy = @{
+        @"current": @0,
+        @"windows": @[@{
+            @"id": @"legacy",
+            @"tab": @3,
+            @"folders": @[folder(@"/home")],
+            @"tabs": @[@[folder(@"/a")], @[folder(@"/c")], @[folder(@"/b")]],
+        }],
+    };
+    WQWindowList *migrated = [[WQWindowList alloc] initWithSaved:legacy];
+    WQCheck(migrated.currentWindow.tab == 3);
+    WQCheck([migrated.currentWindow.frontEntry[@"path"] isEqualToString:@"/b"]);
+    WQCheck([migrated.currentWindow foldersForTab:4].count == 0);
+}
+
 int main(void)
 {
     @autoreleasepool {
@@ -168,6 +196,7 @@ int main(void)
         TestMissingFoldersCutTheStack();
         TestToolScreens();
         TestTabsPerWindow();
+        TestTrailingProfilesTab();
         TestTitleKeys();
         if (failures) { fprintf(stderr, "WQWindowsTests: %d failure(s)\n", failures); return 1; }
         printf("WQWindowsTests: passed\n");

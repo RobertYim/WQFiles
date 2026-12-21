@@ -14,13 +14,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 extern NSString *const WQWindowsDefaultsKey;
 extern const NSUInteger WQWindowLimit;
-extern const NSUInteger WQWindowTabCount;   // Home, Apps, Clean, Backups
+extern const NSUInteger WQWindowTabCount;   // Home, Apps, Clean, Backups, Profiles
 
 @interface WQWindowRecord : NSObject
 @property (nonatomic, readonly, copy) NSString *identifier;
 // A tab's stack is the screens above its start screen, oldest first:
-// folders ({path, title, readOnly}) and tools ({screen: apps, clean or
-// backups}); empty = the start screen. This is the Home tab's.
+// folders ({path, title, readOnly}) and tools ({screen: apps, clean,
+// backups or profiles}); empty = the start screen. This is the Home tab's.
 @property (nonatomic, copy) NSArray<NSDictionary *> *folders;
 // The tab selected in this window, 0 (Home) to WQWindowTabCount - 1.
 @property (nonatomic) NSUInteger tab;
