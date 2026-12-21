@@ -9,10 +9,36 @@
 
 #pragma mark - Localization
 
+// Look up WQProfiles.strings in the active language's .lproj bundle, falling
+// back to en.lproj/WQProfiles.strings when the picked language has no standalone
+// table (so the other 42 upstream Localizable.strings files stay untouched).
+static NSBundle *_Nullable wq_profiles_bundle_for_language(NSString *code)
+{
+    if (!code.length || [code containsString:@"/"] || [code hasPrefix:@"."]) return nil;
+    NSBundle *main = NSBundle.mainBundle;
+    NSString *path = [main pathForResource:code ofType:@"lproj"]
+        ?: [main.resourcePath stringByAppendingPathComponent:[code stringByAppendingPathExtension:@"lproj"]];
+    NSBundle *picked = path ? [NSBundle bundleWithPath:path] : nil;
+    return [picked pathForResource:@"WQProfiles" ofType:@"strings"] ? picked : nil;
+}
+
+static NSBundle *wq_profiles_strings_bundle(void)
+{
+    static NSBundle *bundle;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        bundle = wq_profiles_bundle_for_language(WQLanguageInUse())
+            ?: wq_profiles_bundle_for_language(@"en")
+            ?: NSBundle.mainBundle;
+    });
+    return bundle;
+}
+
 NSString *WQProfilesLocalized(NSString *key)
 {
     if (!key.length || WQIsVerbatim(key)) return key;
-    return key;
+    NSString *value = [wq_profiles_strings_bundle() localizedStringForKey:key value:nil table:@"WQProfiles"];
+    return value ?: key;
 }
 
 NSString *WQProfilesLocalizedFormat(NSString *key, ...)
